@@ -1,0 +1,59 @@
+
+[
+  {
+    "id": "stjohns",
+    "name": "St. John's",
+    "lat": 47.56,
+    "lon": -52.71,
+    "forecast": true,
+    "active": true
+  },
+  {
+    "id": "gander",
+    "name": "Gander",
+    "lat": 48.96,
+    "lon": -54.61,
+    "forecast": true,
+    "active": true
+  },
+  {
+    "id": "cornerbrook",
+    "name": "Corner Brook",
+    "lat": 48.95,
+    "lon": -57.95,
+    "forecast": true,
+    "active": true
+  },
+  {
+    "id": "bonavista",
+    "name": "Bonavista",
+    "lat": 48.65,
+    "lon": -53.11,
+    "forecast": false,
+    "active": true
+  },
+  {
+    "id": "deerlake",
+    "name": "Deer Lake (Airport)",
+    "lat": 49.21,
+    "lon": -57.39,
+    "forecast": false,
+    "active": true
+  },
+  {
+    "id": "cormack",
+    "name": "Cormack RCS",
+    "lat": 49.00,
+    "lon": -57.90,
+    "forecast": false,
+    "active": true
+  },
+  {
+    "id": "badger",
+    "name": "Badger (Ag Station)",
+    "lat": 48.97,
+    "lon": -55.67,
+    "forecast": false,
+    "active": true
+  }
+]

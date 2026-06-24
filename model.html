@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Output</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        #homeBtn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        canvas {
+            margin-top: 60px;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<button id="homeBtn" onclick="goHome()">Return Home</button>
+
+<h2 id="title"></h2>
+
+<canvas id="chart" width="900" height="400"></canvas>
+
+<script>
+
+function goHome() {
+    window.location.href = "/";
+}
+
+// ---------------------------
+// GET MODEL FROM URL
+// ---------------------------
+
+const params = new URLSearchParams(window.location.search);
+const model = params.get("model") || "delia";
+
+document.getElementById("title").innerText =
+    model === "blight"
+    ? "Blight Risk Model"
+    : "Delia Activity Model";
+
+// ---------------------------
+// FETCH DATA
+// ---------------------------
+
+fetch("/api/model?model=" + model)
+    .then(res => res.json())
+    .then(data => renderChart(data));
+
+
+// ---------------------------
+// RENDER CHART
+// ---------------------------
+
+function renderChart(data) {
+
+    if (!data.timeline || data.timeline.length === 0) return;
+
+    const labels = data.timeline.map(d => d.date);
+
+    const ctx = document.getElementById("chart").getContext("2d");
+
+
+    // ===== DELIA (WITH OBSERVED VS FORECAST) =====
+    if (model === "delia") {
+
+        const observed = [];
+        const forecast = [];
+
+        data.timeline.forEach(d => {
+
+            if (d.type === "observed") {
+                observed.push(d.activity);
+                forecast.push(null);
+            } else {
+                observed.push(null);
+                forecast.push(d.activity);
+            }
+
+        });
+
+        new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "Observed",
+                        data: observed,
+                        borderColor: "green",
+                        tension: 0.3
+                    },
+                    {
+                        label: "Forecast",
+                        data: forecast,
+                        borderColor: "gold",
+                        borderDash: [5,5],
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: "Activity (%)"
+                        }
+                    }
+                }
+            }
+        });
+
+    }
+
+
+    // ===== BLIGHT =====
+    else {
+
+        const values = data.timeline.map(d => d.risk);
+
+        new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "Blight Risk",
+                        data: values,
+                        borderColor: "red",
+                        tension: 0.2
+                    }
+                ]
+            }
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+``

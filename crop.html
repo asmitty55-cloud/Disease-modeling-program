@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Crop</title>
+</head>
+
+<body>
+
+<button onclick="goHome()">Return Home</button>
+
+<h1>Select Crop</h1>
+
+<div id="crops"></div>
+
+<h2 id="pestTitle"></h2>
+<div id="pests"></div>
+
+<script>
+
+const cropData = {
+    cabbage: ["delia"],
+    potato: ["blight"],
+    carrot: []
+};
+
+function goHome() {
+    window.location.href = "/";
+}
+
+// show crops
+const cropDiv = document.getElementById("crops");
+
+Object.keys(cropData).forEach(crop => {
+
+    const btn = document.createElement("button");
+
+    btn.innerText = crop;
+    btn.onclick = () => selectCrop(crop);
+
+    cropDiv.appendChild(btn);
+});
+
+function selectCrop(crop) {
+
+    localStorage.setItem("crop", crop);
+
+    const pests = cropData[crop];
+
+    const pestDiv = document.getElementById("pests");
+
+    pestDiv.innerHTML = "";
+
+    document.getElementById("pestTitle").innerText =
+        "Select Pest";
+
+    pests.forEach(p => {
+
+        const btn = document.createElement("button");
+
+        btn.innerText = p;
+        btn.onclick = () => selectPest(p);
+
+        pestDiv.appendChild(btn);
+    });
+
+}
+
+function selectPest(pest) {
+
+    localStorage.setItem("model", pest);
+
+    window.location.href = "/model?model=" + pest;
+}
+
+</script>
+
+</body>
+</html>

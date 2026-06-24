@@ -1,0 +1,11 @@
+{
+  "delia_radicum": {
+    "base_temp": 4.5,
+    "thresholds": {
+      "emergence_start": 100,
+      "peak": 250,
+      "generation_complete": 450
+    },
+    "temp_source": "air"
+  }
+}

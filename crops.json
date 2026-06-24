@@ -1,0 +1,43 @@
+[
+  {
+    "id": "potato",
+    "name": "Potato",
+    "models": [
+      {"id": "blight", "name": "Late Blight"},
+      {"id": "beetle", "name": "Colorado Potato Beetle"}
+    ]
+  },
+  {
+    "id": "carrot",
+    "name": "Carrot",
+    "models": [
+      {"id": "rust_fly", "name": "Carrot Rust Fly"}
+    ]
+  },
+  {
+    "id": "parsnip",
+    "name": "Parsnip",
+    "models": [
+      {"id": "rust_fly", "name": "Carrot Rust Fly"}
+    ]
+  },
+  {
+    "id": "cabbage",
+    "name": "Cabbage",
+    "models": [
+      {"id": "delia", "name": "Cabbage Maggot (Delia radicum)"}
+    ]
+  },
+  {
+    "id": "rutabaga",
+    "name": "Rutabaga",
+    "models": [
+      {"id": "delia", "name": "Cabbage Maggot (Delia radicum)"}
+    ]
+  },
+  {
+    "id": "beet",
+    "name": "Beet",
+    "models": []
+  }
+]
