@@ -1,0 +1,22 @@
+{
+  "observations": [
+    {
+      "id": "springdale_delia_confirmed_2026_06_29",
+      "model": "delia",
+      "date": "2026-06-29",
+      "location": "Springdale",
+      "site_id": "springdale",
+      "station_proxy": "badger_aut",
+      "observation_type": "larva_root_damage",
+      "species": "Delia radicum",
+      "common_name": "Cabbage root maggot",
+      "confirmed": true,
+      "severity": "confirmed_larval_feeding",
+      "plant_stage": "transplant",
+      "transplants_recently_introduced": true,
+      "transplant_origin_risk": "suspected_unconfirmed",
+      "notes": "Plant pulled June 29; damaged plug roots/chewed stem observed; cabbage root maggot larva seen in chewed stem/root zone before retreating. Delia radicum adults were also observed on traps in Springdale the prior week.",
+      "interpretation": "Confirmed active infestation/root damage. Degree-day model should be interpreted as timing support, not absence/presence confirmation."
+    }
+  ]
+}

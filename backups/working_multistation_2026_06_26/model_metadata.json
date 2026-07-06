@@ -1,0 +1,71 @@
+{
+  "delia": {
+    "id": "delia",
+    "name": "Cabbage Root Maggot",
+    "scientific_name": "Delia radicum",
+    "type": "pest",
+    "status": "active",
+    "implemented": true,
+    "model_file": "delia_model.py",
+    "default_crop": "cabbage",
+    "host_crops": ["cabbage", "rutabaga"],
+    "summary": "Degree-day model for cabbage root maggot monitoring in cole crops and rutabaga.",
+    "source_note": "Uses Newfoundland and Labrador root maggot degree-day thresholds: base 4.4 C, egg monitoring around 200-220 DD, first-generation peak about 220 DD, and rutabaga second-generation monitoring around 780-800 DD.",
+    "limitations": [
+      "Official advisory uses daily min/max degree-day accumulation.",
+      "Hourly degree-days are shown for comparison only unless thresholds are locally revalidated.",
+      "Treatment decisions should be based on field observations, egg monitoring, crop stage, and label guidance."
+    ]
+  },
+  "blight": {
+    "id": "blight",
+    "name": "Potato Late Blight",
+    "scientific_name": "Phytophthora infestans",
+    "type": "disease",
+    "status": "interim",
+    "implemented": true,
+    "model_file": "blight_model.py",
+    "default_crop": "potato",
+    "host_crops": ["potato"],
+    "summary": "Interim weather-based potato late blight advisory using Smith Period and wetness proxy logic.",
+    "source_note": "Uses a conservative Smith Period-style check and wetness proxy from relative humidity and weather text.",
+    "limitations": [
+      "This is an interim model pending full late blight DSS implementation.",
+      "Rainfall amount may be unavailable or incomplete in ECCC hourly CSV files.",
+      "Relative humidity and weather text are currently used as wetness proxies.",
+      "Future improvements should include severity units, wetness duration modelling, forecast support, and advisory calibration."
+    ]
+  },
+  "beetle": {
+    "id": "beetle",
+    "name": "Colorado Potato Beetle",
+    "scientific_name": "Leptinotarsa decemlineata",
+    "type": "pest",
+    "status": "planned",
+    "implemented": false,
+    "model_file": null,
+    "default_crop": "potato",
+    "host_crops": ["potato"],
+    "summary": "Future model placeholder for Colorado potato beetle.",
+    "source_note": "Not currently implemented.",
+    "limitations": [
+      "Model not currently available."
+    ]
+  },
+  "rust_fly": {
+    "id": "rust_fly",
+    "name": "Carrot Rust Fly",
+    "scientific_name": "Psila rosae",
+    "type": "pest",
+    "status": "planned",
+    "implemented": false,
+    "model_file": null,
+    "default_crop": "carrot",
+    "host_crops": ["carrot", "parsnip"],
+    "summary": "Future model placeholder for carrot rust fly.",
+    "source_note": "Not currently implemented.",
+    "limitations": [
+      "Model not currently available."
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "springdale",
+    "name": "Springdale",
+    "type": "production_site",
+    "province": "NL",
+    "lat": 49.499,
+    "lon": -56.064,
+    "enabled": true,
+    "models_supported": [
+      "delia",
+      "blight"
+    ],
+    "weather_station_selection": {
+      "method": "nearest_eligible",
+      "max_distance_km": 175,
+      "require_enabled": true,
+      "require_update_enabled": true,
+      "require_model_supported": true
+    },
+    "forecast_station_selection": {
+      "method": "use_selected_weather_station"
+    },
+    "notes": "Production site of concern. Weather station is selected automatically from the nearest eligible station with usable model support. Temperature gaps are backfilled from nearby eligible stations and flagged. RH, dew point, and precipitation are not fabricated."
+  }
+]

@@ -1,0 +1,860 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<siteData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://dd.weather.gc.ca/today/citypage_weather/schema/site.xsd">
+   <license>https://dd.weather.gc.ca/doc/LICENCE_GENERAL.txt</license>
+   <dateTime name="xmlCreation" zone="UTC" UTCOffset="0">
+      <year>2026</year>
+      <month name="July">07</month>
+      <day name="Thursday">02</day>
+      <hour>12</hour>
+      <minute>42</minute>
+      <timeStamp>20260702124223</timeStamp>
+      <textSummary>Thursday July 02, 2026 at 12:42 UTC</textSummary>
+   </dateTime>
+   <dateTime name="xmlCreation" zone="NDT" UTCOffset="-2.5">
+      <year>2026</year>
+      <month name="July">07</month>
+      <day name="Thursday">02</day>
+      <hour>10</hour>
+      <minute>12</minute>
+      <timeStamp>20260702101223</timeStamp>
+      <textSummary>Thursday July 02, 2026 at 10:12 NDT</textSummary>
+   </dateTime>
+   <location>
+      <continent>North America</continent>
+      <country code="ca">Canada</country>
+      <province code="nl">Newfoundland and Labrador</province>
+      <name code="s0000507" lat="49.18N" lon="57.42W">Deer Lake</name>
+      <region>Deer Lake - Humber Valley</region>
+   </location>
+   <warnings/>
+   <currentConditions>
+      <station code="ydf" lat="49.21N" lon="57.39W">Deer Lake Airport</station>
+      <dateTime name="observation" zone="UTC" UTCOffset="0">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>12</hour>
+         <minute>41</minute>
+         <timeStamp>20260702124100</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 12:41 UTC</textSummary>
+      </dateTime>
+      <dateTime name="observation" zone="NDT" UTCOffset="-2.5">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>10</hour>
+         <minute>11</minute>
+         <timeStamp>20260702101100</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 10:11 NDT</textSummary>
+      </dateTime>
+      <condition>Mostly Cloudy</condition>
+      <iconCode format="gif">03</iconCode>
+      <temperature unitType="metric" units="C" qaValue="100">16.4</temperature>
+      <dewpoint unitType="metric" units="C" qaValue="100">15.2</dewpoint>
+      <pressure unitType="metric" units="kPa" change="0.05" tendency="falling" qaValue="100">100.6</pressure>
+      <visibility unitType="metric" units="km" qaValue="100">11.3</visibility>
+      <relativeHumidity units="%" qaValue="100">93</relativeHumidity>
+      <wind>
+         <speed unitType="metric" units="km/h" qaValue="100">8</speed>
+         <gust unitType="metric" units="km/h"></gust>
+         <direction qaValue="100">SW</direction>
+         <bearing units="degrees" qaValue="100">224.0</bearing>
+      </wind>
+   </currentConditions>
+   <forecastGroup>
+      <dateTime name="forecastIssue" zone="UTC" UTCOffset="0">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>10</hour>
+         <minute>22</minute>
+         <timeStamp>20260702102200</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 10:22 UTC</textSummary>
+      </dateTime>
+      <dateTime name="forecastIssue" zone="NDT" UTCOffset="-2.5">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>07</hour>
+         <minute>52</minute>
+         <timeStamp>20260702075200</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 07:52 NDT</textSummary>
+      </dateTime>
+      <regionalNormals>
+         <textSummary>Low 10. High 22.</textSummary>
+         <temperature unitType="metric" units="C" class="high">22</temperature>
+         <temperature unitType="metric" units="C" class="low">10</temperature>
+      </regionalNormals>
+      <forecast>
+         <period textForecastName="Today">Thursday</period>
+         <textSummary>Periods of rain. Rain with a few thunderstorms this morning and with periods of drizzle this afternoon. Amount 10 mm except locally 20 mm in thunderstorms. Wind south 20 km/h becoming light this afternoon. High 20. Humidex 25. UV index 2 or low.</textSummary>
+         <cloudPrecip>
+            <textSummary>Periods of rain. Rain with a few thunderstorms this morning and with periods of drizzle this afternoon.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">12</iconCode>
+            <pop units="%"></pop>
+            <textSummary>Periods of rain or drizzle</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>High 20.</textSummary>
+            <temperature unitType="metric" units="C" class="high">20</temperature>
+         </temperatures>
+         <winds>
+            <textSummary>Wind south 20 km/h becoming light this afternoon.</textSummary>
+            <wind index="1" rank="major">
+               <speed unitType="metric" units="km/h">20</speed>
+               <gust unitType="metric" units="km/h">00</gust>
+               <direction>S</direction>
+               <bearing units="degrees">18</bearing>
+            </wind>
+            <wind index="2" rank="major">
+               <speed unitType="metric" units="km/h">10</speed>
+               <gust unitType="metric" units="km/h">00</gust>
+               <direction>VR</direction>
+               <bearing units="degrees">99</bearing>
+            </wind>
+         </winds>
+         <precipitation>
+            <textSummary>Amount 10 mm except locally 20 mm in thunderstorms.</textSummary>
+            <precipType start="10" end="14">rain</precipType>
+            <precipType start="14" end="20">rain and drizzle</precipType>
+            <accumulation>
+               <name>rain</name>
+               <amount unitType="metric" units="mm">10</amount>
+            </accumulation>
+         </precipitation>
+         <windChill/>
+         <uv category="low">
+            <index>2</index>
+            <textSummary>UV index 2 or low.</textSummary>
+         </uv>
+         <relativeHumidity units="%">75</relativeHumidity>
+         <humidex>
+            <calculated>25</calculated>
+            <textSummary>Humidex 25.</textSummary>
+         </humidex>
+      </forecast>
+      <forecast>
+         <period textForecastName="Tonight">Thursday night</period>
+         <textSummary>Periods of drizzle. Fog patches developing this evening. Low 14.</textSummary>
+         <cloudPrecip>
+            <textSummary>Periods of drizzle.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">28</iconCode>
+            <pop units="%"></pop>
+            <textSummary>Periods of drizzle</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>Low 14.</textSummary>
+            <temperature unitType="metric" units="C" class="low">14</temperature>
+         </temperatures>
+         <winds>
+            <wind index="1" rank="major">
+               <speed unitType="metric" units="km/h">10</speed>
+               <gust unitType="metric" units="km/h">00</gust>
+               <direction>VR</direction>
+               <bearing units="degrees">99</bearing>
+            </wind>
+         </winds>
+         <precipitation>
+            <textSummary/>
+            <precipType start="20" end="32">drizzle</precipType>
+         </precipitation>
+         <windChill/>
+         <visibility>
+            <otherVisib cause="other">
+               <textSummary>Fog patches developing this evening.</textSummary>
+            </otherVisib>
+         </visibility>
+         <relativeHumidity units="%">95</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Friday">Friday</period>
+         <textSummary>A mix of sun and cloud. 60 percent chance of drizzle in the morning. 40 percent chance of showers late in the afternoon. Fog patches dissipating near noon. High 25. Humidex 31. UV index 8 or very high.</textSummary>
+         <cloudPrecip>
+            <textSummary>A mix of sun and cloud. 60 percent chance of drizzle in the morning. 40 percent chance of showers late in the afternoon.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">28</iconCode>
+            <pop units="%">60</pop>
+            <textSummary>Periods of drizzle or rain</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>High 25.</textSummary>
+            <temperature unitType="metric" units="C" class="high">25</temperature>
+         </temperatures>
+         <winds>
+            <wind index="1" rank="major">
+               <speed unitType="metric" units="km/h">10</speed>
+               <gust unitType="metric" units="km/h">00</gust>
+               <direction>VR</direction>
+               <bearing units="degrees">99</bearing>
+            </wind>
+         </winds>
+         <precipitation>
+            <textSummary/>
+            <precipType start="32" end="36">drizzle</precipType>
+            <precipType start="42" end="44">rain</precipType>
+         </precipitation>
+         <windChill/>
+         <visibility>
+            <otherVisib cause="other">
+               <textSummary>Fog patches dissipating near noon.</textSummary>
+            </otherVisib>
+         </visibility>
+         <uv category="very high">
+            <index>8</index>
+            <textSummary>UV index 8 or very high.</textSummary>
+         </uv>
+         <relativeHumidity units="%">70</relativeHumidity>
+         <humidex>
+            <calculated>31</calculated>
+            <textSummary>Humidex 31.</textSummary>
+         </humidex>
+      </forecast>
+      <forecast>
+         <period textForecastName="Friday night">Friday night</period>
+         <textSummary>Showers. Low 18.</textSummary>
+         <cloudPrecip>
+            <textSummary>Showers.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">12</iconCode>
+            <pop units="%"></pop>
+            <textSummary>Showers</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>Low 18.</textSummary>
+            <temperature unitType="metric" units="C" class="low">18</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="44" end="56">rain</precipType>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">90</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Saturday">Saturday</period>
+         <textSummary>Cloudy with 60 percent chance of showers. High 24.</textSummary>
+         <cloudPrecip>
+            <textSummary>Cloudy with 60 percent chance of showers.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">12</iconCode>
+            <pop units="%">60</pop>
+            <textSummary>Chance of showers</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>High 24.</textSummary>
+            <temperature unitType="metric" units="C" class="high">24</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="56" end="68">rain</precipType>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">85</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Saturday night">Saturday night</period>
+         <textSummary>Cloudy periods. Low 9.</textSummary>
+         <cloudPrecip>
+            <textSummary>Cloudy periods.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">32</iconCode>
+            <pop units="%"></pop>
+            <textSummary>Cloudy periods</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>Low 9.</textSummary>
+            <temperature unitType="metric" units="C" class="low">9</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="" end=""/>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">95</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Sunday">Sunday</period>
+         <textSummary>Cloudy. High 14.</textSummary>
+         <cloudPrecip>
+            <textSummary>Cloudy.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">10</iconCode>
+            <pop units="%"></pop>
+            <textSummary>Cloudy</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>High 14.</textSummary>
+            <temperature unitType="metric" units="C" class="high">14</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="" end=""/>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">70</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Sunday night">Sunday night</period>
+         <textSummary>Cloudy periods. Low 7.</textSummary>
+         <cloudPrecip>
+            <textSummary>Cloudy periods.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">32</iconCode>
+            <pop units="%"></pop>
+            <textSummary>Cloudy periods</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>Low 7.</textSummary>
+            <temperature unitType="metric" units="C" class="low">7</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="" end=""/>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">80</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Monday">Monday</period>
+         <textSummary>Showers. High 19.</textSummary>
+         <cloudPrecip>
+            <textSummary>Showers.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">12</iconCode>
+            <pop units="%"></pop>
+            <textSummary>Showers</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>High 19.</textSummary>
+            <temperature unitType="metric" units="C" class="high">19</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="107" end="110">rain</precipType>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">55</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Monday night">Monday night</period>
+         <textSummary>Cloudy periods. Low 7.</textSummary>
+         <cloudPrecip>
+            <textSummary>Cloudy periods.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">32</iconCode>
+            <pop units="%"></pop>
+            <textSummary>Cloudy periods</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>Low 7.</textSummary>
+            <temperature unitType="metric" units="C" class="low">7</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="" end=""/>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">85</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Tuesday">Tuesday</period>
+         <textSummary>A mix of sun and cloud. High 28.</textSummary>
+         <cloudPrecip>
+            <textSummary>A mix of sun and cloud.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">02</iconCode>
+            <pop units="%"></pop>
+            <textSummary>A mix of sun and cloud</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>High 28.</textSummary>
+            <temperature unitType="metric" units="C" class="high">28</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="" end=""/>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">35</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Tuesday night">Tuesday night</period>
+         <textSummary>Cloudy periods. Low 13.</textSummary>
+         <cloudPrecip>
+            <textSummary>Cloudy periods.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">32</iconCode>
+            <pop units="%"></pop>
+            <textSummary>Cloudy periods</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>Low 13.</textSummary>
+            <temperature unitType="metric" units="C" class="low">13</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="" end=""/>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">75</relativeHumidity>
+         <humidex/>
+      </forecast>
+      <forecast>
+         <period textForecastName="Wednesday">Wednesday</period>
+         <textSummary>A mix of sun and cloud. High 28.</textSummary>
+         <cloudPrecip>
+            <textSummary>A mix of sun and cloud.</textSummary>
+         </cloudPrecip>
+         <abbreviatedForecast>
+            <iconCode format="gif">02</iconCode>
+            <pop units="%"></pop>
+            <textSummary>A mix of sun and cloud</textSummary>
+         </abbreviatedForecast>
+         <temperatures>
+            <textSummary>High 28.</textSummary>
+            <temperature unitType="metric" units="C" class="high">28</temperature>
+         </temperatures>
+         <winds/>
+         <precipitation>
+            <textSummary/>
+            <precipType start="" end=""/>
+         </precipitation>
+         <windChill/>
+         <relativeHumidity units="%">45</relativeHumidity>
+         <humidex/>
+      </forecast>
+   </forecastGroup>
+   <hourlyForecastGroup>
+      <dateTime name="forecastIssue" zone="UTC" UTCOffset="0">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>10</hour>
+         <minute>22</minute>
+         <timeStamp>20260702102200</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 10:22 UTC</textSummary>
+      </dateTime>
+      <dateTime name="forecastIssue" zone="NDT" UTCOffset="-2.5">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>07</hour>
+         <minute>52</minute>
+         <timeStamp>20260702075200</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 07:52 NDT</textSummary>
+      </dateTime>
+      <hourlyForecast dateTimeUTC="202607021300">
+         <condition>Periods of rain or thunderstorms</condition>
+         <iconCode format="png">09</iconCode>
+         <temperature unitType="metric" units="C">16</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">20</speed>
+            <direction windDirFull="South">S</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>1</index>
+         </uv>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607021400">
+         <condition>Periods of rain or drizzle</condition>
+         <iconCode format="png">12</iconCode>
+         <temperature unitType="metric" units="C">17</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">20</speed>
+            <direction windDirFull="South">S</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>1</index>
+         </uv>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607021500">
+         <condition>Periods of rain or drizzle</condition>
+         <iconCode format="png">12</iconCode>
+         <temperature unitType="metric" units="C">17</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">20</speed>
+            <direction windDirFull="South">S</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>2</index>
+         </uv>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607021600">
+         <condition>Periods of rain or drizzle</condition>
+         <iconCode format="png">12</iconCode>
+         <temperature unitType="metric" units="C">18</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">20</speed>
+            <direction windDirFull="South">S</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>1</index>
+         </uv>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607021700">
+         <condition>Periods of rain or drizzle</condition>
+         <iconCode format="png">12</iconCode>
+         <temperature unitType="metric" units="C">18</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>1</index>
+         </uv>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607021800">
+         <condition>Periods of rain or drizzle</condition>
+         <iconCode format="png">12</iconCode>
+         <temperature unitType="metric" units="C">19</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>1</index>
+         </uv>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607021900">
+         <condition>Periods of rain or drizzle</condition>
+         <iconCode format="png">12</iconCode>
+         <temperature unitType="metric" units="C">19</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>1</index>
+         </uv>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607022000">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">20</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric">25</humidex>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607022100">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">20</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric">25</humidex>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607022200">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">19</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607022300">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">19</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030000">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">18</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030100">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">17</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030200">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">17</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030300">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">16</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030400">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">15</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030500">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">15</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030600">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">14</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030700">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">14</temperature>
+         <lop category="High" units="%">100</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030800">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">14</temperature>
+         <lop category="Medium" units="%">60</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607030900">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">14</temperature>
+         <lop category="Medium" units="%">60</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607031000">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">15</temperature>
+         <lop category="Medium" units="%">60</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>1</index>
+         </uv>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607031100">
+         <condition>Periods of drizzle</condition>
+         <iconCode format="png">28</iconCode>
+         <temperature unitType="metric" units="C">16</temperature>
+         <lop category="Medium" units="%">60</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>2</index>
+         </uv>
+      </hourlyForecast>
+      <hourlyForecast dateTimeUTC="202607031200">
+         <condition>A mix of sun and cloud</condition>
+         <iconCode format="png">02</iconCode>
+         <temperature unitType="metric" units="C">17</temperature>
+         <lop category="Nil" units="%">0</lop>
+         <windChill unitType="metric"/>
+         <humidex unitType="metric"/>
+         <wind>
+            <speed unitType="metric" units="km/h">10</speed>
+            <direction windDirFull="Variable direction">VR</direction>
+            <gust unitType="metric" units="km/h"/>
+         </wind>
+         <uv>
+            <index>5</index>
+         </uv>
+      </hourlyForecast>
+   </hourlyForecastGroup>
+   <riseSet>
+      <disclaimer>The information provided here, for the times of the rise and set of the sun, is an estimate included as a convenience to our clients. Values shown here may differ from the official sunrise/sunset data available from (http://hia-iha.nrc-cnrc.gc.ca/sunrise_e.html)</disclaimer>
+      <dateTime name="sunrise" zone="UTC" UTCOffset="0">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>07</hour>
+         <minute>49</minute>
+         <timeStamp>20260702074900</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 07:49 UTC</textSummary>
+      </dateTime>
+      <dateTime name="sunrise" zone="NDT" UTCOffset="-2.5">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>05</hour>
+         <minute>19</minute>
+         <timeStamp>20260702051900</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 05:19 NDT</textSummary>
+      </dateTime>
+      <dateTime name="sunset" zone="UTC" UTCOffset="0">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>23</hour>
+         <minute>58</minute>
+         <timeStamp>20260702235800</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 23:58 UTC</textSummary>
+      </dateTime>
+      <dateTime name="sunset" zone="NDT" UTCOffset="-2.5">
+         <year>2026</year>
+         <month name="July">07</month>
+         <day name="Thursday">02</day>
+         <hour>21</hour>
+         <minute>28</minute>
+         <timeStamp>20260702212800</timeStamp>
+         <textSummary>Thursday July 02, 2026 at 21:28 NDT</textSummary>
+      </dateTime>
+   </riseSet>
+</siteData>

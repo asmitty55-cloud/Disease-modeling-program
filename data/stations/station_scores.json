@@ -1,0 +1,192 @@
+[
+  {
+    "station_id": "badger_aut",
+    "name": "Badger (AUT)",
+    "climate_id": "8400301",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "status": "validated_current_or_local_weather",
+    "models_supported": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "current_year_validation": "downloaded_but_unparseable",
+    "current_year_parsed_records": 0,
+    "current_year_temp_records": 0,
+    "current_year_temp_rh_records": 0,
+    "local_csv_found": true,
+    "local_csv_parsed_records": 720,
+    "update_enabled_before": false,
+    "update_enabled_proposed": false,
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ]
+  },
+  {
+    "station_id": "cormack_rcs",
+    "name": "Cormack RCS",
+    "climate_id": "8401295",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "status": "validated_current_or_local_weather",
+    "models_supported": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "current_year_validation": "file_missing",
+    "current_year_parsed_records": 0,
+    "current_year_temp_records": 0,
+    "current_year_temp_rh_records": 0,
+    "local_csv_found": true,
+    "local_csv_parsed_records": 720,
+    "update_enabled_before": false,
+    "update_enabled_proposed": false,
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ]
+  },
+  {
+    "station_id": "deerlake",
+    "name": "Deer Lake A",
+    "climate_id": "8401502",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "status": "validated_current_or_local_weather",
+    "models_supported": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "current_year_validation": "downloaded_but_unparseable",
+    "current_year_parsed_records": 0,
+    "current_year_temp_records": 0,
+    "current_year_temp_rh_records": 0,
+    "local_csv_found": true,
+    "local_csv_parsed_records": 720,
+    "update_enabled_before": true,
+    "update_enabled_proposed": true,
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ]
+  },
+  {
+    "station_id": "terra_nova_nat_park_cs",
+    "name": "Terra Nova Nat Park CS",
+    "climate_id": "8403851",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "status": "validated_current_or_local_weather",
+    "models_supported": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "current_year_validation": "file_missing",
+    "current_year_parsed_records": 0,
+    "current_year_temp_records": 0,
+    "current_year_temp_rh_records": 0,
+    "local_csv_found": true,
+    "local_csv_parsed_records": 720,
+    "update_enabled_before": false,
+    "update_enabled_proposed": false,
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ]
+  },
+  {
+    "station_id": "winterland_branch_hill",
+    "name": "Winterland Branch Hill",
+    "climate_id": "8404242",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "status": "validated_current_or_local_weather",
+    "models_supported": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "current_year_validation": "file_missing",
+    "current_year_parsed_records": 0,
+    "current_year_temp_records": 0,
+    "current_year_temp_rh_records": 0,
+    "local_csv_found": true,
+    "local_csv_parsed_records": 720,
+    "update_enabled_before": false,
+    "update_enabled_proposed": false,
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ]
+  },
+  {
+    "station_id": "gander",
+    "name": "Gander Intl A",
+    "climate_id": "8401703",
+    "score": 25,
+    "recommended_role": "candidate",
+    "status": "downloaded_but_not_usable",
+    "models_supported": [],
+    "potential_models_supported": [],
+    "current_year_validation": "downloaded_but_unparseable",
+    "current_year_parsed_records": 0,
+    "current_year_temp_records": 0,
+    "current_year_temp_rh_records": 0,
+    "local_csv_found": false,
+    "local_csv_parsed_records": 0,
+    "update_enabled_before": false,
+    "update_enabled_proposed": false,
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available"
+    ]
+  },
+  {
+    "station_id": "stjohns_area",
+    "name": "St. John's Area",
+    "climate_id": "",
+    "score": 15,
+    "recommended_role": "candidate",
+    "status": "missing_climate_id",
+    "models_supported": [],
+    "potential_models_supported": [],
+    "current_year_validation": null,
+    "current_year_parsed_records": 0,
+    "current_year_temp_records": 0,
+    "current_year_temp_rh_records": 0,
+    "local_csv_found": false,
+    "local_csv_parsed_records": 0,
+    "update_enabled_before": false,
+    "update_enabled_proposed": false,
+    "score_reasons": [
+      "+10 coordinates available",
+      "+5 province code available"
+    ]
+  }
+]

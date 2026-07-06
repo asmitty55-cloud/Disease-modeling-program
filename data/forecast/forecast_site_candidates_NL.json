@@ -1,0 +1,647 @@
+{
+  "province": "NL",
+  "base_url": "https://dd.weather.gc.ca/today/citypage_weather/NL/",
+  "candidate_count": 48,
+  "candidates": [
+    {
+      "site_code": "s0000116",
+      "name": "Badger",
+      "possible_names": [
+        "Badger",
+        "Grand Falls-Windsor and vicinity",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000323.186Z_MSC_CitypageWeather_s0000116_en.xml"
+    },
+    {
+      "site_code": "s0000018",
+      "name": "Bay Roberts",
+      "possible_names": [
+        "Bay Roberts",
+        "Avalon Peninsula North",
+        "St. John's Int'l Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000047.736Z_MSC_CitypageWeather_s0000018_en.xml"
+    },
+    {
+      "site_code": "s0000041",
+      "name": "Bonavista",
+      "possible_names": [
+        "Bonavista",
+        "Bonavista Peninsula",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000041_en.xml"
+    },
+    {
+      "site_code": "s0000117",
+      "name": "Buchans",
+      "possible_names": [
+        "Buchans",
+        "Buchans and the interior",
+        "Millertown",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000117_en.xml"
+    },
+    {
+      "site_code": "s0000032",
+      "name": "Burgeo",
+      "possible_names": [
+        "Burgeo",
+        "Burgeo - Ramea",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000221.678Z_MSC_CitypageWeather_s0000032_en.xml"
+    },
+    {
+      "site_code": "s0000668",
+      "name": "Campbellton",
+      "possible_names": [
+        "Campbellton",
+        "Bay of Exploits",
+        "Gander Int'l Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000143.063Z_MSC_CitypageWeather_s0000668_en.xml"
+    },
+    {
+      "site_code": "s0000298",
+      "name": "Cape Race",
+      "possible_names": [
+        "Cape Race",
+        "Avalon Peninsula Southeast",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000298_en.xml"
+    },
+    {
+      "site_code": "s0000100",
+      "name": "Cartwright",
+      "possible_names": [
+        "Cartwright",
+        "Cartwright to Black Tickle",
+        "Cartwright Airport"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000128.718Z_MSC_CitypageWeather_s0000100_en.xml"
+    },
+    {
+      "site_code": "s0000859",
+      "name": "Cartwright Junction (Trans-Labrador Hwy)",
+      "possible_names": [
+        "Cartwright Junction (Trans-Labrador Hwy)",
+        "Eagle River",
+        "Cartwright Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000128.718Z_MSC_CitypageWeather_s0000859_en.xml"
+    },
+    {
+      "site_code": "s0000400",
+      "name": "Channel-Port aux Basques",
+      "possible_names": [
+        "Channel-Port aux Basques",
+        "Channel-Port aux Basques and vicinity",
+        "Port aux Basques",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000400_en.xml"
+    },
+    {
+      "site_code": "s0000832",
+      "name": "Churchill Falls",
+      "possible_names": [
+        "Churchill Falls",
+        "Churchill Falls and vicinity",
+        "Churchill Falls Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000144.385Z_MSC_CitypageWeather_s0000832_en.xml"
+    },
+    {
+      "site_code": "s0000466",
+      "name": "Clarenville",
+      "possible_names": [
+        "Clarenville",
+        "Clarenville and vicinity",
+        "Terra Nova National Park",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000466_en.xml"
+    },
+    {
+      "site_code": "s0000221",
+      "name": "Corner Brook",
+      "possible_names": [
+        "Corner Brook",
+        "Corner Brook and vicinity",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000247.627Z_MSC_CitypageWeather_s0000221_en.xml"
+    },
+    {
+      "site_code": "s0000115",
+      "name": "Daniel's Harbour",
+      "possible_names": [
+        "Daniel's Harbour",
+        "Parson's Pond - Hawke's Bay",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000351.797Z_MSC_CitypageWeather_s0000115_en.xml"
+    },
+    {
+      "site_code": "s0000507",
+      "name": "Deer Lake",
+      "possible_names": [
+        "Deer Lake",
+        "Deer Lake - Humber Valley",
+        "Deer Lake Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000507_en.xml"
+    },
+    {
+      "site_code": "s0000112",
+      "name": "Englee",
+      "possible_names": [
+        "Englee",
+        "Northern Peninsula East",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000112_en.xml"
+    },
+    {
+      "site_code": "s0000667",
+      "name": "Gander",
+      "possible_names": [
+        "Gander",
+        "Gander and vicinity",
+        "Gander Int'l Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000143.063Z_MSC_CitypageWeather_s0000667_en.xml"
+    },
+    {
+      "site_code": "s0000475",
+      "name": "Grand Bank",
+      "possible_names": [
+        "Grand Bank",
+        "Burin Peninsula",
+        "Winterland Branch Hill",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000475_en.xml"
+    },
+    {
+      "site_code": "s0000118",
+      "name": "Grand Falls-Windsor",
+      "possible_names": [
+        "Grand Falls-Windsor",
+        "Grand Falls-Windsor and vicinity",
+        "Badger",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000323.186Z_MSC_CitypageWeather_s0000118_en.xml"
+    },
+    {
+      "site_code": "s0000457",
+      "name": "Gros Morne",
+      "possible_names": [
+        "Gros Morne",
+        "Berry Hill",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000457_en.xml"
+    },
+    {
+      "site_code": "s0000860",
+      "name": "Gull Island Rapids (Trans-Labrador Hwy)",
+      "possible_names": [
+        "Gull Island Rapids (Trans-Labrador Hwy)",
+        "Churchill Valley",
+        "CFB Goose Bay",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000226.663Z_MSC_CitypageWeather_s0000860_en.xml"
+    },
+    {
+      "site_code": "s0000780",
+      "name": "Happy Valley-Goose Bay",
+      "possible_names": [
+        "Happy Valley-Goose Bay",
+        "Upper Lake Melville",
+        "CFB Goose Bay",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000226.663Z_MSC_CitypageWeather_s0000780_en.xml"
+    },
+    {
+      "site_code": "s0000181",
+      "name": "Hopedale",
+      "possible_names": [
+        "Hopedale",
+        "Hopedale and vicinity"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000441.515Z_MSC_CitypageWeather_s0000181_en.xml"
+    },
+    {
+      "site_code": "s0000857",
+      "name": "L'Anse-au-Loup",
+      "possible_names": [
+        "L'Anse-au-Loup",
+        "Red Bay to L'Anse-au-Clair",
+        "Blanc-Sablon Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000047.075Z_MSC_CitypageWeather_s0000857_en.xml"
+    },
+    {
+      "site_code": "s0000079",
+      "name": "La Scie",
+      "possible_names": [
+        "La Scie",
+        "Green Bay - White Bay",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000079_en.xml"
+    },
+    {
+      "site_code": "s0000737",
+      "name": "Labrador City",
+      "possible_names": [
+        "Labrador City",
+        "Labrador City and Wabush",
+        "Wabush Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000131.610Z_MSC_CitypageWeather_s0000737_en.xml"
+    },
+    {
+      "site_code": "s0000669",
+      "name": "Lewisporte",
+      "possible_names": [
+        "Lewisporte",
+        "Bay of Exploits",
+        "Gander Int'l Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000143.063Z_MSC_CitypageWeather_s0000669_en.xml"
+    },
+    {
+      "site_code": "s0000526",
+      "name": "Makkovik",
+      "possible_names": [
+        "Makkovik",
+        "Postville - Makkovik",
+        "Makkovik Airport"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000118.063Z_MSC_CitypageWeather_s0000526_en.xml"
+    },
+    {
+      "site_code": "s0000220",
+      "name": "Marble Mountain",
+      "possible_names": [
+        "Marble Mountain",
+        "Corner Brook and vicinity",
+        "Corner Brook",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000247.627Z_MSC_CitypageWeather_s0000220_en.xml"
+    },
+    {
+      "site_code": "s0000594",
+      "name": "Mary's Harbour",
+      "possible_names": [
+        "Mary's Harbour",
+        "Norman Bay to Lodge Bay",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000129.174Z_MSC_CitypageWeather_s0000594_en.xml"
+    },
+    {
+      "site_code": "s0000474",
+      "name": "Marystown",
+      "possible_names": [
+        "Marystown",
+        "Burin Peninsula",
+        "Winterland Branch Hill",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000474_en.xml"
+    },
+    {
+      "site_code": "s0000016",
+      "name": "Musgrave Harbour",
+      "possible_names": [
+        "Musgrave Harbour",
+        "Bonavista North",
+        "Pool's Island",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000016_en.xml"
+    },
+    {
+      "site_code": "s0000162",
+      "name": "Nain",
+      "possible_names": [
+        "Nain",
+        "Nain and vicinity",
+        "Nain Airport"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000162_en.xml"
+    },
+    {
+      "site_code": "s0000017",
+      "name": "New-Wes-Valley",
+      "possible_names": [
+        "New-Wes-Valley",
+        "Bonavista North",
+        "Pool's Island",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000017_en.xml"
+    },
+    {
+      "site_code": "s0000082",
+      "name": "Placentia",
+      "possible_names": [
+        "Placentia",
+        "Avalon Peninsula Southwest",
+        "Argentia",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000082_en.xml"
+    },
+    {
+      "site_code": "s0000114",
+      "name": "Port au Choix",
+      "possible_names": [
+        "Port au Choix",
+        "Port Saunders and the Straits",
+        "Daniel's Harbour",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000351.797Z_MSC_CitypageWeather_s0000114_en.xml"
+    },
+    {
+      "site_code": "s0000858",
+      "name": "Rigolet",
+      "possible_names": [
+        "Rigolet",
+        "Rigolet and vicinity"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000858_en.xml"
+    },
+    {
+      "site_code": "s0000456",
+      "name": "Rocky Harbour",
+      "possible_names": [
+        "Rocky Harbour",
+        "Gros Morne",
+        "Berry Hill",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000456_en.xml"
+    },
+    {
+      "site_code": "s0000019",
+      "name": "St. Alban's",
+      "possible_names": [
+        "St. Alban's",
+        "Connaigre",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000019_en.xml"
+    },
+    {
+      "site_code": "s0000128",
+      "name": "St. Anthony",
+      "possible_names": [
+        "St. Anthony",
+        "Northern Peninsula East",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000128_en.xml"
+    },
+    {
+      "site_code": "s0000280",
+      "name": "St. John's",
+      "possible_names": [
+        "St. John's",
+        "St. John's and vicinity",
+        "St. John's Int'l Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000047.736Z_MSC_CitypageWeather_s0000280_en.xml"
+    },
+    {
+      "site_code": "s0000039",
+      "name": "St. Lawrence",
+      "possible_names": [
+        "St. Lawrence",
+        "Burin Peninsula",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000039_en.xml"
+    },
+    {
+      "site_code": "s0000567",
+      "name": "Stephenville",
+      "possible_names": [
+        "Stephenville",
+        "Bay St. George",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000567_en.xml"
+    },
+    {
+      "site_code": "s0000467",
+      "name": "Terra Nova (National Park)",
+      "possible_names": [
+        "Terra Nova (National Park)",
+        "Terra Nova",
+        "Terra Nova National Park",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000467_en.xml"
+    },
+    {
+      "site_code": "s0000122",
+      "name": "Twillingate",
+      "possible_names": [
+        "Twillingate",
+        "Bay of Exploits",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000122_en.xml"
+    },
+    {
+      "site_code": "s0000736",
+      "name": "Wabush Lake",
+      "possible_names": [
+        "Wabush Lake",
+        "Labrador City and Wabush",
+        "Wabush Airport",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000131.610Z_MSC_CitypageWeather_s0000736_en.xml"
+    },
+    {
+      "site_code": "s0000473",
+      "name": "Winterland",
+      "possible_names": [
+        "Winterland",
+        "Burin Peninsula",
+        "Winterland Branch Hill",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000473_en.xml"
+    },
+    {
+      "site_code": "s0000042",
+      "name": "Wreckhouse",
+      "possible_names": [
+        "Wreckhouse",
+        "Channel-Port aux Basques and vicinity",
+        "rain"
+      ],
+      "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000042_en.xml"
+    }
+  ],
+  "match_report": {
+    "deerlake": {
+      "target": "Deer Lake",
+      "matches": [
+        {
+          "score": 100,
+          "site_code": "s0000507",
+          "name": "Deer Lake",
+          "possible_names": [
+            "Deer Lake",
+            "Deer Lake - Humber Valley",
+            "Deer Lake Airport",
+            "rain"
+          ],
+          "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000507_en.xml"
+        },
+        {
+          "score": 50,
+          "site_code": "s0000736",
+          "name": "Wabush Lake",
+          "possible_names": [
+            "Wabush Lake",
+            "Labrador City and Wabush",
+            "Wabush Airport",
+            "rain"
+          ],
+          "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000131.610Z_MSC_CitypageWeather_s0000736_en.xml"
+        }
+      ]
+    },
+    "cormack_rcs": {
+      "target": "Deer Lake",
+      "matches": [
+        {
+          "score": 100,
+          "site_code": "s0000507",
+          "name": "Deer Lake",
+          "possible_names": [
+            "Deer Lake",
+            "Deer Lake - Humber Valley",
+            "Deer Lake Airport",
+            "rain"
+          ],
+          "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000507_en.xml"
+        },
+        {
+          "score": 50,
+          "site_code": "s0000736",
+          "name": "Wabush Lake",
+          "possible_names": [
+            "Wabush Lake",
+            "Labrador City and Wabush",
+            "Wabush Airport",
+            "rain"
+          ],
+          "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000131.610Z_MSC_CitypageWeather_s0000736_en.xml"
+        }
+      ]
+    },
+    "badger_aut": {
+      "target": "Grand Falls-Windsor",
+      "matches": [
+        {
+          "score": 100,
+          "site_code": "s0000118",
+          "name": "Grand Falls-Windsor",
+          "possible_names": [
+            "Grand Falls-Windsor",
+            "Grand Falls-Windsor and vicinity",
+            "Badger",
+            "rain"
+          ],
+          "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000323.186Z_MSC_CitypageWeather_s0000118_en.xml"
+        },
+        {
+          "score": 33,
+          "site_code": "s0000832",
+          "name": "Churchill Falls",
+          "possible_names": [
+            "Churchill Falls",
+            "Churchill Falls and vicinity",
+            "Churchill Falls Airport",
+            "rain"
+          ],
+          "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000144.385Z_MSC_CitypageWeather_s0000832_en.xml"
+        },
+        {
+          "score": 33,
+          "site_code": "s0000475",
+          "name": "Grand Bank",
+          "possible_names": [
+            "Grand Bank",
+            "Burin Peninsula",
+            "Winterland Branch Hill",
+            "rain"
+          ],
+          "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000475_en.xml"
+        }
+      ]
+    },
+    "winterland_branch_hill": {
+      "target": "Marystown",
+      "matches": [
+        {
+          "score": 100,
+          "site_code": "s0000474",
+          "name": "Marystown",
+          "possible_names": [
+            "Marystown",
+            "Burin Peninsula",
+            "Winterland Branch Hill",
+            "rain"
+          ],
+          "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000474_en.xml"
+        }
+      ]
+    },
+    "terra_nova_nat_park_cs": {
+      "target": "Clarenville",
+      "matches": [
+        {
+          "score": 100,
+          "site_code": "s0000466",
+          "name": "Clarenville",
+          "possible_names": [
+            "Clarenville",
+            "Clarenville and vicinity",
+            "Terra Nova National Park",
+            "rain"
+          ],
+          "url": "https://dd.weather.gc.ca/today/citypage_weather/NL/00/20260702T000504.019Z_MSC_CitypageWeather_s0000466_en.xml"
+        }
+      ]
+    }
+  }
+}

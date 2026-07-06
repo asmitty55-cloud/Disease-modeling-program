@@ -1,55 +1,443 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
+
 <head>
-    <title>Ag DSS - Stations</title>
+<head>
+  <meta charset="utf-8">
+  <title>Disease Modeling Program</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <style>
-        body {
-            font-family: Arial;
-            text-align: center;
-        }
+  leaflet@1.9.4/dist/leaflet.css"
+  />
 
-        h1 {
-            margin-top: 40px;
-        }
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background: #f5f7f9;
+      color: #1f2933;
+    }
 
-        .map {
-            margin-top: 40px;
-        }
+    header {
+      background: #204e2a;
+      color: white;
+      padding: 24px;
+    }
 
-        .station {
-            display: inline-block;
-            margin: 15px;
-            padding: 15px 25px;
-            border: 1px solid #333;
-            cursor: pointer;
-        }
-    </style>
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    select,
+    button {
+      font-size: 16px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccd5df;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 20px;
+      background: #2f7d32;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #256728;
+    }
+
+    .note {
+      background: #eef7ee;
+      border-left: 4px solid #2f7d32;
+      padding: 12px;
+      margin-top: 16px;
+      border-radius: 6px;
+    }
+
+    .muted {
+      color: #617080;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: white;
+      margin-right: 16px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    #map {
+      height: 600px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #d9e2ec;
+    }
+
+    .leaflet-popup-content button {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .station-dot {
+      background: #42a5f5;
+    }
+
+    .site-dot {
+      background: #43a047;
+    }
+  </style>
 </head>
 
 <body>
 
-<h1>Select Weather Station</h1>
+<header>
+  <h1>Disease Modeling Program</h1>
 
-<div class="map">
+  <nav>
+    /
+    /status
+  </nav>
+</header>
 
-    <div class="station" onclick="selectStation('stjohns')">St. John's</div>
-    <div class="station" onclick="selectStation('gander')">Gander</div>
-    <div class="station" onclick="selectStation('deerlake')">Deer Lake</div>
+<main>
 
-</div>
+  <div class="card">
+
+    <h2>Newfoundland Monitoring Network</h2>
+
+    <div id="map"></div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot station-dot"></div>
+        Weather Stations
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-dot site-dot"></div>
+        Production Sites
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Select Station/Site → Model</h2>
+
+    <p class="muted">
+      Crop selection has been removed. Choose a production site or weather station,
+      then choose the model.
+    </p>
+
+    <label for="siteSelect">Station/Site</label>
+    <select id="siteSelect"></select>
+
+    <label for="modelSelect">Model</label>
+    <select id="modelSelect">
+      <option value="delia">Cabbage root maggot / Delia radicum</option>
+      <option value="blight">Potato late blight</option>
+    </select>
+
+    <button id="openModel">Open model</button>
+
+    <div id="siteNote" class="note" style="display:none;"></div>
+
+  </div>
+
+  <div class="card">
+    <h3>Design notes</h3>
+
+    <ul>
+      <li>Springdale is included as a production site.</li>
+      <li>Badger (AUT) is used as the weather proxy for Springdale.</li>
+      <li>Delia temperature gapfill is Delia-only and flagged at each filled hourly record.</li>
+      <li>Late blight does not use network gapfill to fabricate RH, dew point, or precipitation.</li>
+    </ul>
+
+  </div>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 
-function selectStation(id) {
+let sites = [];
+let map;
 
-    localStorage.setItem("station", id);
+async function buildMap() {
 
-    window.location.href = "/crop";
+  const stationsResponse = await fetch('/stations.json');
+  const stations = await stationsResponse.json();
+
+  const productionResponse = await fetch('/production_sites.json');
+  const productionSites = await productionResponse.json();
+
+  map = L.map('map').setView([48.8, -56.2], 6);
+
+  L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap'
+    }
+  ).addTo(map);
+
+  stations.forEach(station => {
+
+    if (!station.lat || !station.lon) return;
+
+    const marker = L.circleMarker(
+      [station.lat, station.lon],
+      {
+        radius: 8,
+        color: '#1565c0',
+        fillColor: '#42a5f5',
+        fillOpacity: 0.95,
+        weight: 2
+      }
+    ).addTo(map);
+
+    marker.bindPopup(`
+      <strong>${station.name}</strong><br>
+      Weather Station<br><br>
+      <button onclick="selectSiteFromMap('${station.id}')">
+        Select
+      </button>
+    `);
+
+    if (station.radius_km) {
+
+      L.circle(
+        [station.lat, station.lon],
+        {
+          radius: station.radius_km * 1000,
+          color: '#42a5f5',
+          weight: 1,
+          fillOpacity: 0.08
+        }
+      ).addTo(map);
+
+    }
+
+  });
+
+  productionSites.forEach(site => {
+
+    if (!site.lat || !site.lon) return;
+
+    const marker = L.circleMarker(
+      [site.lat, site.lon],
+      {
+        radius: 10,
+        color: '#1b5e20',
+        fillColor: '#43a047',
+        fillOpacity: 1,
+        weight: 2
+      }
+    ).addTo(map);
+
+    marker.bindPopup(`
+      <strong>${site.name}</strong><br>
+      Production Site<br><br>
+      <button onclick="selectSiteFromMap('${site.id}')">
+        Select
+      </button>
+    `);
+
+  });
+
 }
+
+function selectSiteFromMap(siteId) {
+
+  const siteSelect = document.getElementById('siteSelect');
+
+  siteSelect.value = siteId;
+
+  updateSiteNote();
+
+  siteSelect.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+
+}
+
+async function loadSites() {
+
+  const response = await fetch('/api/sites');
+  const data = await response.json();
+
+  sites = data.sites || [];
+
+  const siteSelect = document.getElementById('siteSelect');
+
+  siteSelect.innerHTML = '';
+
+  for (const site of sites) {
+
+    const option = document.createElement('option');
+
+    option.value = site.id;
+    option.textContent = site.label || site.name || site.id;
+
+    siteSelect.appendChild(option);
+
+  }
+
+  const springdaleOption =
+    [...siteSelect.options].find(o => o.value === 'springdale');
+
+  if (springdaleOption) {
+    siteSelect.value = 'springdale';
+  }
+
+  updateSiteNote();
+
+}
+
+function updateSiteNote() {
+
+  const selected =
+    document.getElementById('siteSelect').value;
+
+  const site =
+    sites.find(s => s.id === selected);
+
+  const note =
+    document.getElementById('siteNote');
+
+  if (!site) {
+
+    note.style.display = 'none';
+    return;
+
+  }
+
+  let html = '';
+
+  if (site.type === 'production_site') {
+
+    html += `<strong>Production site:</strong> ${site.name}<br>`;
+    html += `<strong>Weather proxy:</strong> ${site.weather_station_id || 'not configured'}<br>`;
+
+  } else {
+
+    html += `<strong>Weather station:</strong> ${site.name}<br>`;
+
+  }
+
+  if (site.notes) {
+    html += `<span>${site.notes}</span>`;
+  }
+
+  note.innerHTML = html;
+  note.style.display = 'block';
+
+  const modelSelect =
+    document.getElementById('modelSelect');
+
+  for (const option of modelSelect.options) {
+
+    option.disabled =
+      !(site.models_supported || []).includes(option.value);
+
+  }
+
+  if (
+    modelSelect.selectedOptions[0] &&
+    modelSelect.selectedOptions[0].disabled
+  ) {
+
+    const firstAllowed =
+      [...modelSelect.options].find(o => !o.disabled);
+
+    if (firstAllowed) {
+      modelSelect.value = firstAllowed.value;
+    }
+
+  }
+
+}
+
+document
+  .getElementById('siteSelect')
+  .addEventListener('change', updateSiteNote);
+
+document
+  .getElementById('openModel')
+  .addEventListener('click', () => {
+
+    const site =
+      document.getElementById('siteSelect').value;
+
+    const model =
+      document.getElementById('modelSelect').value;
+
+    window.location.href =
+      `/model?site=${encodeURIComponent(site)}&model=${encodeURIComponent(model)}`;
+
+  });
+
+Promise.all([
+  loadSites(),
+  buildMap()
+]).catch(err => {
+
+  document.getElementById('siteSelect').innerHTML =
+    '<option>Error loading sites</option>';
+
+  console.error(err);
+
+});
 
 </script>
 
 </body>
 </html>
-``

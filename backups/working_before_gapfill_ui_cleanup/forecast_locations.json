@@ -1,0 +1,32 @@
+{
+  "deerlake": {
+    "forecast_source": "eccc_citypage",
+    "forecast_location_name": "Deer Lake",
+    "forecast_site_code": "s0000507",
+    "enabled": true
+  },
+  "cormack_rcs": {
+    "forecast_source": "eccc_citypage",
+    "forecast_location_name": "Deer Lake",
+    "forecast_site_code": "s0000507",
+    "enabled": true
+  },
+  "badger_aut": {
+    "forecast_source": "eccc_citypage",
+    "forecast_location_name": "Grand Falls-Windsor",
+    "forecast_site_code": "s0000118",
+    "enabled": true
+  },
+  "winterland_branch_hill": {
+    "forecast_source": "eccc_citypage",
+    "forecast_location_name": "Marystown",
+    "forecast_site_code": "s0000474",
+    "enabled": true
+  },
+  "terra_nova_nat_park_cs": {
+    "forecast_source": "eccc_citypage",
+    "forecast_location_name": "Clarenville",
+    "forecast_site_code": "s0000466",
+    "enabled": true
+  }
+}

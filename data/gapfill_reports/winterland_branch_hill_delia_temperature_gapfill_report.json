@@ -1,0 +1,26 @@
+{
+  "station_id": "winterland_branch_hill",
+  "status": "ok",
+  "model_scope": "delia",
+  "filled_temp_hours": 0,
+  "visited_missing_temp_rows": 120,
+  "remaining_missing_temp_after_backfill": 120,
+  "method": "bias_corrected_inverse_distance_weighting",
+  "max_distance_km": 250,
+  "max_donors": 3,
+  "bias_lookback_hours": 168,
+  "idw_power": 2,
+  "donor_station_ids_loaded_once": [
+    "badger_aut",
+    "cormack_rcs",
+    "deerlake",
+    "terra_nova_nat_park_cs"
+  ],
+  "examples": [],
+  "notes": [
+    "Only temp_c was backfilled.",
+    "Every filled hourly value is flagged with quality_flags and a gapfill metadata object.",
+    "RH, dew point, precipitation amount, wind, weather text, and wetness inputs were not filled.",
+    "Donor station weather maps were cached once per gapfill run to avoid repeated parsing."
+  ]
+}

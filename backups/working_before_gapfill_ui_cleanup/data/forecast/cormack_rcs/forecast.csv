@@ -1,0 +1,25 @@
+datetime,temp_c,dewpoint_c,rh,precip_mm,wind_kmh,weather,precip_probability_percent,source,forecast_location_name,forecast_site_code
+2026-07-02T13:00,16.0,,,,20.0,Periods of rain or thunderstorms,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T14:00,17.0,,,,20.0,Periods of rain or drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T15:00,17.0,,,,20.0,Periods of rain or drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T16:00,18.0,,,,20.0,Periods of rain or drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T17:00,18.0,,,,10.0,Periods of rain or drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T18:00,19.0,,,,10.0,Periods of rain or drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T19:00,19.0,,,,10.0,Periods of rain or drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T20:00,20.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T21:00,20.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T22:00,19.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-02T23:00,19.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T00:00,18.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T01:00,17.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T02:00,17.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T03:00,16.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T04:00,15.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T05:00,15.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T06:00,14.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T07:00,14.0,,,,10.0,Periods of drizzle,100.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T08:00,14.0,,,,10.0,Periods of drizzle,60.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T09:00,14.0,,,,10.0,Periods of drizzle,60.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T10:00,15.0,,,,10.0,Periods of drizzle,60.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T11:00,16.0,,,,10.0,Periods of drizzle,60.0,eccc_citypage_xml,Deer Lake,s0000507
+2026-07-03T12:00,17.0,,,,10.0,A mix of sun and cloud,0.0,eccc_citypage_xml,Deer Lake,s0000507

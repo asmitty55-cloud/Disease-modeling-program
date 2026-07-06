@@ -1,0 +1,61 @@
+{
+  "status": "ok",
+  "province": "NL",
+  "results": {
+    "deerlake": {
+      "station_id": "deerlake",
+      "status": "ok",
+      "site_code": "s0000507",
+      "location_name": "Deer Lake",
+      "records": 24,
+      "source_url": "https://dd.weather.gc.ca/today/citypage_weather/NL/12/20260702T124223.185Z_MSC_CitypageWeather_s0000507_en.xml",
+      "json": "data\\forecast\\deerlake\\forecast.json",
+      "csv": "data\\forecast\\deerlake\\forecast.csv",
+      "raw_xml": "data\\forecast\\deerlake\\citypage_latest.xml"
+    },
+    "cormack_rcs": {
+      "station_id": "cormack_rcs",
+      "status": "ok",
+      "site_code": "s0000507",
+      "location_name": "Deer Lake",
+      "records": 24,
+      "source_url": "https://dd.weather.gc.ca/today/citypage_weather/NL/12/20260702T124223.185Z_MSC_CitypageWeather_s0000507_en.xml",
+      "json": "data\\forecast\\cormack_rcs\\forecast.json",
+      "csv": "data\\forecast\\cormack_rcs\\forecast.csv",
+      "raw_xml": "data\\forecast\\cormack_rcs\\citypage_latest.xml"
+    },
+    "badger_aut": {
+      "station_id": "badger_aut",
+      "status": "ok",
+      "site_code": "s0000118",
+      "location_name": "Grand Falls-Windsor",
+      "records": 24,
+      "source_url": "https://dd.weather.gc.ca/today/citypage_weather/NL/12/20260702T120336.635Z_MSC_CitypageWeather_s0000118_en.xml",
+      "json": "data\\forecast\\badger_aut\\forecast.json",
+      "csv": "data\\forecast\\badger_aut\\forecast.csv",
+      "raw_xml": "data\\forecast\\badger_aut\\citypage_latest.xml"
+    },
+    "winterland_branch_hill": {
+      "station_id": "winterland_branch_hill",
+      "status": "ok",
+      "site_code": "s0000474",
+      "location_name": "Marystown",
+      "records": 24,
+      "source_url": "https://dd.weather.gc.ca/today/citypage_weather/NL/12/20260702T120228.975Z_MSC_CitypageWeather_s0000474_en.xml",
+      "json": "data\\forecast\\winterland_branch_hill\\forecast.json",
+      "csv": "data\\forecast\\winterland_branch_hill\\forecast.csv",
+      "raw_xml": "data\\forecast\\winterland_branch_hill\\citypage_latest.xml"
+    },
+    "terra_nova_nat_park_cs": {
+      "station_id": "terra_nova_nat_park_cs",
+      "status": "ok",
+      "site_code": "s0000466",
+      "location_name": "Clarenville",
+      "records": 24,
+      "source_url": "https://dd.weather.gc.ca/today/citypage_weather/NL/12/20260702T120140.950Z_MSC_CitypageWeather_s0000466_en.xml",
+      "json": "data\\forecast\\terra_nova_nat_park_cs\\forecast.json",
+      "csv": "data\\forecast\\terra_nova_nat_park_cs\\forecast.csv",
+      "raw_xml": "data\\forecast\\terra_nova_nat_park_cs\\citypage_latest.xml"
+    }
+  }
+}

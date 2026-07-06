@@ -1,0 +1,506 @@
+[
+  {
+    "station_id": "deerlake",
+    "name": "Deer Lake A",
+    "climate_id": "8401502",
+    "province": "NL",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "recommended_radius_km": 35,
+    "supported_models": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "proposed_update_enabled": true,
+    "current_update_enabled": true,
+    "validation_status": "validated_local_csv",
+    "status": "validated_current_or_local_weather",
+    "download_results": [
+      {
+        "download_status": "downloaded_but_unparseable",
+        "year": 2026,
+        "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401502_2026_P1H.csv",
+        "path": "data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
+        "error": null,
+        "validation_status": "downloaded_but_unparseable",
+        "file_exists": true,
+        "file_size_bytes": 761015,
+        "parsed_records": 0,
+        "usable_temp_records": 0,
+        "usable_rh_records": 0,
+        "usable_temp_and_rh_records": 0,
+        "usable_weather_text_records": 0,
+        "usable_precip_records": 0,
+        "first_datetime": null,
+        "last_datetime": null,
+        "validation_notes": [
+          "Raw CSV exists but could not be parsed.",
+          "'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte"
+        ]
+      }
+    ],
+    "local_validation": {
+      "local_csv_found": true,
+      "path": "data\\weather\\deer_lake.csv",
+      "validation_status": "downloaded_and_usable",
+      "file_size_bytes": 113593,
+      "parsed_records": 720,
+      "usable_temp_records": 551,
+      "usable_rh_records": 551,
+      "usable_temp_and_rh_records": 551,
+      "usable_weather_text_records": 274,
+      "usable_precip_records": 0,
+      "first_datetime": "2026-06-01T00:30",
+      "last_datetime": "2026-06-30T23:30",
+      "supports_delia": true,
+      "supports_blight": true,
+      "notes": [
+        "Raw CSV has usable temperature and relative humidity records."
+      ]
+    },
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ],
+    "csv_candidates": [
+      "data\\weather\\deerlake.csv",
+      "data\\weather\\deerlake\\raw.csv",
+      "data\\weather\\8401502.csv",
+      "data\\weather\\deerlake\\raw.csv",
+      "data\\weather\\deer_lake.csv"
+    ],
+    "raw_dir": "data\\weather\\deerlake\\raw"
+  },
+  {
+    "station_id": "cormack_rcs",
+    "name": "Cormack RCS",
+    "climate_id": "8401295",
+    "province": "NL",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "recommended_radius_km": 35,
+    "supported_models": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "proposed_update_enabled": false,
+    "current_update_enabled": false,
+    "validation_status": "validated_local_csv",
+    "status": "validated_current_or_local_weather",
+    "download_results": [
+      {
+        "download_status": "download_failed",
+        "year": 2026,
+        "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401295_2026_P1H.csv",
+        "path": "data\\weather\\cormack_rcs\\raw\\climate_hourly_NL_8401295_2026_P1H.csv",
+        "error": "HTTP Error 404: Not Found",
+        "validation_status": "file_missing",
+        "file_exists": false,
+        "file_size_bytes": 0,
+        "parsed_records": 0,
+        "usable_temp_records": 0,
+        "usable_rh_records": 0,
+        "usable_temp_and_rh_records": 0,
+        "usable_weather_text_records": 0,
+        "usable_precip_records": 0,
+        "first_datetime": null,
+        "last_datetime": null,
+        "validation_notes": [
+          "Raw CSV file does not exist."
+        ]
+      }
+    ],
+    "local_validation": {
+      "local_csv_found": true,
+      "path": "data\\weather\\cormack_rcs\\raw.csv",
+      "validation_status": "downloaded_and_usable",
+      "file_size_bytes": 114878,
+      "parsed_records": 720,
+      "usable_temp_records": 600,
+      "usable_rh_records": 600,
+      "usable_temp_and_rh_records": 600,
+      "usable_weather_text_records": 0,
+      "usable_precip_records": 600,
+      "first_datetime": "2026-06-01T00:30",
+      "last_datetime": "2026-06-30T23:30",
+      "supports_delia": true,
+      "supports_blight": true,
+      "notes": [
+        "Raw CSV has usable temperature and relative humidity records."
+      ]
+    },
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ],
+    "csv_candidates": [
+      "data\\weather\\cormack_rcs.csv",
+      "data\\weather\\cormack_rcs\\raw.csv",
+      "data\\weather\\8401295.csv",
+      "data\\weather\\cormack_rcs\\raw.csv"
+    ],
+    "raw_dir": "data\\weather\\cormack_rcs\\raw"
+  },
+  {
+    "station_id": "badger_aut",
+    "name": "Badger (AUT)",
+    "climate_id": "8400301",
+    "province": "NL",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "recommended_radius_km": 35,
+    "supported_models": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "proposed_update_enabled": false,
+    "current_update_enabled": false,
+    "validation_status": "validated_local_csv",
+    "status": "validated_current_or_local_weather",
+    "download_results": [
+      {
+        "download_status": "downloaded_but_unparseable",
+        "year": 2026,
+        "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8400301_2026_P1H.csv",
+        "path": "data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
+        "error": null,
+        "validation_status": "downloaded_but_unparseable",
+        "file_exists": true,
+        "file_size_bytes": 743948,
+        "parsed_records": 0,
+        "usable_temp_records": 0,
+        "usable_rh_records": 0,
+        "usable_temp_and_rh_records": 0,
+        "usable_weather_text_records": 0,
+        "usable_precip_records": 0,
+        "first_datetime": null,
+        "last_datetime": null,
+        "validation_notes": [
+          "Raw CSV exists but could not be parsed.",
+          "'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte"
+        ]
+      }
+    ],
+    "local_validation": {
+      "local_csv_found": true,
+      "path": "data\\weather\\badger_aut\\raw.csv",
+      "validation_status": "downloaded_and_usable",
+      "file_size_bytes": 115944,
+      "parsed_records": 720,
+      "usable_temp_records": 600,
+      "usable_rh_records": 600,
+      "usable_temp_and_rh_records": 600,
+      "usable_weather_text_records": 0,
+      "usable_precip_records": 600,
+      "first_datetime": "2026-06-01T00:30",
+      "last_datetime": "2026-06-30T23:30",
+      "supports_delia": true,
+      "supports_blight": true,
+      "notes": [
+        "Raw CSV has usable temperature and relative humidity records."
+      ]
+    },
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ],
+    "csv_candidates": [
+      "data\\weather\\badger_aut.csv",
+      "data\\weather\\badger_aut\\raw.csv",
+      "data\\weather\\8400301.csv",
+      "data\\weather\\badger_aut\\raw.csv"
+    ],
+    "raw_dir": "data\\weather\\badger_aut\\raw"
+  },
+  {
+    "station_id": "winterland_branch_hill",
+    "name": "Winterland Branch Hill",
+    "climate_id": "8404242",
+    "province": "NL",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "recommended_radius_km": 35,
+    "supported_models": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "proposed_update_enabled": false,
+    "current_update_enabled": false,
+    "validation_status": "validated_local_csv",
+    "status": "validated_current_or_local_weather",
+    "download_results": [
+      {
+        "download_status": "download_failed",
+        "year": 2026,
+        "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8404242_2026_P1H.csv",
+        "path": "data\\weather\\winterland_branch_hill\\raw\\climate_hourly_NL_8404242_2026_P1H.csv",
+        "error": "HTTP Error 404: Not Found",
+        "validation_status": "file_missing",
+        "file_exists": false,
+        "file_size_bytes": 0,
+        "parsed_records": 0,
+        "usable_temp_records": 0,
+        "usable_rh_records": 0,
+        "usable_temp_and_rh_records": 0,
+        "usable_weather_text_records": 0,
+        "usable_precip_records": 0,
+        "first_datetime": null,
+        "last_datetime": null,
+        "validation_notes": [
+          "Raw CSV file does not exist."
+        ]
+      }
+    ],
+    "local_validation": {
+      "local_csv_found": true,
+      "path": "data\\weather\\winterland_branch_hill\\raw.csv",
+      "validation_status": "downloaded_and_usable",
+      "file_size_bytes": 123655,
+      "parsed_records": 720,
+      "usable_temp_records": 600,
+      "usable_rh_records": 600,
+      "usable_temp_and_rh_records": 600,
+      "usable_weather_text_records": 0,
+      "usable_precip_records": 600,
+      "first_datetime": "2026-06-01T00:00",
+      "last_datetime": "2026-06-30T23:00",
+      "supports_delia": true,
+      "supports_blight": true,
+      "notes": [
+        "Raw CSV has usable temperature and relative humidity records."
+      ]
+    },
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ],
+    "csv_candidates": [
+      "data\\weather\\winterland_branch_hill.csv",
+      "data\\weather\\winterland_branch_hill\\raw.csv",
+      "data\\weather\\8404242.csv",
+      "data\\weather\\winterland_branch_hill\\raw.csv"
+    ],
+    "raw_dir": "data\\weather\\winterland_branch_hill\\raw"
+  },
+  {
+    "station_id": "terra_nova_nat_park_cs",
+    "name": "Terra Nova Nat Park CS",
+    "climate_id": "8403851",
+    "province": "NL",
+    "score": 60,
+    "recommended_role": "supplementary",
+    "recommended_radius_km": 35,
+    "supported_models": [
+      "blight",
+      "delia"
+    ],
+    "potential_models_supported": [],
+    "proposed_update_enabled": false,
+    "current_update_enabled": false,
+    "validation_status": "validated_local_csv",
+    "status": "validated_current_or_local_weather",
+    "download_results": [
+      {
+        "download_status": "download_failed",
+        "year": 2026,
+        "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8403851_2026_P1H.csv",
+        "path": "data\\weather\\terra_nova_nat_park_cs\\raw\\climate_hourly_NL_8403851_2026_P1H.csv",
+        "error": "HTTP Error 404: Not Found",
+        "validation_status": "file_missing",
+        "file_exists": false,
+        "file_size_bytes": 0,
+        "parsed_records": 0,
+        "usable_temp_records": 0,
+        "usable_rh_records": 0,
+        "usable_temp_and_rh_records": 0,
+        "usable_weather_text_records": 0,
+        "usable_precip_records": 0,
+        "first_datetime": null,
+        "last_datetime": null,
+        "validation_notes": [
+          "Raw CSV file does not exist."
+        ]
+      }
+    ],
+    "local_validation": {
+      "local_csv_found": true,
+      "path": "data\\weather\\terra_nova_nat_park_cs\\raw.csv",
+      "validation_status": "downloaded_and_usable",
+      "file_size_bytes": 123133,
+      "parsed_records": 720,
+      "usable_temp_records": 600,
+      "usable_rh_records": 600,
+      "usable_temp_and_rh_records": 600,
+      "usable_weather_text_records": 0,
+      "usable_precip_records": 600,
+      "first_datetime": "2026-06-01T00:30",
+      "last_datetime": "2026-06-30T23:30",
+      "supports_delia": true,
+      "supports_blight": true,
+      "notes": [
+        "Raw CSV has usable temperature and relative humidity records."
+      ]
+    },
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available",
+      "+10 local CSV found",
+      "+10 local CSV supports Delia/root maggot",
+      "+15 local CSV supports blight"
+    ],
+    "csv_candidates": [
+      "data\\weather\\terra_nova_nat_park_cs.csv",
+      "data\\weather\\terra_nova_nat_park_cs\\raw.csv",
+      "data\\weather\\8403851.csv",
+      "data\\weather\\terra_nova_nat_park_cs\\raw.csv"
+    ],
+    "raw_dir": "data\\weather\\terra_nova_nat_park_cs\\raw"
+  },
+  {
+    "station_id": "gander",
+    "name": "Gander Intl A",
+    "climate_id": "8401703",
+    "province": "NL",
+    "score": 25,
+    "recommended_role": "candidate",
+    "recommended_radius_km": 30,
+    "supported_models": [],
+    "potential_models_supported": [],
+    "proposed_update_enabled": false,
+    "current_update_enabled": false,
+    "validation_status": "downloaded_but_unparseable",
+    "status": "downloaded_but_not_usable",
+    "download_results": [
+      {
+        "download_status": "downloaded_but_unparseable",
+        "year": 2026,
+        "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401703_2026_P1H.csv",
+        "path": "data\\weather\\gander\\raw\\climate_hourly_NL_8401703_2026_P1H.csv",
+        "error": null,
+        "validation_status": "downloaded_but_unparseable",
+        "file_exists": true,
+        "file_size_bytes": 776168,
+        "parsed_records": 0,
+        "usable_temp_records": 0,
+        "usable_rh_records": 0,
+        "usable_temp_and_rh_records": 0,
+        "usable_weather_text_records": 0,
+        "usable_precip_records": 0,
+        "first_datetime": null,
+        "last_datetime": null,
+        "validation_notes": [
+          "Raw CSV exists but could not be parsed.",
+          "'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte"
+        ]
+      }
+    ],
+    "local_validation": {
+      "local_csv_found": false,
+      "path": null,
+      "validation_status": "missing",
+      "parsed_records": 0,
+      "usable_temp_records": 0,
+      "usable_rh_records": 0,
+      "usable_temp_and_rh_records": 0,
+      "supports_delia": false,
+      "supports_blight": false,
+      "notes": [
+        "No local CSV found."
+      ]
+    },
+    "score_reasons": [
+      "+10 coordinates available",
+      "+10 climate ID available",
+      "+5 province code available"
+    ],
+    "csv_candidates": [
+      "data\\weather\\gander.csv",
+      "data\\weather\\gander\\raw.csv",
+      "data\\weather\\8401703.csv",
+      "data\\weather\\gander\\raw.csv"
+    ],
+    "raw_dir": "data\\weather\\gander\\raw"
+  },
+  {
+    "station_id": "stjohns_area",
+    "name": "St. John's Area",
+    "climate_id": "",
+    "province": "NL",
+    "score": 15,
+    "recommended_role": "candidate",
+    "recommended_radius_km": 30,
+    "supported_models": [],
+    "potential_models_supported": [],
+    "proposed_update_enabled": false,
+    "current_update_enabled": false,
+    "validation_status": "not_validated",
+    "status": "missing_climate_id",
+    "download_results": [
+      {
+        "download_status": "no_climate_id",
+        "year": null,
+        "url": null,
+        "path": null,
+        "error": null,
+        "validation_status": "no_climate_id",
+        "file_exists": false,
+        "file_size_bytes": 0,
+        "parsed_records": 0,
+        "usable_temp_records": 0,
+        "usable_rh_records": 0,
+        "usable_temp_and_rh_records": 0,
+        "usable_weather_text_records": 0,
+        "usable_precip_records": 0,
+        "first_datetime": null,
+        "last_datetime": null,
+        "validation_notes": [
+          "Station has no climate_id, so automatic ECCC download cannot be tested."
+        ]
+      }
+    ],
+    "local_validation": {
+      "local_csv_found": false,
+      "path": null,
+      "validation_status": "missing",
+      "parsed_records": 0,
+      "usable_temp_records": 0,
+      "usable_rh_records": 0,
+      "usable_temp_and_rh_records": 0,
+      "supports_delia": false,
+      "supports_blight": false,
+      "notes": [
+        "No local CSV found."
+      ]
+    },
+    "score_reasons": [
+      "+10 coordinates available",
+      "+5 province code available"
+    ],
+    "csv_candidates": [
+      "data\\weather\\stjohns_area.csv",
+      "data\\weather\\stjohns_area\\raw.csv"
+    ],
+    "raw_dir": "data\\weather\\stjohns_area\\raw"
+  }
+]

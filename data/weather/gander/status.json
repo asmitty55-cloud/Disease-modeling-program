@@ -1,0 +1,17 @@
+{
+  "station_id": "gander",
+  "last_update_attempt": "2026-06-26T13:42:54",
+  "status": "unavailable",
+  "record_count": 0,
+  "latest_valid_temperature_datetime": null,
+  "quality": {
+    "status": "unavailable",
+    "missing_temp_rows": null,
+    "missing_rh_rows": null,
+    "long_essential_data_gaps": [],
+    "notes": [
+      "Weather update failed for station 'gander': No weather records available for station 'gander'. Download results: [{'status': 'downloaded_but_unparseable', 'year': 2026, 'url': 'https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401703_2026_P1H.csv', 'path': 'data\\\\weather\\\\gander\\\\raw\\\\climate_hourly_NL_8401703_2026_P1H.csv', 'validation': {'validation_status': 'downloaded_but_unparseable', 'file_exists': True, 'file_size_bytes': 776168, 'parsed_records': 0, 'usable_temp_records': 0, 'usable_rh_records': 0, 'usable_temp_and_rh_records': 0, 'usable_weather_text_records': 0, 'usable_precip_records': 0, 'first_datetime': None, 'last_datetime': None, 'validation_notes': ['Raw CSV exists but could not be parsed.', \"'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte\"]}}]. CSV candidates: ['data\\\\weather\\\\gander.csv', 'data\\\\weather\\\\gander\\\\raw.csv', 'data\\\\weather\\\\8401703.csv', 'data\\\\weather\\\\gander\\\\raw.csv']",
+      "Unavailable model outputs were written so the web app can fail safely."
+    ]
+  }
+}

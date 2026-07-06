@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Ag DSS - Station Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        .leaflet-container {
+            overflow: hidden;
+            position: relative;
+            outline-style: none;
+            background: #ddd;
+        }
+
+        .leaflet-pane,
+        .leaflet-tile,
+        .leaflet-marker-icon,
+        .leaflet-marker-shadow,
+        .leaflet-tile-container,
+        .leaflet-pane > svg,
+        .leaflet-pane > canvas,
+        .leaflet-zoom-box,
+        .leaflet-image-layer,
+        .leaflet-layer {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .leaflet-container img {
+            max-width: none !important;
+            max-height: none !important;
+        }
+
+        .leaflet-tile {
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f2;
+            color: #1f2d1f;
+        }
+
+        header {
+            background: #1f5e2f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        header p {
+            margin: 8px 0 0 0;
+            opacity: 0.95;
+        }
+
+        .header-actions {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header-actions button {
+            border: 1px solid rgba(255,255,255,0.5);
+            background: white;
+            color: #1f5e2f;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .header-actions button:hover {
+            background: #eef8ea;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 22px auto;
+            padding: 0 16px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.9fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #d7dfd3;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            min-width: 0;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: #1f5e2f;
+        }
+
+        #map {
+            height: 680px;
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #bdd4e4;
+            background: #dcecff;
+        }
+
+        .map-fallback {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            color: #8a1c1c;
+            background: #ffebee;
+            border-radius: 12px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .legend-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .primary-dot {
+            background: #16803a;
+        }
+
+        .supplementary-dot {
+            background: #f0a500;
+        }
+
+        .candidate-dot {
+            background: #777777;
+        }
+
+        .station-list {
+            max-height: 575px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .station-list button {
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+            margin: 7px 0;
+            border: 1px solid #cfd8c8;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .station-list button:hover {
+            background: #eef8ea;
+            border-color: #1f5e2f;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            margin-left: 6px;
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        .badge-primary {
+            background: #dff3e3;
+            color: #0c6227;
+        }
+
+        .badge-supplementary {
+            background: #fff0c2;
+            color: #7a5100;
+        }
+
+        .badge-candidate {
+            background: #eeeeee;
+            color: #555555;
+        }
+
+        .selected-box {
+            display: none;
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #cfd8c8;
+            background: #f8fbf6;
+        }
+
+        .selected-box h3 {
+            margin-top: 0;
+        }
+
+        .choice-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .choice-buttons button {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #1f5e2f;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .choice-buttons button:hover {
+            background: #174824;
+        }
+
+        .notice {
+            margin-top: 14px;
+            padding: 12px;
+            background: #fff8e1;
+            border: 1px solid #e6d28a;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .small {
+            font-size: 13px;
+            color: #5d695d;
+            line-height: 1.35;
+        }
+
+        .error {
+            padding: 12px;
+            background: #ffebee;
+            border: 1px solid #ef9a9a;
+            border-radius: 8px;
+            color: #8a1c1c;
+        }
+
+        code {
+            background: #eef3ea;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 950px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            #map {
+                height: 560px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>Newfoundland Agriculture DSS</h1>
+    <p>Select a weather station to begin pest or disease advisory modelling.</p>
+
+    <div class="header-actions">
+        <button onclick="goStatus()">Station Status Dashboard</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="layout">
+        <div class="panel">
+            <h2>Weather Station Map</h2>
+            <div id="map"></div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-dot primary-dot"></span>
+                    Primary DSS station
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot supplementary-dot"></span>
+                    Supplementary station
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot candidate-dot"></span>
+                    Candidate / needs validation
+                </div>
+            </div>
+
+            <div class="notice">
+                Station circles show approximate weather-representation areas for DSS use.
+                They are not confirmed biological spread zones.
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Stations</h2>
+            <p class="small">
+                Choose a station from the map or list. Green stations are preferred DSS drivers.
+                Orange stations are acceptable supplementary stations. Grey stations need validation.
+            </p>
+
+            <div id="stationList" class="station-list">
+                Loading stations...
+            </div>
+
+            <div id="selectedBox" class="selected-box">
+                <h3 id="selectedName">Selected Station</h3>
+                <p id="selectedDetails" class="small"></p>
+
+                <div class="choice-buttons">
+                    <button onclick="goByCrop()">Filter by Crop</button>
+                    <button onclick="goByPest()">Choose Pest or Disease</button>
+                </div>
+            </div>
+
+            <div class="notice">
+                Use the <strong>Station Status Dashboard</strong> to check weather downloads, data quality, and model output availability.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let stations = [];
+let selectedStation = null;
+let map = null;
+let markerLayer = null;
+let radiusLayer = null;
+
+function loadScript(url) {
+    return new Promise(function(resolve, reject) {
+        const script = document.createElement("script");
+        script.src = url;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+    });
+}
+
+function loadLeaflet() {
+    if (typeof L !== "undefined") {
+        return Promise.resolve();
+    }
+
+    return loadScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js")
+        .catch(function() {
+            return loadScript("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js");
+        });
+}
+
+function goStatus() {
+    window.location.href = "/status";
+}
+
+function cleanText(value, fallback) {
+    if (value === undefined || value === null || value === "") {
+        return fallback;
+    }
+
+    return String(value);
+}
+
+function normalizeCoordinate(value) {
+    if (value === undefined || value === null || value === "") {
+        return null;
+    }
+
+    let n = Number(value);
+
+    if (isNaN(n)) {
+        return null;
+    }
+
+    if (Math.abs(n) > 1000) {
+        n = n / 10000000;
+    }
+
+    return n;
+}
+
+function normalizeStation(raw) {
+    let lon = null;
+    let lat = null;
+
+    if (raw.geometry && raw.geometry.coordinates && raw.geometry.coordinates.length >= 2) {
+        lon = normalizeCoordinate(raw.geometry.coordinates[0]);
+        lat = normalizeCoordinate(raw.geometry.coordinates[1]);
+    } else if (raw.properties && raw.properties.LATITUDE && raw.properties.LONGITUDE) {
+        lat = normalizeCoordinate(raw.properties.LATITUDE);
+        lon = normalizeCoordinate(raw.properties.LONGITUDE);
+    } else {
+        lat = normalizeCoordinate(raw.lat || raw.latitude || raw.LATITUDE);
+        lon = normalizeCoordinate(raw.lon || raw.lng || raw.longitude || raw.LONGITUDE);
+    }
+
+    const props = raw.properties || {};
+
+    const name =
+        raw.name ||
+        raw.station_name ||
+        raw.STATION_NAME ||
+        props.STATION_NAME ||
+        "Unnamed station";
+
+    const climateId =
+        raw.climate_id ||
+        raw.CLIMATE_IDENTIFIER ||
+        props.CLIMATE_IDENTIFIER ||
+        raw.id ||
+        "";
+
+    const stationId =
+        raw.station_id ||
+        raw.STN_ID ||
+        props.STN_ID ||
+        "";
+
+    let role =
+        raw.role ||
+        raw.recommended_role ||
+        props.role ||
+        "candidate";
+
+    role = String(role).toLowerCase();
+
+    if (role !== "primary" && role !== "supplementary" && role !== "candidate") {
+        role = "candidate";
+    }
+
+    let modelsSupported = raw.models_supported || raw.models || [];
+
+    if (!Array.isArray(modelsSupported)) {
+        modelsSupported = [];
+    }
+
+    const radiusKm = Number(raw.radius_km || raw.radius || 30);
+
+    return {
+        id: cleanText(raw.id || raw.station_id || stationId || climateId || name, name)
+            .toLowerCase()
+            .replaceAll(" ", "_")
+            .replaceAll("'", "")
+            .replaceAll(".", ""),
+        name: name,
+        climate_id: climateId,
+        station_id: stationId,
+        lat: lat,
+        lon: lon,
+        role: role,
+        enabled: raw.enabled !== false,
+        update_enabled: raw.update_enabled === true,
+        models_supported: modelsSupported,
+        radius_km: radiusKm,
+        status: raw.status || raw.validation_status || props.HAS_HOURLY_DATA || "unknown",
+        notes: raw.notes || ""
+    };
+}
+
+function roleColor(role) {
+    if (role === "primary") {
+        return "#16803a";
+    }
+
+    if (role === "supplementary") {
+        return "#f0a500";
+    }
+
+    return "#777777";
+}
+
+function roleBadgeClass(role) {
+    if (role === "primary") {
+        return "badge-primary";
+    }
+
+    if (role === "supplementary") {
+        return "badge-supplementary";
+    }
+
+    return "badge-candidate";
+}
+
+function initMap() {
+    if (typeof L === "undefined") {
+        document.getElementById("map").innerHTML =
+            "<div class='map-fallback'>Leaflet could not load from available CDN sources. The station list still works. For organizational hosting, Leaflet should be packaged locally.</div>";
+        return;
+    }
+
+    map = L.map("map", {
+        preferCanvas: true
+    }).setView([49.0, -56.2], 7);
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 13,
+        attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+
+    radiusLayer = L.layerGroup().addTo(map);
+    markerLayer = L.layerGroup().addTo(map);
+
+    setTimeout(function() {
+        map.invalidateSize();
+    }, 250);
+}
+
+function loadStations() {
+    fetch("/stations.json")
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(data) {
+            stations = data
+                .map(normalizeStation)
+                .filter(function(s) {
+                    return s.enabled !== false;
+                })
+                .filter(function(s) {
+                    return s.lat !== null && s.lon !== null;
+                });
+
+            renderStationList();
+
+            if (map) {
+                renderStations();
+
+                if (stations.length > 0) {
+                    const bounds = stations.map(function(s) {
+                        return [s.lat, s.lon];
+                    });
+
+                    map.fitBounds(bounds, {
+                        padding: [35, 35],
+                        maxZoom: 8
+                    });
+
+                    setTimeout(function() {
+                        map.invalidateSize();
+                    }, 250);
+                }
+            }
+        })
+        .catch(function(error) {
+            document.getElementById("stationList").innerHTML =
+                "<div class='error'>Could not load stations.json: " + error + "</div>";
+        });
+}
+
+function renderStations() {
+    if (!map || !markerLayer || !radiusLayer) {
+        return;
+    }
+
+    markerLayer.clearLayers();
+    radiusLayer.clearLayers();
+
+    stations.forEach(function(station) {
+        const color = roleColor(station.role);
+        const radiusMeters = Number(station.radius_km || 0) * 1000;
+
+        if (radiusMeters > 0) {
+            L.circle([station.lat, station.lon], {
+                radius: radiusMeters,
+                color: color,
+                weight: 1,
+                opacity: 0.45,
+                fillColor: color,
+                fillOpacity: 0.08
+            }).addTo(radiusLayer);
+        }
+
+        const marker = L.circleMarker([station.lat, station.lon], {
+            radius: 8,
+            color: "#ffffff",
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 1
+        }).addTo(markerLayer);
+
+        marker.bindPopup(popupHtml(station));
+        marker.on("click", function() {
+            selectStation(station.id);
+        });
+    });
+}
+
+function popupHtml(station) {
+    const models = station.models_supported.length
+        ? station.models_supported.join(", ")
+        : "none listed";
+
+    return `
+        <strong>${station.name}</strong><br>
+        Role: ${station.role}<br>
+        Climate ID: ${station.climate_id || "not set"}<br>
+        Status: ${station.status || "unknown"}<br>
+        Models: ${models}<br><br>
+        <button onclick="selectStation('${station.id}')">Select station</button>
+    `;
+}
+
+function renderStationList() {
+    const list = document.getElementById("stationList");
+    list.innerHTML = "";
+
+    if (!stations.length) {
+        list.innerHTML = "<div class='error'>No usable stations found in stations.json.</div>";
+        return;
+    }
+
+    stations.forEach(function(station) {
+        const btn = document.createElement("button");
+
+        const badgeClass = roleBadgeClass(station.role);
+        const models = station.models_supported.length
+            ? station.models_supported.join(", ")
+            : "none listed";
+
+        btn.innerHTML = `
+            <strong>${station.name}</strong>
+            <span class="badge ${badgeClass}">${station.role}</span>
+            <br>
+            <span class="small">
+                Status: ${station.status || "unknown"}<br>
+                Climate ID: ${station.climate_id || "not set"}<br>
+                Models: ${models}
+            </span>
+        `;
+
+        btn.onclick = function() {
+            selectStation(station.id);
+        };
+
+        list.appendChild(btn);
+    });
+}
+
+function selectStation(stationId) {
+    const station = stations.find(function(s) {
+        return s.id === stationId;
+    });
+
+    if (!station) {
+        return;
+    }
+
+    selectedStation = station;
+
+    localStorage.setItem("station", station.id);
+    localStorage.setItem("stationName", station.name);
+    localStorage.setItem("stationRole", station.role);
+
+    document.getElementById("selectedName").innerText = station.name;
+
+    const models = station.models_supported.length
+        ? station.models_supported.join(", ")
+        : "none listed";
+
+    document.getElementById("selectedDetails").innerHTML = `
+        <strong>Role:</strong> ${station.role}<br>
+        <strong>Climate ID:</strong> ${station.climate_id || "not set"}<br>
+        <strong>Status:</strong> ${station.status || "unknown"}<br>
+        <strong>Supported models:</strong> ${models}<br>
+        <strong>Approximate radius:</strong> ${station.radius_km || 0} km<br>
+        ${station.notes || ""}
+    `;
+
+    document.getElementById("selectedBox").style.display = "block";
+
+    if (map) {
+        map.setView([station.lat, station.lon], 8);
+
+        setTimeout(function() {
+            map.invalidateSize();
+        }, 100);
+    }
+}
+
+function goByCrop() {
+    if (!selectedStation) {
+        alert("Please select a station first.");
+        return;
+    }
+
+    localStorage.setItem("selectionMode", "crop");
+    window.location.href = "/crop?mode=crop";
+}
+
+function goByPest() {
+    if (!selectedStation) {
+        alert("Please select a station first.");
+        return;
+    }
+
+    localStorage.setItem("selectionMode", "pest");
+    window.location.href = "/crop?mode=pest";
+}
+
+loadLeaflet()
+    .then(function() {
+        initMap();
+        loadStations();
+    })
+    .catch(function() {
+        initMap();
+        loadStations();
+    });
+</script>
+</body>
+</html>

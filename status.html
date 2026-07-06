@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Status - Disease Modeling Program</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background: #f5f7f9;
+      color: #1f2933;
+    }
+
+    header {
+      background: #204e2a;
+      color: white;
+      padding: 20px 24px;
+    }
+
+    nav a {
+      color: white;
+      margin-right: 16px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      margin-bottom: 18px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      background: #f0f4f8;
+      border-radius: 8px;
+      padding: 14px;
+      border-left: 5px solid #718096;
+    }
+
+    .metric.ok {
+      border-left-color: #2f7d32;
+      background: #eef7ee;
+    }
+
+    .metric.warning {
+      border-left-color: #f2a900;
+      background: #fff8e1;
+    }
+
+    .metric.bad {
+      border-left-color: #c53030;
+      background: #ffecec;
+    }
+
+    .metric.info {
+      border-left-color: #2b6cb0;
+      background: #eef7ff;
+    }
+
+    .metric .label {
+      color: #617080;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .metric .value {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .metric .sub {
+      font-size: 13px;
+      color: #617080;
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #d9e2ec;
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f0f4f8;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    code {
+      background: #eef2f7;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .status-ok {
+      color: #2f7d32;
+      font-weight: bold;
+    }
+
+    .status-warning {
+      color: #b7791f;
+      font-weight: bold;
+    }
+
+    .status-bad {
+      color: #c53030;
+      font-weight: bold;
+    }
+
+    .pill {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: bold;
+      margin: 2px 2px 2px 0;
+      white-space: nowrap;
+    }
+
+    .pill-green {
+      background: #e2f4e2;
+      color: #256728;
+    }
+
+    .pill-yellow {
+      background: #fff3bf;
+      color: #8a6100;
+    }
+
+    .pill-red {
+      background: #ffe2e2;
+      color: #a12727;
+    }
+
+    .pill-blue {
+      background: #e3f0ff;
+      color: #2b6cb0;
+    }
+
+    .pill-grey {
+      background: #edf2f7;
+      color: #4a5568;
+    }
+
+    .pill-orange {
+      background: #ffe8d6;
+      color: #b34700;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .controls label {
+      display: block;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    select, button, input {
+      font-size: 15px;
+      padding: 9px;
+      border-radius: 6px;
+      border: 1px solid #ccd5df;
+      background: white;
+    }
+
+    button {
+      background: #2f7d32;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #425466;
+    }
+
+    .muted {
+      color: #617080;
+      font-size: 14px;
+    }
+
+    .warning-box {
+      background: #fff8e1;
+      border-left: 5px solid #f2a900;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .ok-box {
+      background: #eef7ee;
+      border-left: 5px solid #2f7d32;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .bad-box {
+      background: #ffecec;
+      border-left: 5px solid #c53030;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .info-box {
+      background: #eef7ff;
+      border-left: 5px solid #2b6cb0;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    .small {
+      font-size: 12px;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 720px;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>Disease Modeling Program Status</h1>
+  <nav>
+    /Model selection</a>
+    /model?site=springdale&model=deliaSpringdale Delia</a>
+    /statusStatus</a>
+  </nav>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Operational summary</h2>
+    <p class="muted">
+      This dashboard is intended for operational readiness review. It checks station/site status,
+      model outputs, seasonal Delia coverage, forecast availability, and data-quality warnings.
+    </p>
+
+    <div id="summary" class="summary">
+      <div class="metric info">
+        <div class="label">Loading</div>
+        <div class="value">...</div>
+      </div>
+    </div>
+
+    <div id="readinessBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>Controls</h2>
+
+    <div class="controls">
+      <div>
+        <label for="modelFilter">Model focus</label>
+        <select id="modelFilter">
+          <option value="delia">Delia / cabbage root maggot</option>
+          <option value="blight">Potato late blight</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="statusFilter">Status filter</label>
+        <select id="statusFilter">
+          <option value="all">All</option>
+          <option value="problem">Warnings and failures</option>
+          <option value="ok">OK only</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="searchBox">Search</label>
+        <input id="searchBox" placeholder="site or station">
+      </div>
+
+      <div>
+        <button id="reloadButton">Reload status</button>
+      </div>
+
+      <div>
+        <button id="exportJsonButton" class="secondary">Export JSON</button>
+      </div>
+    </div>
+
+    <p class="muted">
+      Delia readiness emphasizes March 1 seasonal weather coverage and temperature gapfill.
+      Blight readiness emphasizes observed moisture inputs; Citypage forecast cannot currently provide a full blight forecast.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Stations and production sites</h2>
+    <div id="statusTable" class="table-wrap">Loading...</div>
+  </div>
+
+  <div class="card">
+    <h2>Management / OCIO readiness checklist</h2>
+    <div id="deploymentChecklist"></div>
+  </div>
+
+  <div class="card">
+    <h2>Blight presentation note</h2>
+    <div class="info-box">
+      <p>
+        Potato late blight should not be displayed as an ever-increasing cumulative curve like Delia degree-days.
+        A better operational display is a recent threat-level panel using daily risk, RH/wetness duration,
+        Smith-period style conditions, and input-data completeness.
+      </p>
+      <p>
+        Humidex is not a direct late blight input. It communicates human heat discomfort from temperature and humidity,
+        while late blight risk depends on crop-canopy wetness, humid hours, temperature, rainfall, and disease biology.
+      </p>
+      <p>
+        Recommended next blight UI: daily risk bars, 48-hour favourable-period window, moisture-input completeness,
+        and a clear "forecast limited" label unless RH/dew point/precipitation forecast data are available.
+      </p>
+    </div>
+  </div>
+</main>
+
+<script>
+let rawStatus = null;
+let enrichedRows = [];
+
+function formatValue(value) {
+  if (value === null || value === undefined || value === '') return '—';
+  if (typeof value === 'number') return Math.round(value * 10) / 10;
+  return value;
+}
+
+function statusClass(status) {
+  if (!status) return 'status-warning';
+  if (['ok', 'available', 'true'].includes(String(status).toLowerCase())) return 'status-ok';
+  if (['warning', 'missing_model_output', 'incomplete', 'partial'].includes(String(status).toLowerCase())) return 'status-warning';
+  return 'status-bad';
+}
+
+function pill(text, type) {
+  return `<span class="pill pill-${type}">${text}</span>`;
+}
+
+function classifyOverall(row) {
+  if (!row) return 'bad';
+
+  const status = row.overall_status;
+
+  if (status === 'ok') return 'ok';
+  if (status === 'warning' || status === 'missing_model_output') return 'warning';
+  return 'bad';
+}
+
+function linkToModel(row, modelId) {
+  return `/model?site=${encodeURIComponent(row.id)}&model=${encodeURIComponent(modelId)}`;
+}
+
+function modelOutputExists(row, modelId) {
+  return row.models && row.models[modelId] && row.models[modelId].exists;
+}
+
+async function fetchJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`${url} returned ${response.status}`);
+  }
+  return response.json();
+}
+
+async function enrichWithModelDetails(row, modelId) {
+  const enriched = {
+    ...row,
+    selected_model: modelId,
+    model_detail_status: 'not_checked',
+    model_detail: null,
+    model_error: null
+  };
+
+  if (!modelOutputExists(row, modelId)) {
+    enriched.model_detail_status = 'missing';
+    return enriched;
+  }
+
+  try {
+    const data = await fetchJson(`/api/model?site=${encodeURIComponent(row.id)}&model=${encodeURIComponent(modelId)}`);
+    enriched.model_detail = data;
+    enriched.model_detail_status = 'ok';
+  } catch (err) {
+    enriched.model_error = String(err);
+    enriched.model_detail_status = 'error';
+  }
+
+  return enriched;
+}
+
+async function loadStatus() {
+  document.getElementById('statusTable').innerHTML = 'Loading...';
+
+  const modelId = document.getElementById('modelFilter').value;
+
+  rawStatus = await fetchJson(`/api/status?model=${encodeURIComponent(modelId)}`);
+
+  const rows = rawStatus.sites || rawStatus.stations || [];
+
+  const enriched = [];
+  for (const row of rows) {
+    enriched.push(await enrichWithModelDetails(row, modelId));
+  }
+
+  enrichedRows = enriched;
+
+  renderSummary();
+  renderReadinessBox();
+  renderTable();
+  renderChecklist();
+}
+
+function renderSummary() {
+  const rows = enrichedRows;
+  const modelId = document.getElementById('modelFilter').value;
+
+  const total = rows.length;
+  const ok = rows.filter(r => classifyOverall(r) === 'ok').length;
+  const warning = rows.filter(r => classifyOverall(r) === 'warning').length;
+  const bad = rows.filter(r => classifyOverall(r) === 'bad').length;
+
+  let deliaSeasonalComplete = 0;
+  let deliaSeasonalIncomplete = 0;
+  let confirmedObservationSites = 0;
+  let totalBackfilledTemp = 0;
+  let blightForecastUnavailable = 0;
+
+  for (const row of rows) {
+    const detail = row.model_detail;
+
+    if (!detail) continue;
+
+    if (modelId === 'delia') {
+      if (detail.seasonal_weather_coverage_complete === true) {
+        deliaSeasonalComplete += 1;
+      } else {
+        deliaSeasonalIncomplete += 1;
+      }
+
+      if (detail.field_observation_override && detail.field_observation_override.active) {
+        confirmedObservationSites += 1;
+      }
+
+      totalBackfilledTemp += Number(detail.data_quality?.backfilled_temperature_records || 0);
+    }
+
+    if (modelId === 'blight') {
+      const forecastStatus = detail.forecast?.forecast_type || detail.forecast?.status;
+      if (String(forecastStatus).includes('not_available')) {
+        blightForecastUnavailable += 1;
+      }
+    }
+  }
+
+  let html = '';
+
+  html += `
+    <div class="metric info">
+      <div class="label">Sites/stations checked</div>
+      <div class="value">${total}</div>
+      <div class="sub">Focus: ${modelId}</div>
+    </div>
+  `;
+
+  html += `
+    <div class="metric ok">
+      <div class="label">OK</div>
+      <div class="value">${ok}</div>
+      <div class="sub">Weather/model outputs present</div>
+    </div>
+  `;
+
+  html += `
+    <div class="metric warning">
+      <div class="label">Warnings</div>
+      <div class="value">${warning}</div>
+      <div class="sub">Needs review</div>
+    </div>
+  `;
+
+  html += `
+    <div class="metric bad">
+      <div class="label">Failures/missing</div>
+      <div class="value">${bad}</div>
+      <div class="sub">Needs action</div>
+    </div>
+  `;
+
+  if (modelId === 'delia') {
+    html += `
+      <div class="metric ${deliaSeasonalIncomplete ? 'warning' : 'ok'}">
+        <div class="label">Delia seasonal coverage</div>
+        <div class="value">${deliaSeasonalComplete}/${deliaSeasonalComplete + deliaSeasonalIncomplete}</div>
+        <div class="sub">March 1 complete</div>
+      </div>
+    `;
+
+    html += `
+      <div class="metric warning">
+        <div class="label">Backfilled/estimated temp hours</div>
+        <div class="value">${totalBackfilledTemp}</div>
+        <div class="sub">All checked Delia outputs</div>
+      </div>
+    `;
+
+    html += `
+      <div class="metric info">
+        <div class="label">Confirmed field observations</div>
+        <div class="value">${confirmedObservationSites}</div>
+        <div class="sub">Overrides model absence/presence interpretation</div>
+      </div>
+    `;
+  }
+
+  if (modelId === 'blight') {
+    html += `
+      <div class="metric warning">
+        <div class="label">Forecast-limited blight outputs</div>
+        <div class="value">${blightForecastUnavailable}</div>
+        <div class="sub">Citypage lacks full moisture inputs</div>
+      </div>
+    `;
+  }
+
+  document.getElementById('summary').innerHTML = html;
+}
+
+function renderReadinessBox() {
+  const modelId = document.getElementById('modelFilter').value;
+  const rows = enrichedRows;
+
+  let blockers = [];
+  let warnings = [];
+
+  for (const row of rows) {
+    if (classifyOverall(row) === 'bad') {
+      blockers.push(`${row.name || row.id}: overall status ${row.overall_status}`);
+    }
+
+    if (row.model_detail_status !== 'ok') {
+      warnings.push(`${row.name || row.id}: ${modelId} model detail ${row.model_detail_status}`);
+    }
+
+    const detail = row.model_detail;
+
+    if (modelId === 'delia' && detail) {
+      if (detail.seasonal_weather_coverage_complete !== true) {
+        warnings.push(`${row.name || row.id}: Delia seasonal weather is not complete from March 1`);
+      }
+
+      const gapfillTally = detail.data_quality?.temperature_gapfill_method_tally || {};
+      if (gapfillTally.target_same_hour_recent_mean) {
+        warnings.push(`${row.name || row.id}: ${gapfillTally.target_same_hour_recent_mean} temp hours used same-hour recent mean estimation`);
+      }
+    }
+
+    if (modelId === 'blight' && detail) {
+      const forecastType = detail.forecast?.forecast_type || detail.forecast?.status || '';
+      if (String(forecastType).includes('not_available')) {
+        warnings.push(`${row.name || row.id}: blight forecast unavailable from Citypage source`);
+      }
+    }
+  }
+
+  let html = '';
+
+  if (blockers.length === 0 && warnings.length === 0) {
+    html = `
+      <div class="ok-box">
+        <strong>Readiness state:</strong> No major operational warnings detected for the selected model focus.
+      </div>
+    `;
+  } else if (blockers.length === 0) {
+    html = `
+      <div class="warning-box">
+        <strong>Readiness state:</strong> Review recommended before management/OCIO demonstration.
+        <ul>${warnings.slice(0, 12).map(w => `<li>${w}</li>`).join('')}</ul>
+        ${warnings.length > 12 ? `<p class="muted">Showing 12 of ${warnings.length} warnings.</p>` : ''}
+      </div>
+    `;
+  } else {
+    html = `
+      <div class="bad-box">
+        <strong>Readiness state:</strong> Blockers detected.
+        <h4>Blockers</h4>
+        <ul>${blockers.slice(0, 12).map(w => `<li>${w}</li>`).join('')}</ul>
+        <h4>Warnings</h4>
+        <ul>${warnings.slice(0, 12).map(w => `<li>${w}</li>`).join('')}</ul>
+      </div>
+    `;
+  }
+
+  document.getElementById('readinessBox').innerHTML = html;
+}
+
+function modelPills(row) {
+  const models = row.models || {};
+  const parts = [];
+
+  for (const modelId of ['delia', 'blight']) {
+    const exists = models[modelId]?.exists;
+    parts.push(pill(`${modelId}: ${exists ? 'ok' : 'missing'}`, exists ? 'green' : 'red'));
+  }
+
+  return parts.join('');
+}
+
+function deliaDetailHtml(detail) {
+  if (!detail) return '—';
+
+  const quality = detail.data_quality || {};
+  const seasonalComplete = detail.seasonal_weather_coverage_complete === true;
+  const gapfillTally = quality.temperature_gapfill_method_tally || {};
+  const override = detail.field_observation_override;
+
+  let html = '';
+
+  html += seasonalComplete
+    ? pill('March 1 seasonal coverage', 'green')
+    : pill('Incomplete seasonal coverage', 'yellow');
+
+  if (override && override.active) {
+    html += pill('Confirmed field observation', 'red');
+  }
+
+  if (quality.backfilled_temperature_records > 0) {
+    html += pill(`${quality.backfilled_temperature_records} temp filled/estimated`, 'orange');
+  }
+
+  if (gapfillTally.target_same_hour_recent_mean) {
+    html += pill(`${gapfillTally.target_same_hour_recent_mean} temporal estimates`, 'orange');
+  }
+
+  html += `
+    <div class="small">
+      Spring DD base 4°C: <strong>${formatValue(detail.current_cumulative_dd_base4c)}</strong><br>
+      Generation DD base 43°F / 6.1°C: <strong>${formatValue(detail.current_cumulative_dd_base43f)}</strong><br>
+      Spring stage: ${formatValue(detail.spring_emergence_status?.stage || detail.status)}<br>
+      Generation stage: ${formatValue(detail.generation_status?.generation_stage)}<br>
+      First weather used: ${formatValue(detail.first_weather_date_used)}<br>
+      Latest weather: ${formatValue(detail.latest_weather_date)}
+    </div>
+  `;
+
+  return html;
+}
+
+function blightThreatLabel(detail) {
+  if (!detail) return pill('No detail', 'grey');
+
+  const risk = String(detail.risk || detail.status || '').toLowerCase();
+  const forecastType = detail.forecast?.forecast_type || detail.forecast?.status || '';
+
+  let html = '';
+
+  if (risk.includes('high')) {
+    html += pill('High observed risk', 'red');
+  } else if (risk.includes('moderate') || risk.includes('watch') || risk.includes('warning')) {
+    html += pill('Watch / moderate', 'yellow');
+  } else if (risk.includes('low')) {
+    html += pill('Low observed risk', 'green');
+  } else {
+    html += pill(formatValue(detail.risk || detail.status), 'grey');
+  }
+
+  if (String(forecastType).includes('not_available')) {
+    html += pill('Forecast moisture inputs unavailable', 'yellow');
+  }
+
+  return html;
+}
+
+function blightDetailHtml(detail) {
+  if (!detail) return '—';
+
+  const quality = detail.data_quality || {};
+  const gapfill = quality.temperature_gapfill || {};
+
+  let html = blightThreatLabel(detail);
+
+  html += `
+    <div class="small">
+      Current risk/index: <strong>${formatValue(detail.current_risk_index || detail.risk)}</strong><br>
+      Forecast: ${formatValue(detail.forecast?.forecast_type || detail.forecast?.status)}<br>
+      Temp filled/estimated: ${formatValue(gapfill.filled_temp_hours || quality.backfilled_temperature_records || 0)}<br>
+      Note: RH/dew point/precipitation are not fabricated.
+    </div>
+  `;
+
+  return html;
+}
+
+function rowMatchesFilters(row) {
+  const statusFilter = document.getElementById('statusFilter').value;
+  const search = document.getElementById('searchBox').value.trim().toLowerCase();
+
+  if (search) {
+    const haystack = `${row.id} ${row.name} ${row.type} ${row.weather_station_id} ${row.weather_station_name}`.toLowerCase();
+    if (!haystack.includes(search)) return false;
+  }
+
+  const classification = classifyOverall(row);
+
+  if (statusFilter === 'ok' && classification !== 'ok') return false;
+  if (statusFilter === 'problem' && classification === 'ok') return false;
+
+  return true;
+}
+
+function renderTable() {
+  const modelId = document.getElementById('modelFilter').value;
+  const rows = enrichedRows.filter(rowMatchesFilters);
+
+  if (!rows.length) {
+    document.getElementById('statusTable').innerHTML = '<p>No rows match the current filters.</p>';
+    return;
+  }
+
+  const html = `
+    <table>
+      <thead>
+        <tr>
+          <th>Station/Site</th>
+          <th>Type</th>
+          <th>Weather source</th>
+          <th>Overall</th>
+          <th>Weather</th>
+          <th>Models</th>
+          <th>${modelId === 'delia' ? 'Delia readiness' : 'Blight threat view'}</th>
+          <th>Data range</th>
+          <th>Command</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(row => {
+          const weather = row.weather || {};
+          const detail = row.model_detail;
+
+          return `
+            <tr>
+              <td>
+                <strong>${row.name || row.id}</strong><br>
+                <code>${row.id}</code><br>
+                ${linkToModel(row, modelId)}Open ${modelId}</a>
+              </td>
+              <td>${formatValue(row.type)}</td>
+              <td>
+                ${formatValue(row.weather_station_name || row.weather_station_id)}<br>
+                <code>${formatValue(row.weather_station_id)}</code><br>
+                ${row.weather_station_distance_km !== undefined ? `${formatValue(row.weather_station_distance_km)} km` : ''}
+              </td>
+              <td class="${statusClass(row.overall_status)}">${formatValue(row.overall_status)}</td>
+              <td>
+                <span class="${statusClass(weather.status)}">${formatValue(weather.status)}</span><br>
+                Records: ${formatValue(weather.record_count)}<br>
+                Missing temp: ${formatValue(weather.missing_temp_rows)}<br>
+                Missing RH: ${formatValue(weather.missing_rh_rows)}
+              </td>
+              <td>${modelPills(row)}</td>
+              <td>${modelId === 'delia' ? deliaDetailHtml(detail) : blightDetailHtml(detail)}</td>
+              <td>
+                ${formatValue(weather.data_range_start)}<br>
+                ${formatValue(weather.data_range_end)}
+              </td>
+              <td><code>${row.example_command || ''}</code></td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+
+  document.getElementById('statusTable').innerHTML = html;
+}
+
+function renderChecklist() {
+  const modelId = document.getElementById('modelFilter').value;
+
+  const checklist = [
+    {
+      item: 'Daily scheduled update exists',
+      status: 'needed',
+      note: 'Run forecast downloader, backend all stations, backend all sites, and save logs.'
+    },
+    {
+      item: 'Flask debug mode removed for deployment',
+      status: 'needed',
+      note: 'Use Waitress or approved WSGI hosting for Windows/internal deployment.'
+    },
+    {
+      item: 'Chart/JS assets hosted locally',
+      status: 'needed',
+      note: 'Avoid CDN dependency before OCIO review.'
+    },
+    {
+      item: 'Model documentation page',
+      status: 'needed',
+      note: 'Document Delia thresholds, March 1 start, generation model, blight assumptions, and limitations.'
+    },
+    {
+      item: 'Observation audit workflow',
+      status: 'needed',
+      note: 'Field observations should have observer, date, site, evidence, and edit history.'
+    },
+    {
+      item: 'Status dashboard',
+      status: 'in_progress',
+      note: 'This page now summarizes model health and data quality.'
+    },
+    {
+      item: 'Delia seasonal coverage',
+      status: modelId === 'delia' ? 'in_progress' : 'not_applicable',
+      note: 'Confirm March 1 coverage is true for active production sites.'
+    },
+    {
+      item: 'Blight forecast data source',
+      status: 'needed',
+      note: 'Citypage is insufficient for full blight forecast because moisture inputs are missing.'
+    }
+  ];
+
+  const html = `
+    <table>
+      <thead>
+        <tr>
+          <th>Readiness item</th>
+          <th>Status</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${checklist.map(row => {
+          let p = 'grey';
+          if (row.status === 'done') p = 'green';
+          if (row.status === 'in_progress') p = 'yellow';
+          if (row.status === 'needed') p = 'red';
+
+          return `
+            <tr>
+              <td>${row.item}</td>
+              <td>${pill(row.status, p)}</td>
+              <td>${row.note}</td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+
+  document.getElementById('deploymentChecklist').innerHTML = html;
+}
+
+document.getElementById('reloadButton').addEventListener('click', () => {
+  loadStatus().catch(err => {
+    document.getElementById('statusTable').innerHTML = `<p>Error loading status: ${err}</p>`;
+  });
+});
+
+document.getElementById('modelFilter').addEventListener('change', () => {
+  loadStatus().catch(err => {
+    document.getElementById('statusTable').innerHTML = `<p>Error loading status: ${err}</p>`;
+  });
+});
+
+document.getElementById('statusFilter').addEventListener('change', renderTable);
+document.getElementById('searchBox').addEventListener('input', renderTable);
+
+document.getElementById('exportJsonButton').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(enrichedRows, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `disease_model_status_${document.getElementById('modelFilter').value}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+loadStatus().catch(err => {
+  document.getElementById('statusTable').innerHTML = `<p>Error loading status: ${err}</p>`;
+});
+</script>
+</body>
+</html>

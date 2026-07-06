@@ -1,0 +1,323 @@
+Disease modeling program/
+├── backups/
+│   ├── working_before_gapfill_ui_cleanup/
+│   │   ├── data/
+│   │   │   ├── forecast/
+│   │   │   │   ├── badger_aut/
+│   │   │   │   │   ├── citypage_latest.xml
+│   │   │   │   │   ├── forecast.csv
+│   │   │   │   │   └── forecast.json
+│   │   │   │   ├── badger_autmkdir/
+│   │   │   │   ├── cormack_rcs/
+│   │   │   │   │   ├── citypage_latest.xml
+│   │   │   │   │   ├── forecast.csv
+│   │   │   │   │   └── forecast.json
+│   │   │   │   ├── deerlake/
+│   │   │   │   │   ├── citypage_latest.xml
+│   │   │   │   │   ├── forecast.csv
+│   │   │   │   │   └── forecast.json
+│   │   │   │   ├── terra_nova_nat_park_cs/
+│   │   │   │   │   ├── citypage_latest.xml
+│   │   │   │   │   ├── forecast.csv
+│   │   │   │   │   └── forecast.json
+│   │   │   │   ├── winterland_branch_hill/
+│   │   │   │   │   ├── citypage_latest.xml
+│   │   │   │   │   ├── forecast.csv
+│   │   │   │   │   └── forecast.json
+│   │   │   │   ├── forecast_download_summary.json
+│   │   │   │   └── forecast_site_candidates_NL.json
+│   │   │   ├── models/
+│   │   │   │   ├── badger_aut/
+│   │   │   │   │   ├── blight.json
+│   │   │   │   │   ├── delia.json
+│   │   │   │   │   └── delia_rutabaga.json
+│   │   │   │   ├── cormack_rcs/
+│   │   │   │   │   ├── blight.json
+│   │   │   │   │   ├── delia.json
+│   │   │   │   │   └── delia_rutabaga.json
+│   │   │   │   ├── deerlake/
+│   │   │   │   │   ├── blight.json
+│   │   │   │   │   ├── delia.json
+│   │   │   │   │   └── delia_rutabaga.json
+│   │   │   │   ├── gander/
+│   │   │   │   │   ├── blight.json
+│   │   │   │   │   ├── delia.json
+│   │   │   │   │   └── delia_rutabaga.json
+│   │   │   │   ├── terra_nova_nat_park_cs/
+│   │   │   │   │   ├── blight.json
+│   │   │   │   │   ├── delia.json
+│   │   │   │   │   └── delia_rutabaga.json
+│   │   │   │   ├── winterland_branch_hill/
+│   │   │   │   │   ├── blight.json
+│   │   │   │   │   ├── delia.json
+│   │   │   │   │   └── delia_rutabaga.json
+│   │   │   │   ├── blight.json
+│   │   │   │   ├── delia.json
+│   │   │   │   └── delia_rutabaga.json
+│   │   │   └── weather/
+│   │   │       ├── badger_aut/
+│   │   │       │   ├── raw/
+│   │   │       │   ├── raw.csv
+│   │   │       │   ├── status.json
+│   │   │       │   └── weather.json
+│   │   │       ├── cormack_rcs/
+│   │   │       │   ├── raw/
+│   │   │       │   ├── raw.csv
+│   │   │       │   ├── status.json
+│   │   │       │   └── weather.json
+│   │   │       ├── deerlake/
+│   │   │       │   ├── raw/
+│   │   │       │   ├── status.json
+│   │   │       │   └── weather.json
+│   │   │       ├── gander/
+│   │   │       │   ├── raw/
+│   │   │       │   └── status.json
+│   │   │       ├── terra_nova_nat_park_cs/
+│   │   │       │   ├── raw/
+│   │   │       │   ├── raw.csv
+│   │   │       │   ├── status.json
+│   │   │       │   └── weather.json
+│   │   │       ├── winterland_branch_hill/
+│   │   │       │   ├── raw/
+│   │   │       │   ├── raw.csv
+│   │   │       │   ├── status.json
+│   │   │       │   └── weather.json
+│   │   │       ├── deer_lake.csv
+│   │   │       └── weather.json
+│   │   ├── app.py
+│   │   ├── backend.py
+│   │   ├── blight_model.py
+│   │   ├── delia_model.py
+│   │   ├── eccc_citypage_forecast.py
+│   │   ├── forecast_engine.py
+│   │   ├── forecast_locations.json
+│   │   ├── forecast_projection.py
+│   │   ├── index.html
+│   │   ├── model.html
+│   │   ├── stations.json
+│   │   ├── status.html
+│   │   └── weather_engine.py
+│   ├── working_multistation_2026_06_26/
+│   │   ├── data/
+│   │   │   └── models/
+│   │   │       ├── badger_aut/
+│   │   │       │   ├── blight.json
+│   │   │       │   ├── delia.json
+│   │   │       │   └── delia_rutabaga.json
+│   │   │       ├── cormack_rcs/
+│   │   │       │   ├── blight.json
+│   │   │       │   ├── delia.json
+│   │   │       │   └── delia_rutabaga.json
+│   │   │       ├── deerlake/
+│   │   │       │   ├── blight.json
+│   │   │       │   ├── delia.json
+│   │   │       │   └── delia_rutabaga.json
+│   │   │       ├── gander/
+│   │   │       │   ├── blight.json
+│   │   │       │   ├── delia.json
+│   │   │       │   └── delia_rutabaga.json
+│   │   │       ├── terra_nova_nat_park_cs/
+│   │   │       │   ├── blight.json
+│   │   │       │   ├── delia.json
+│   │   │       │   └── delia_rutabaga.json
+│   │   │       ├── winterland_branch_hill/
+│   │   │       │   ├── blight.json
+│   │   │       │   ├── delia.json
+│   │   │       │   └── delia_rutabaga.json
+│   │   │       ├── blight.json
+│   │   │       ├── delia.json
+│   │   │       └── delia_rutabaga.json
+│   │   ├── app.py
+│   │   ├── backend.py
+│   │   ├── blight_model.py
+│   │   ├── crop.html
+│   │   ├── crops.json
+│   │   ├── delia_model.py
+│   │   ├── index.html
+│   │   ├── model.html
+│   │   ├── model_metadata.json
+│   │   ├── stations.json
+│   │   └── weather_engine.py
+│   ├── working_multistation_blight_v2/
+│   │   ├── app.py
+│   │   ├── backend.py
+│   │   ├── blight_model.py
+│   │   ├── crop.html
+│   │   ├── crops.json
+│   │   ├── delia_model.py
+│   │   ├── index.html
+│   │   ├── model.html
+│   │   ├── model_metadata.json
+│   │   ├── stations.json
+│   │   └── weather_engine.py
+│   ├── working_multistation_blight_v22/
+│   └── model_html_before_escape_fix.html
+├── data/
+│   ├── forecast/
+│   │   ├── badger_aut/
+│   │   │   ├── citypage_latest.xml
+│   │   │   ├── forecast.csv
+│   │   │   └── forecast.json
+│   │   ├── badger_autmkdir/
+│   │   ├── cormack_rcs/
+│   │   │   ├── citypage_latest.xml
+│   │   │   ├── forecast.csv
+│   │   │   └── forecast.json
+│   │   ├── deerlake/
+│   │   │   ├── citypage_latest.xml
+│   │   │   ├── forecast.csv
+│   │   │   └── forecast.json
+│   │   ├── terra_nova_nat_park_cs/
+│   │   │   ├── citypage_latest.xml
+│   │   │   ├── forecast.csv
+│   │   │   └── forecast.json
+│   │   ├── winterland_branch_hill/
+│   │   │   ├── citypage_latest.xml
+│   │   │   ├── forecast.csv
+│   │   │   └── forecast.json
+│   │   ├── forecast_download_summary.json
+│   │   └── forecast_site_candidates_NL.json
+│   ├── forecast_blight/
+│   │   ├── badger_aut/
+│   │   │   └── hrdps_blight_forecast.json
+│   │   ├── cormack_rcs/
+│   │   │   └── hrdps_blight_forecast.json
+│   │   ├── deerlake/
+│   │   │   └── hrdps_blight_forecast.json
+│   │   ├── springdale/
+│   │   │   └── hrdps_blight_forecast.json
+│   │   ├── terra_nova_nat_park_cs/
+│   │   │   └── hrdps_blight_forecast.json
+│   │   └── winterland_branch_hill/
+│   │       └── hrdps_blight_forecast.json
+│   ├── gapfill_reports/
+│   │   ├── badger_aut_blight_temperature_gapfill_report.json
+│   │   ├── badger_aut_delia_temperature_gapfill_report.json
+│   │   ├── cormack_rcs_blight_temperature_gapfill_report.json
+│   │   ├── cormack_rcs_delia_temperature_gapfill_report.json
+│   │   ├── deerlake_blight_temperature_gapfill_report.json
+│   │   ├── deerlake_delia_temperature_gapfill_report.json
+│   │   ├── terra_nova_nat_park_cs_blight_temperature_gapfill_report.json
+│   │   ├── terra_nova_nat_park_cs_delia_temperature_gapfill_report.json
+│   │   ├── winterland_branch_hill_blight_temperature_gapfill_report.json
+│   │   └── winterland_branch_hill_delia_temperature_gapfill_report.json
+│   ├── models/
+│   │   ├── badger_aut/
+│   │   │   ├── blight.json
+│   │   │   ├── delia.json
+│   │   │   └── delia_rutabaga.json
+│   │   ├── cormack_rcs/
+│   │   │   ├── blight.json
+│   │   │   ├── delia.json
+│   │   │   └── delia_rutabaga.json
+│   │   ├── deerlake/
+│   │   │   ├── blight.json
+│   │   │   ├── delia.json
+│   │   │   └── delia_rutabaga.json
+│   │   ├── gander/
+│   │   │   ├── blight.json
+│   │   │   ├── delia.json
+│   │   │   └── delia_rutabaga.json
+│   │   ├── springdale/
+│   │   │   ├── blight.json
+│   │   │   └── delia.json
+│   │   ├── terra_nova_nat_park_cs/
+│   │   │   ├── blight.json
+│   │   │   ├── delia.json
+│   │   │   └── delia_rutabaga.json
+│   │   ├── winterland_branch_hill/
+│   │   │   ├── blight.json
+│   │   │   ├── delia.json
+│   │   │   └── delia_rutabaga.json
+│   │   ├── blight.json
+│   │   ├── delia.json
+│   │   └── delia_rutabaga.json
+│   ├── seasonal_weather/
+│   │   ├── badger_aut/
+│   │   │   └── seasonal_weather_2026.json
+│   │   ├── cormack_rcs/
+│   │   │   └── seasonal_weather_2026.json
+│   │   └── deerlake/
+│   │       └── seasonal_weather_2026.json
+│   ├── stations/
+│   │   ├── station_candidates.json
+│   │   ├── station_scores.json
+│   │   ├── station_validation.json
+│   │   └── stations_proposed.json
+│   └── weather/
+│       ├── badger_aut/
+│       │   ├── raw/
+│       │   │   └── climate_hourly_NL_8400301_2026_P1H.csv
+│       │   ├── raw.csv
+│       │   ├── status.json
+│       │   └── weather.json
+│       ├── cormack_rcs/
+│       │   ├── raw/
+│       │   ├── raw.csv
+│       │   ├── status.json
+│       │   └── weather.json
+│       ├── deerlake/
+│       │   ├── raw/
+│       │   │   └── climate_hourly_NL_8401502_2026_P1H.csv
+│       │   ├── status.json
+│       │   └── weather.json
+│       ├── gander/
+│       │   ├── raw/
+│       │   │   └── climate_hourly_NL_8401703_2026_P1H.csv
+│       │   └── status.json
+│       ├── terra_nova_nat_park_cs/
+│       │   ├── raw/
+│       │   ├── raw.csv
+│       │   ├── status.json
+│       │   └── weather.json
+│       ├── winterland_branch_hill/
+│       │   ├── raw/
+│       │   ├── raw.csv
+│       │   ├── status.json
+│       │   └── weather.json
+│       ├── deer_lake.csv
+│       └── weather.json
+├── static/
+│   └── model_overrides.js
+├── .gitattributes
+├── app.py
+├── attach_hrdps_to_blight_outputs.py
+├── backend.py
+├── blank.py
+├── blight_model.py
+├── code_bundle.md
+├── config_bundle.md
+├── crop.html
+├── crops.json
+├── data.json
+├── delia_config.json
+├── delia_model.py
+├── discover_forecast_locations.py
+├── eccc_citypage_forecast.py
+├── field_observations.json
+├── forecast_engine.py
+├── forecast_locations.json
+├── forecast_projection.py
+├── frontend_bundle.md
+├── hrdps_blight_forecast.py
+├── index.html
+├── inspect_forecast_fields.py
+├── install_model_overrides.py
+├── install_restore_blight_ui.py
+├── make_review_bundles.py
+├── model.html
+├── model_metadata - Copy.json
+├── model_metadata.json
+├── Model_settings.json
+├── modelengine.py
+├── network_gapfill.py
+├── observation_engine.py
+├── production_sites.json
+├── project_handoff.md
+├── README.md
+├── restore_model_html.py
+├── seasonal_weather.py
+├── station_manager.py
+├── stations.json
+├── status.html
+└── weather_engine.py

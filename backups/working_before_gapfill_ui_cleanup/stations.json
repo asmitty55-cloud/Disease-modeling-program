@@ -1,0 +1,11 @@
+{
+  "springdale": {
+    "name": "Springdale",
+    "type": "production_site",
+    "province": "NL",
+    "primary_weather_station": "badger_aut",
+    "forecast_station": "badger_aut",
+    "models_supported": ["delia", "blight"],
+    "notes": "Production site. Badger (AUT) is used as the primary weather proxy until a closer station/site logger is available."
+  }
+}

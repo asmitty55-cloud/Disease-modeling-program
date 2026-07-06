@@ -1,0 +1,1395 @@
+{
+  "model": "blight",
+  "model_version": "interim_blight_v2_wetness_decay",
+  "common_name": "Potato late blight",
+  "station_id": "deerlake",
+  "method": "Smith Period plus RH/precipitation/dewpoint wetness proxy with risk decay",
+  "status": "high",
+  "risk": "high",
+  "current_risk_index": 34,
+  "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
+  "data_quality": {
+    "status": "warning",
+    "skipped_weather_rows": 169,
+    "notes": [
+      "This is an interim potato late blight model pending local validation.",
+      "Wetness is estimated from RH, precipitation, dewpoint spread, and weather text where available.",
+      "Risk index may decline after dry/unfavourable days; it is not a fungicide recommendation by itself.",
+      "Use field scouting, crop susceptibility, local disease presence, and label guidance before management action.",
+      "Temperature-only network/temporal gapfill was applied where temp_c was missing.",
+      "RH, dew point, precipitation amount, weather text, and wetness inputs were not backfilled or fabricated.",
+      "If RH or other moisture inputs are missing, late blight risk may remain incomplete for those hours/days."
+    ],
+    "days_with_backfilled_temperature": 1,
+    "temperature_gapfill": {
+      "station_id": "deerlake",
+      "status": "ok",
+      "model_scope": "blight",
+      "filled_temp_hours": 169,
+      "visited_missing_temp_rows": 169,
+      "unparseable_missing_temp_rows": 0,
+      "remaining_missing_temp_after_backfill": 0,
+      "method": "tiered_temperature_gapfill",
+      "method_order": [
+        "observed_target_temp",
+        "exact_hour_spatial_idw",
+        "target_same_hour_recent_mean",
+        "donor_same_hour_recent_idw"
+      ],
+      "method_tally": {
+        "exact_hour_spatial_idw": 49,
+        "target_same_hour_recent_mean": 120,
+        "donor_same_hour_recent_idw": 0
+      },
+      "max_distance_km": 250,
+      "max_donors": 3,
+      "bias_lookback_hours": 168,
+      "temporal_lookback_days": 7,
+      "idw_power": 2,
+      "target_diagnostics": {
+        "record_count": 720,
+        "hour_map_count": 720,
+        "parse_failures": 0,
+        "usable_temp_records": 551,
+        "first_hour": "2026-06-01T00",
+        "last_hour": "2026-06-30T23"
+      },
+      "donor_station_ids_loaded_once": [
+        "badger_aut",
+        "cormack_rcs",
+        "terra_nova_nat_park_cs",
+        "winterland_branch_hill"
+      ],
+      "donor_diagnostics": {
+        "badger_aut": {
+          "record_count": 720,
+          "hour_map_count": 720,
+          "parse_failures": 0,
+          "usable_temp_records": 600,
+          "first_hour": "2026-06-01T00",
+          "last_hour": "2026-06-30T23",
+          "matching_target_missing_hours": 169,
+          "matching_target_missing_hours_with_temp": 49
+        },
+        "cormack_rcs": {
+          "record_count": 720,
+          "hour_map_count": 720,
+          "parse_failures": 0,
+          "usable_temp_records": 600,
+          "first_hour": "2026-06-01T00",
+          "last_hour": "2026-06-30T23",
+          "matching_target_missing_hours": 169,
+          "matching_target_missing_hours_with_temp": 49
+        },
+        "terra_nova_nat_park_cs": {
+          "record_count": 720,
+          "hour_map_count": 720,
+          "parse_failures": 0,
+          "usable_temp_records": 600,
+          "first_hour": "2026-06-01T00",
+          "last_hour": "2026-06-30T23",
+          "matching_target_missing_hours": 169,
+          "matching_target_missing_hours_with_temp": 49
+        },
+        "winterland_branch_hill": {
+          "record_count": 720,
+          "hour_map_count": 720,
+          "parse_failures": 0,
+          "usable_temp_records": 600,
+          "first_hour": "2026-06-01T00",
+          "last_hour": "2026-06-30T23",
+          "matching_target_missing_hours": 169,
+          "matching_target_missing_hours_with_temp": 49
+        }
+      },
+      "examples": [
+        {
+          "datetime": "2026-06-17T20:30",
+          "filled_temp_c": 9.35,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 8.5,
+              "bias_c": 0.826,
+              "adjusted_temp_c": 9.326,
+              "source_datetime": "2026-06-17T20:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 10.5,
+              "bias_c": 0.324,
+              "adjusted_temp_c": 10.824,
+              "source_datetime": "2026-06-17T20:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T00:30",
+          "filled_temp_c": 12.31,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 11.7,
+              "bias_c": 0.631,
+              "adjusted_temp_c": 12.331,
+              "source_datetime": "2026-06-24T00:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 11.5,
+              "bias_c": -0.225,
+              "adjusted_temp_c": 11.275,
+              "source_datetime": "2026-06-24T00:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T01:30",
+          "filled_temp_c": 11.92,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 11.3,
+              "bias_c": 0.632,
+              "adjusted_temp_c": 11.933,
+              "source_datetime": "2026-06-24T01:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 11.1,
+              "bias_c": -0.196,
+              "adjusted_temp_c": 10.904,
+              "source_datetime": "2026-06-24T01:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T02:30",
+          "filled_temp_c": 11.72,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 11.1,
+              "bias_c": 0.633,
+              "adjusted_temp_c": 11.733,
+              "source_datetime": "2026-06-24T02:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 10.8,
+              "bias_c": -0.169,
+              "adjusted_temp_c": 10.631,
+              "source_datetime": "2026-06-24T02:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T03:30",
+          "filled_temp_c": 11.51,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 10.9,
+              "bias_c": 0.634,
+              "adjusted_temp_c": 11.534,
+              "source_datetime": "2026-06-24T03:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 10.2,
+              "bias_c": -0.141,
+              "adjusted_temp_c": 10.059,
+              "source_datetime": "2026-06-24T03:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T04:30",
+          "filled_temp_c": 11.22,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 10.6,
+              "bias_c": 0.638,
+              "adjusted_temp_c": 11.238,
+              "source_datetime": "2026-06-24T04:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 10.1,
+              "bias_c": -0.117,
+              "adjusted_temp_c": 9.983,
+              "source_datetime": "2026-06-24T04:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T05:30",
+          "filled_temp_c": 11.42,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 10.8,
+              "bias_c": 0.641,
+              "adjusted_temp_c": 11.441,
+              "source_datetime": "2026-06-24T05:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 10.1,
+              "bias_c": -0.097,
+              "adjusted_temp_c": 10.003,
+              "source_datetime": "2026-06-24T05:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T06:30",
+          "filled_temp_c": 11.62,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 11.0,
+              "bias_c": 0.642,
+              "adjusted_temp_c": 11.642,
+              "source_datetime": "2026-06-24T06:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 10.2,
+              "bias_c": -0.081,
+              "adjusted_temp_c": 10.119,
+              "source_datetime": "2026-06-24T06:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T07:30",
+          "filled_temp_c": 11.72,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 11.1,
+              "bias_c": 0.643,
+              "adjusted_temp_c": 11.743,
+              "source_datetime": "2026-06-24T07:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 10.1,
+              "bias_c": -0.066,
+              "adjusted_temp_c": 10.034,
+              "source_datetime": "2026-06-24T07:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T08:30",
+          "filled_temp_c": 12.02,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 11.4,
+              "bias_c": 0.645,
+              "adjusted_temp_c": 12.045,
+              "source_datetime": "2026-06-24T08:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 10.7,
+              "bias_c": -0.051,
+              "adjusted_temp_c": 10.649,
+              "source_datetime": "2026-06-24T08:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T09:30",
+          "filled_temp_c": 12.32,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 11.7,
+              "bias_c": 0.646,
+              "adjusted_temp_c": 12.346,
+              "source_datetime": "2026-06-24T09:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 10.9,
+              "bias_c": -0.038,
+              "adjusted_temp_c": 10.862,
+              "source_datetime": "2026-06-24T09:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T10:30",
+          "filled_temp_c": 10.76,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 10.1,
+              "bias_c": 0.644,
+              "adjusted_temp_c": 10.744,
+              "source_datetime": "2026-06-24T10:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 11.8,
+              "bias_c": -0.03,
+              "adjusted_temp_c": 11.77,
+              "source_datetime": "2026-06-24T10:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T11:30",
+          "filled_temp_c": 11.06,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 10.4,
+              "bias_c": 0.641,
+              "adjusted_temp_c": 11.041,
+              "source_datetime": "2026-06-24T11:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 12.2,
+              "bias_c": -0.038,
+              "adjusted_temp_c": 12.162,
+              "source_datetime": "2026-06-24T11:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T12:30",
+          "filled_temp_c": 11.06,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 10.4,
+              "bias_c": 0.641,
+              "adjusted_temp_c": 11.041,
+              "source_datetime": "2026-06-24T12:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 12.3,
+              "bias_c": -0.043,
+              "adjusted_temp_c": 12.257,
+              "source_datetime": "2026-06-24T12:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T13:30",
+          "filled_temp_c": 10.76,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 10.1,
+              "bias_c": 0.639,
+              "adjusted_temp_c": 10.739,
+              "source_datetime": "2026-06-24T13:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 12.4,
+              "bias_c": -0.046,
+              "adjusted_temp_c": 12.354,
+              "source_datetime": "2026-06-24T13:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T14:30",
+          "filled_temp_c": 10.17,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 9.5,
+              "bias_c": 0.637,
+              "adjusted_temp_c": 10.137,
+              "source_datetime": "2026-06-24T14:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 12.3,
+              "bias_c": -0.05,
+              "adjusted_temp_c": 12.25,
+              "source_datetime": "2026-06-24T14:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T15:30",
+          "filled_temp_c": 9.97,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 9.3,
+              "bias_c": 0.635,
+              "adjusted_temp_c": 9.935,
+              "source_datetime": "2026-06-24T15:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 12.3,
+              "bias_c": -0.06,
+              "adjusted_temp_c": 12.24,
+              "source_datetime": "2026-06-24T15:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T16:30",
+          "filled_temp_c": 10.06,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 9.4,
+              "bias_c": 0.629,
+              "adjusted_temp_c": 10.029,
+              "source_datetime": "2026-06-24T16:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 12.4,
+              "bias_c": -0.077,
+              "adjusted_temp_c": 12.323,
+              "source_datetime": "2026-06-24T16:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T17:30",
+          "filled_temp_c": 9.76,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 9.1,
+              "bias_c": 0.62,
+              "adjusted_temp_c": 9.72,
+              "source_datetime": "2026-06-24T17:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 12.2,
+              "bias_c": -0.106,
+              "adjusted_temp_c": 12.094,
+              "source_datetime": "2026-06-24T17:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        },
+        {
+          "datetime": "2026-06-24T18:30",
+          "filled_temp_c": 9.84,
+          "method": "exact_hour_spatial_idw",
+          "candidates": [
+            {
+              "donor_id": "cormack_rcs",
+              "donor_name": "Cormack RCS",
+              "distance_km": 12.451,
+              "raw_temp_c": 9.2,
+              "bias_c": 0.611,
+              "adjusted_temp_c": 9.811,
+              "source_datetime": "2026-06-24T18:30",
+              "method": "exact_hour_spatial"
+            },
+            {
+              "donor_id": "badger_aut",
+              "donor_name": "Badger (AUT)",
+              "distance_km": 100.091,
+              "raw_temp_c": 11.8,
+              "bias_c": -0.13,
+              "adjusted_temp_c": 11.67,
+              "source_datetime": "2026-06-24T18:30",
+              "method": "exact_hour_spatial"
+            }
+          ]
+        }
+      ],
+      "not_filled_examples": [],
+      "notes": [
+        "Only temp_c was backfilled.",
+        "Every filled hourly value is flagged with quality_flags and a gapfill metadata object.",
+        "RH, dew point, precipitation amount, wind, weather text, and wetness inputs were not filled.",
+        "Exact-hour spatial gapfill is preferred. If all nearby stations are also missing for the same hour, a same-hour recent temperature estimate is used and explicitly flagged.",
+        "Temporal estimates should be interpreted as operational imputation for temperature-based model continuity, not as observed weather."
+      ]
+    }
+  },
+  "thresholds": {
+    "rh_wet_threshold_percent": 90,
+    "dewpoint_spread_wet_c": 1.0,
+    "smith_min_temp_c": 10,
+    "smith_rh_hours": 11,
+    "min_hours_for_day": 18
+  },
+  "timeline": [
+    {
+      "date": "2026-06-01",
+      "type": "observed",
+      "risk": 0,
+      "daily_favourability": 0,
+      "risk_level": "low",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": -2.6,
+      "tavg_c": 4.17,
+      "rh90_hours": 5,
+      "rain_or_fog_hours": 0,
+      "wet_hours_proxy": 5,
+      "advisory": "No major blight-favourable weather signal detected for this day.",
+      "risk_index": 0,
+      "risk_change": 0,
+      "wet_tavg_c": -1.82,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 4,
+      "weather_text_wet_hours": 0,
+      "wetness_methods": {
+        "rh90": 5,
+        "dewpoint_spread": 4
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-02",
+      "type": "observed",
+      "risk": 0,
+      "daily_favourability": 0,
+      "risk_level": "low",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": -1.0,
+      "tavg_c": 7.37,
+      "rh90_hours": 3,
+      "rain_or_fog_hours": 0,
+      "wet_hours_proxy": 3,
+      "advisory": "No major blight-favourable weather signal detected for this day.",
+      "risk_index": 0,
+      "risk_change": 0,
+      "wet_tavg_c": -0.1,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 0,
+      "weather_text_wet_hours": 0,
+      "wetness_methods": {
+        "rh90": 3
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-03",
+      "type": "observed",
+      "risk": 0,
+      "daily_favourability": 0,
+      "risk_level": "low",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": -2.1,
+      "tavg_c": 7.38,
+      "rh90_hours": 2,
+      "rain_or_fog_hours": 2,
+      "wet_hours_proxy": 4,
+      "advisory": "No major blight-favourable weather signal detected for this day.",
+      "risk_index": 0,
+      "risk_change": 0,
+      "wet_tavg_c": 4.75,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 0,
+      "weather_text_wet_hours": 2,
+      "wetness_methods": {
+        "rh90": 2,
+        "weather_text": 2
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-04",
+      "type": "observed",
+      "risk": 0,
+      "daily_favourability": 0,
+      "risk_level": "low",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 5.7,
+      "tavg_c": 14.5,
+      "rh90_hours": 1,
+      "rain_or_fog_hours": 3,
+      "wet_hours_proxy": 3,
+      "advisory": "No major blight-favourable weather signal detected for this day.",
+      "risk_index": 0,
+      "risk_change": 0,
+      "wet_tavg_c": 10.97,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 0,
+      "weather_text_wet_hours": 3,
+      "wetness_methods": {
+        "rh90": 1,
+        "weather_text": 3
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-05",
+      "type": "observed",
+      "risk": 1,
+      "daily_favourability": 1,
+      "risk_level": "low_watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 2.8,
+      "tavg_c": 9.4,
+      "rh90_hours": 6,
+      "rain_or_fog_hours": 7,
+      "wet_hours_proxy": 7,
+      "advisory": "Some wetness/favourability present. Continue monitoring.",
+      "risk_index": 1,
+      "risk_change": 1,
+      "wet_tavg_c": 6.69,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 3,
+      "weather_text_wet_hours": 7,
+      "wetness_methods": {
+        "rh90": 6,
+        "dewpoint_spread": 3,
+        "weather_text": 7
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-06",
+      "type": "observed",
+      "risk": 2,
+      "daily_favourability": 1,
+      "risk_level": "low_watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": -1.2,
+      "tavg_c": 10.89,
+      "rh90_hours": 6,
+      "rain_or_fog_hours": 0,
+      "wet_hours_proxy": 6,
+      "advisory": "Some wetness/favourability present. Continue monitoring.",
+      "risk_index": 2,
+      "risk_change": 1,
+      "wet_tavg_c": 0.55,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 3,
+      "weather_text_wet_hours": 0,
+      "wetness_methods": {
+        "rh90": 6,
+        "dewpoint_spread": 3
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-07",
+      "type": "observed",
+      "risk": 7,
+      "daily_favourability": 5,
+      "risk_level": "watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 6.1,
+      "tavg_c": 7.82,
+      "rh90_hours": 14,
+      "rain_or_fog_hours": 24,
+      "wet_hours_proxy": 24,
+      "advisory": "Blight-favourable wet/humid conditions occurred. Increase scouting and monitor forecast conditions.",
+      "risk_index": 7,
+      "risk_change": 5,
+      "wet_tavg_c": 7.82,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 14,
+      "weather_text_wet_hours": 24,
+      "wetness_methods": {
+        "weather_text": 24,
+        "rh90": 14,
+        "dewpoint_spread": 14
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-08",
+      "type": "observed",
+      "risk": 8,
+      "daily_favourability": 1,
+      "risk_level": "low_watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 3.3,
+      "tavg_c": 7.24,
+      "rh90_hours": 8,
+      "rain_or_fog_hours": 5,
+      "wet_hours_proxy": 8,
+      "advisory": "Some wetness/favourability present. Continue monitoring.",
+      "risk_index": 8,
+      "risk_change": 1,
+      "wet_tavg_c": 4.06,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 5,
+      "weather_text_wet_hours": 5,
+      "wetness_methods": {
+        "rh90": 8,
+        "dewpoint_spread": 5,
+        "weather_text": 5
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-09",
+      "type": "observed",
+      "risk": 7,
+      "daily_favourability": 0,
+      "risk_level": "low_watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 4.7,
+      "tavg_c": 14.03,
+      "rh90_hours": 3,
+      "rain_or_fog_hours": 0,
+      "wet_hours_proxy": 3,
+      "advisory": "Conditions were less favourable and the risk index declined, but continue routine monitoring.",
+      "risk_index": 7,
+      "risk_change": -1,
+      "wet_tavg_c": 4.8,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 0,
+      "weather_text_wet_hours": 0,
+      "wetness_methods": {
+        "rh90": 3
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-10",
+      "type": "observed",
+      "risk": 5,
+      "daily_favourability": 0,
+      "risk_level": "low_watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 7.7,
+      "tavg_c": 13.1,
+      "rh90_hours": 0,
+      "rain_or_fog_hours": 0,
+      "wet_hours_proxy": 0,
+      "advisory": "Conditions were less favourable and the risk index declined, but continue routine monitoring.",
+      "risk_index": 5,
+      "risk_change": -2,
+      "wet_tavg_c": null,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 0,
+      "weather_text_wet_hours": 0,
+      "wetness_methods": {},
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-11",
+      "type": "observed",
+      "risk": 11,
+      "daily_favourability": 6,
+      "risk_level": "watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 5.5,
+      "tavg_c": 10.21,
+      "rh90_hours": 17,
+      "rain_or_fog_hours": 18,
+      "wet_hours_proxy": 19,
+      "advisory": "Blight-favourable wet/humid conditions occurred. Increase scouting and monitor forecast conditions.",
+      "risk_index": 11,
+      "risk_change": 6,
+      "wet_tavg_c": 8.76,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 13,
+      "weather_text_wet_hours": 18,
+      "wetness_methods": {
+        "weather_text": 18,
+        "rh90": 17,
+        "dewpoint_spread": 13
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-12",
+      "type": "observed",
+      "risk": 12,
+      "daily_favourability": 1,
+      "risk_level": "watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 1.0,
+      "tavg_c": 6.56,
+      "rh90_hours": 8,
+      "rain_or_fog_hours": 4,
+      "wet_hours_proxy": 8,
+      "advisory": "Blight-favourable wet/humid conditions occurred. Increase scouting and monitor forecast conditions.",
+      "risk_index": 12,
+      "risk_change": 1,
+      "wet_tavg_c": 3.06,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 5,
+      "weather_text_wet_hours": 4,
+      "wetness_methods": {
+        "rh90": 8,
+        "dewpoint_spread": 5,
+        "weather_text": 4
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-13",
+      "type": "observed",
+      "risk": 13,
+      "daily_favourability": 1,
+      "risk_level": "watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": -1.5,
+      "tavg_c": 7.43,
+      "rh90_hours": 6,
+      "rain_or_fog_hours": 3,
+      "wet_hours_proxy": 9,
+      "advisory": "Blight-favourable wet/humid conditions occurred. Increase scouting and monitor forecast conditions.",
+      "risk_index": 13,
+      "risk_change": 1,
+      "wet_tavg_c": 2.17,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 6,
+      "weather_text_wet_hours": 3,
+      "wetness_methods": {
+        "rh90": 6,
+        "dewpoint_spread": 6,
+        "weather_text": 3
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-14",
+      "type": "observed",
+      "risk": 14,
+      "daily_favourability": 1,
+      "risk_level": "watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 6.5,
+      "tavg_c": 11.19,
+      "rh90_hours": 6,
+      "rain_or_fog_hours": 0,
+      "wet_hours_proxy": 6,
+      "advisory": "Blight-favourable wet/humid conditions occurred. Increase scouting and monitor forecast conditions.",
+      "risk_index": 14,
+      "risk_change": 1,
+      "wet_tavg_c": 6.58,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 0,
+      "weather_text_wet_hours": 0,
+      "wetness_methods": {
+        "rh90": 6
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-15",
+      "type": "observed",
+      "risk": 13,
+      "daily_favourability": 0,
+      "risk_level": "watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 4.4,
+      "tavg_c": 12.72,
+      "rh90_hours": 5,
+      "rain_or_fog_hours": 0,
+      "wet_hours_proxy": 5,
+      "advisory": "Blight-favourable wet/humid conditions occurred. Increase scouting and monitor forecast conditions.",
+      "risk_index": 13,
+      "risk_change": -1,
+      "wet_tavg_c": 5.78,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 4,
+      "weather_text_wet_hours": 0,
+      "wetness_methods": {
+        "rh90": 5,
+        "dewpoint_spread": 4
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-16",
+      "type": "observed",
+      "risk": 16,
+      "daily_favourability": 3,
+      "risk_level": "watch",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 7.6,
+      "tavg_c": 11.06,
+      "rh90_hours": 3,
+      "rain_or_fog_hours": 6,
+      "wet_hours_proxy": 7,
+      "advisory": "Blight-favourable wet/humid conditions occurred. Increase scouting and monitor forecast conditions.",
+      "risk_index": 16,
+      "risk_change": 3,
+      "wet_tavg_c": 12.23,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 0,
+      "weather_text_wet_hours": 6,
+      "wetness_methods": {
+        "weather_text": 6,
+        "rh90": 3
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-17",
+      "type": "observed",
+      "risk": 20,
+      "daily_favourability": 4,
+      "risk_level": "high",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 6.5,
+      "tavg_c": 9.25,
+      "rh90_hours": 14,
+      "rain_or_fog_hours": 11,
+      "wet_hours_proxy": 14,
+      "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
+      "risk_index": 20,
+      "risk_change": 4,
+      "wet_tavg_c": 7.46,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 10,
+      "weather_text_wet_hours": 11,
+      "wetness_methods": {
+        "rh90": 14,
+        "dewpoint_spread": 10,
+        "weather_text": 11
+      },
+      "valid_hour_count": 23,
+      "backfilled_temperature_count": 1,
+      "has_backfilled_temperature": true
+    },
+    {
+      "date": "2026-06-18",
+      "type": "observed",
+      "risk": 22,
+      "daily_favourability": 2,
+      "risk_level": "high",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 7.5,
+      "tavg_c": 13.84,
+      "rh90_hours": 6,
+      "rain_or_fog_hours": 3,
+      "wet_hours_proxy": 6,
+      "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
+      "risk_index": 22,
+      "risk_change": 2,
+      "wet_tavg_c": 7.85,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 5,
+      "weather_text_wet_hours": 3,
+      "wetness_methods": {
+        "rh90": 6,
+        "dewpoint_spread": 5,
+        "weather_text": 3
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-19",
+      "type": "observed",
+      "risk": 27,
+      "daily_favourability": 5,
+      "risk_level": "high",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 6.0,
+      "tavg_c": 9.8,
+      "rh90_hours": 22,
+      "rain_or_fog_hours": 13,
+      "wet_hours_proxy": 22,
+      "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
+      "risk_index": 27,
+      "risk_change": 5,
+      "wet_tavg_c": 9.72,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 18,
+      "weather_text_wet_hours": 13,
+      "wetness_methods": {
+        "rh90": 22,
+        "dewpoint_spread": 18,
+        "weather_text": 13
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-20",
+      "type": "observed",
+      "risk": 32,
+      "daily_favourability": 5,
+      "risk_level": "high",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 6.5,
+      "tavg_c": 8.55,
+      "rh90_hours": 24,
+      "rain_or_fog_hours": 21,
+      "wet_hours_proxy": 24,
+      "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
+      "risk_index": 32,
+      "risk_change": 5,
+      "wet_tavg_c": 8.55,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 21,
+      "weather_text_wet_hours": 21,
+      "wetness_methods": {
+        "rh90": 24,
+        "dewpoint_spread": 21,
+        "weather_text": 21
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-21",
+      "type": "observed",
+      "risk": 36,
+      "daily_favourability": 4,
+      "risk_level": "high",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 6.3,
+      "tavg_c": 9.52,
+      "rh90_hours": 15,
+      "rain_or_fog_hours": 12,
+      "wet_hours_proxy": 22,
+      "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
+      "risk_index": 36,
+      "risk_change": 4,
+      "wet_tavg_c": 9.41,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 8,
+      "weather_text_wet_hours": 12,
+      "wetness_methods": {
+        "rh90": 15,
+        "dewpoint_spread": 8,
+        "weather_text": 12
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-22",
+      "type": "observed",
+      "risk": 35,
+      "daily_favourability": 0,
+      "risk_level": "high",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 6.7,
+      "tavg_c": 12.68,
+      "rh90_hours": 5,
+      "rain_or_fog_hours": 0,
+      "wet_hours_proxy": 5,
+      "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
+      "risk_index": 35,
+      "risk_change": -1,
+      "wet_tavg_c": 7.02,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 2,
+      "weather_text_wet_hours": 0,
+      "wetness_methods": {
+        "rh90": 5,
+        "dewpoint_spread": 2
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-06-23",
+      "type": "observed",
+      "risk": 34,
+      "daily_favourability": 0,
+      "risk_level": "high",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 3.1,
+      "tavg_c": 15.39,
+      "rh90_hours": 5,
+      "rain_or_fog_hours": 0,
+      "wet_hours_proxy": 5,
+      "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
+      "risk_index": 34,
+      "risk_change": -1,
+      "wet_tavg_c": 4.58,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 2,
+      "weather_text_wet_hours": 0,
+      "wetness_methods": {
+        "rh90": 5,
+        "dewpoint_spread": 2
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    }
+  ],
+  "site_or_station_id": "deerlake",
+  "site_or_station_name": "Deer Lake A",
+  "site_or_station_type": "weather_station",
+  "weather_station_id": "deerlake",
+  "weather_station_name": "Deer Lake A",
+  "weather_station_distance_km": 0,
+  "weather_station_selection": {
+    "status": "ok",
+    "method": "direct_weather_station",
+    "model": "blight",
+    "selected_station_id": "deerlake",
+    "selected_station_name": "Deer Lake A",
+    "distance_km": 0,
+    "candidate_stations": [
+      {
+        "station_id": "deerlake",
+        "name": "Deer Lake A",
+        "distance_km": 0,
+        "eligible": true,
+        "reasons": []
+      }
+    ]
+  },
+  "selected_model": "blight",
+  "forecast": {
+    "status": "available",
+    "record_count": 24,
+    "start": "2026-07-03T14:00",
+    "end": "2026-07-04T13:00",
+    "model": "blight",
+    "forecast_type": "not_available_from_citypage_source",
+    "outlook": "Blight forecast is not enabled from ECCC Citypage forecast data because relative humidity, dew point, and precipitation amount are not available in this forecast source.",
+    "timeline": []
+  }
+}

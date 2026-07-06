@@ -1,0 +1,132 @@
+{
+  "station_id": "terra_nova_nat_park_cs",
+  "station_name": "Terra Nova Nat Park CS",
+  "last_update_attempt": "2026-07-03T10:54:32",
+  "latest_valid_temperature_datetime": "2026-06-25T23:30",
+  "status": "warning",
+  "record_count": 720,
+  "raw_downloads": [
+    {
+      "status": "download_failed",
+      "year": 2026,
+      "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8403851_2026_P1H.csv",
+      "path": "data\\weather\\terra_nova_nat_park_cs\\raw\\climate_hourly_NL_8403851_2026_P1H.csv",
+      "error": "HTTP Error 404: Not Found",
+      "validation": {
+        "validation_status": "file_missing",
+        "file_exists": false,
+        "file_size_bytes": 0,
+        "parsed_records": 0,
+        "usable_temp_records": 0,
+        "usable_rh_records": 0,
+        "usable_temp_and_rh_records": 0,
+        "usable_weather_text_records": 0,
+        "usable_precip_records": 0,
+        "first_datetime": null,
+        "last_datetime": null,
+        "validation_notes": [
+          "Raw CSV file does not exist."
+        ]
+      }
+    }
+  ],
+  "source_files": [
+    {
+      "path": "data\\weather\\terra_nova_nat_park_cs\\raw.csv",
+      "status": "ok",
+      "records": 720,
+      "validation": {
+        "validation_status": "downloaded_and_usable",
+        "file_exists": true,
+        "file_size_bytes": 123133,
+        "parsed_records": 720,
+        "usable_temp_records": 600,
+        "usable_rh_records": 600,
+        "usable_temp_and_rh_records": 600,
+        "usable_weather_text_records": 0,
+        "usable_precip_records": 600,
+        "first_datetime": "2026-06-01T00:30",
+        "last_datetime": "2026-06-30T23:30",
+        "validation_notes": [
+          "Raw CSV has usable temperature and relative humidity records."
+        ]
+      }
+    }
+  ],
+  "quality": {
+    "status": "ok",
+    "record_count": 720,
+    "no_synthetic_fallback": true,
+    "max_gap_fill_hours": 3,
+    "latest_valid_temperature_datetime": "2026-06-25T23:30",
+    "raw_downloads": [
+      {
+        "status": "download_failed",
+        "year": 2026,
+        "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8403851_2026_P1H.csv",
+        "path": "data\\weather\\terra_nova_nat_park_cs\\raw\\climate_hourly_NL_8403851_2026_P1H.csv",
+        "error": "HTTP Error 404: Not Found",
+        "validation": {
+          "validation_status": "file_missing",
+          "file_exists": false,
+          "file_size_bytes": 0,
+          "parsed_records": 0,
+          "usable_temp_records": 0,
+          "usable_rh_records": 0,
+          "usable_temp_and_rh_records": 0,
+          "usable_weather_text_records": 0,
+          "usable_precip_records": 0,
+          "first_datetime": null,
+          "last_datetime": null,
+          "validation_notes": [
+            "Raw CSV file does not exist."
+          ]
+        }
+      }
+    ],
+    "source_files": [
+      {
+        "path": "data\\weather\\terra_nova_nat_park_cs\\raw.csv",
+        "status": "ok",
+        "records": 720,
+        "validation": {
+          "validation_status": "downloaded_and_usable",
+          "file_exists": true,
+          "file_size_bytes": 123133,
+          "parsed_records": 720,
+          "usable_temp_records": 600,
+          "usable_rh_records": 600,
+          "usable_temp_and_rh_records": 600,
+          "usable_weather_text_records": 0,
+          "usable_precip_records": 600,
+          "first_datetime": "2026-06-01T00:30",
+          "last_datetime": "2026-06-30T23:30",
+          "validation_notes": [
+            "Raw CSV has usable temperature and relative humidity records."
+          ]
+        }
+      }
+    ],
+    "long_essential_data_gaps": [
+      {
+        "start": "2026-06-26T00:30",
+        "end": "2026-06-30T23:30",
+        "hours": 120
+      }
+    ],
+    "filled_hours": 0,
+    "missing_timestamp_hours": 0,
+    "longest_timestamp_gap_hours": 0,
+    "long_timestamp_gaps": [],
+    "notes": [
+      "One or more ECCC raw downloads failed; existing/local data were used where available.",
+      "One or more ECCC raw downloads were empty, unparseable, or lacked usable weather records.",
+      "One or more long essential-data gaps were detected. These are not filled.",
+      "120 row(s) are missing temperature.",
+      "120 row(s) are missing relative humidity."
+    ],
+    "missing_temp_rows": 120,
+    "missing_rh_rows": 120,
+    "missing_temp_and_rh_rows": 120
+  }
+}

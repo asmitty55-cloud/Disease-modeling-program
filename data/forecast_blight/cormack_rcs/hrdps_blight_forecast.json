@@ -1,0 +1,127 @@
+{
+  "target_id": "cormack_rcs",
+  "source": "eccc_hrdps_geomet_wms",
+  "status": "available",
+  "forecast_type": "hrdps_moisture_temperature_blight_projection",
+  "generated_at": "2026-07-03T14:50:41Z",
+  "lat": 49.321953,
+  "lon": -57.393336,
+  "forecast_hours_requested": 48,
+  "forecast_hour_records": 1,
+  "outlook": "low_not_favourable",
+  "records": [
+    {
+      "datetime": null,
+      "forecast_hour": null,
+      "temp_c": 0.0,
+      "rh": 0.0,
+      "dewpoint_c": 0.0,
+      "precip_mm": 0.0,
+      "wind_speed_kmh": 0.0,
+      "source": "eccc_hrdps_geomet_wms",
+      "quality_flags": []
+    }
+  ],
+  "timeline": [],
+  "raw_samples": {
+    "temp_c": {
+      "layer": "HRDPS.CONTINENTAL_TT",
+      "raw_text_sample": "GetFeatureInfo results:\n\nLayer 'HRDPS.CONTINENTAL_TT'\n  Feature 0: \n    x = '-57.373953'\n    y = '49.323641'\n    value_0 = '17.498011'\n    value_list = '17.498011'\n    class = '15 20'\n    red = '-1'\n    green = '-1'\n    blue = '-1'\n",
+      "parsed_value": 0.0,
+      "normalized_value": 0.0
+    },
+    "rh": {
+      "layer": "HRDPS.CONTINENTAL_HR",
+      "raw_text_sample": "GetFeatureInfo results:\n\nLayer 'HRDPS.CONTINENTAL_HR'\n  Feature 0: \n    x = '-57.373953'\n    y = '49.323641'\n    value_0 = '82.623177'\n    value_list = '82.623177'\n    class = '80 - 85'\n    red = '-1'\n    green = '-1'\n    blue = '-1'\n",
+      "parsed_value": 0.0,
+      "normalized_value": 0.0
+    },
+    "dewpoint_c": {
+      "layer": "HRDPS.CONTINENTAL_TD",
+      "raw_text_sample": "GetFeatureInfo results:\n\nLayer 'HRDPS.CONTINENTAL_TD'\n  Feature 0: \n    x = '-57.373953'\n    y = '49.323641'\n    value_0 = '14.511835'\n    value_list = '14.511835'\n    class = '14 - 16'\n    red = '254'\n    green = '251'\n    blue = '201'\n",
+      "parsed_value": 0.0,
+      "normalized_value": 0.0
+    },
+    "precip_mm": {
+      "layer": "HRDPS.CONTINENTAL_PR",
+      "raw_text_sample": "GetFeatureInfo results:\n\nLayer 'HRDPS.CONTINENTAL_PR'\n  Feature 0: \n    x = '-57.373953'\n    y = '49.323641'\n    value_0 = '0.0171375'\n    value_list = '0.0171375'\n    class = '0.0'\n    red = '0'\n    green = '0'\n    blue = '0'\n",
+      "parsed_value": 0.0,
+      "normalized_value": 0.0
+    },
+    "wind_speed_kmh": {
+      "layer": "HRDPS.CONTINENTAL_WSPD",
+      "raw_text_sample": "GetFeatureInfo results:\n\nLayer 'HRDPS.CONTINENTAL_WSPD'\n  Feature 0: \n    x = '-57.373953'\n    y = '49.323641'\n    value_0 = '1.3461157'\n    value_list = '1.3461157'\n    class = '0 - 5 kts'\n    red = '-1'\n    green = '-1'\n    blue = '-1'\n",
+      "parsed_value": 0.0,
+      "normalized_value": 0.0
+    }
+  },
+  "data_quality": {
+    "status": "available",
+    "record_count": 1,
+    "temp_records": 1,
+    "rh_records": 1,
+    "dewpoint_records": 1,
+    "precip_records": 1,
+    "wind_records": 1,
+    "layer_diagnostics": {
+      "temp_c": {
+        "status": "selected",
+        "layer_name": "HRDPS.CONTINENTAL_TT",
+        "layer_title": "HRDPS.CONTINENTAL - Air temperature at 2m above ground [\u00b0C]",
+        "dimensions": [
+          "time",
+          "reference_time"
+        ]
+      },
+      "rh": {
+        "status": "selected",
+        "layer_name": "HRDPS.CONTINENTAL_HR",
+        "layer_title": "HRDPS.CONTINENTAL - Relative humidity at 2m above ground [%]",
+        "dimensions": [
+          "time",
+          "reference_time"
+        ]
+      },
+      "dewpoint_c": {
+        "status": "selected",
+        "layer_name": "HRDPS.CONTINENTAL_TD",
+        "layer_title": "HRDPS.CONTINENTAL - Dew point temperature at 2m above ground [\u00b0C]",
+        "dimensions": [
+          "time",
+          "reference_time"
+        ]
+      },
+      "precip_mm": {
+        "status": "selected",
+        "layer_name": "HRDPS.CONTINENTAL_PR",
+        "layer_title": "HRDPS.CONTINENTAL - Precipitation accumulation [mm]",
+        "dimensions": [
+          "time",
+          "reference_time"
+        ]
+      },
+      "wind_speed_kmh": {
+        "status": "selected",
+        "layer_name": "HRDPS.CONTINENTAL_WSPD",
+        "layer_title": "HRDPS.CONTINENTAL - Wind speed at 10m above surface [m/s]",
+        "dimensions": [
+          "time",
+          "reference_time"
+        ]
+      }
+    },
+    "notes": [
+      "HRDPS forecast is intended for late blight weather-favourability projection.",
+      "This forecast is not based on Environment Canada Citypage humidex.",
+      "Humidex is not used as a direct blight predictor.",
+      "Risk scoring is a prototype Smith-period-style weather favourability screen, not a locally validated DSS."
+    ]
+  },
+  "limitations": [
+    "Prototype forecast; not yet locally validated for Newfoundland potato late blight decisions.",
+    "Uses HRDPS point-extracted gridded forecast values.",
+    "Late blight risk assumes inoculum may be present; weather favourability alone does not confirm disease presence.",
+    "Humidex is not used as a disease input.",
+    "RH, dew point, precipitation and wetness availability depend on layer discovery and GetFeatureInfo support."
+  ]
+}

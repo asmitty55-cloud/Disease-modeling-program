@@ -3,36 +3,74 @@
     "id": "potato",
     "name": "Potato",
     "models": [
-      {"id": "blight", "name": "Late Blight"},
-      {"id": "beetle", "name": "Colorado Potato Beetle"}
-    ]
-  },
-  {
-    "id": "carrot",
-    "name": "Carrot",
-    "models": [
-      {"id": "rust_fly", "name": "Carrot Rust Fly"}
-    ]
-  },
-  {
-    "id": "parsnip",
-    "name": "Parsnip",
-    "models": [
-      {"id": "rust_fly", "name": "Carrot Rust Fly"}
+      {
+        "id": "blight",
+        "name": "Late Blight",
+        "type": "disease",
+        "implemented": true,
+        "description": "Weather-based potato late blight advisory using Smith Period and wetness proxy logic."
+      },
+      {
+        "id": "beetle",
+        "name": "Colorado Potato Beetle",
+        "type": "pest",
+        "implemented": false,
+        "description": "Future model placeholder. Not currently implemented."
+      }
     ]
   },
   {
     "id": "cabbage",
     "name": "Cabbage",
     "models": [
-      {"id": "delia", "name": "Cabbage Maggot (Delia radicum)"}
+      {
+        "id": "delia",
+        "name": "Cabbage Root Maggot",
+        "scientific_name": "Delia radicum",
+        "type": "pest",
+        "implemented": true,
+        "description": "Degree-day model for cabbage root maggot monitoring."
+      }
     ]
   },
   {
     "id": "rutabaga",
     "name": "Rutabaga",
     "models": [
-      {"id": "delia", "name": "Cabbage Maggot (Delia radicum)"}
+      {
+        "id": "delia",
+        "name": "Cabbage Root Maggot",
+        "scientific_name": "Delia radicum",
+        "type": "pest",
+        "implemented": true,
+        "description": "Degree-day model including rutabaga second-generation monitoring window."
+      }
+    ]
+  },
+  {
+    "id": "carrot",
+    "name": "Carrot",
+    "models": [
+      {
+        "id": "rust_fly",
+        "name": "Carrot Rust Fly",
+        "type": "pest",
+        "implemented": false,
+        "description": "Future model placeholder. Not currently implemented."
+      }
+    ]
+  },
+  {
+    "id": "parsnip",
+    "name": "Parsnip",
+    "models": [
+      {
+        "id": "rust_fly",
+        "name": "Carrot Rust Fly",
+        "type": "pest",
+        "implemented": false,
+        "description": "Future model placeholder. Not currently implemented."
+      }
     ]
   },
   {

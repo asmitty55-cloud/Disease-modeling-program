@@ -1,78 +1,568 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Select Crop</title>
+    <meta charset="utf-8">
+    <title>Ag DSS - Select Pest or Crop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f7f2;
+            color: #1f2d1f;
+        }
+
+        header {
+            background: #1f5e2f;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 8px 0 0 0;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .nav-btn {
+            border: 1px solid #b9c8b2;
+            background: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+        }
+
+        .nav-btn:hover {
+            background: #eef8ea;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #d7dfd3;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: #1f5e2f;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .mode-buttons button {
+            flex: 1;
+            min-width: 180px;
+            padding: 13px;
+            border: 1px solid #1f5e2f;
+            border-radius: 8px;
+            background: white;
+            color: #1f5e2f;
+            font-size: 15px;
+        }
+
+        .mode-buttons button.active {
+            background: #1f5e2f;
+            color: white;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        select {
+            padding: 9px;
+            border: 1px solid #b9c8b2;
+            border-radius: 8px;
+            background: white;
+            min-width: 220px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            border: 1px solid #cfd8c8;
+            border-radius: 10px;
+            padding: 14px;
+            background: #ffffff;
+        }
+
+        .card.disabled {
+            background: #f2f2f2;
+            color: #777777;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: #254b2a;
+        }
+
+        .card.disabled h3 {
+            color: #777777;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.35;
+            color: #425442;
+        }
+
+        .card.disabled p {
+            color: #777777;
+        }
+
+        .card button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: #1f5e2f;
+            color: white;
+            font-size: 14px;
+        }
+
+        .card button:hover {
+            background: #174824;
+        }
+
+        .card button.disabled-btn {
+            background: #999999;
+            cursor: not-allowed;
+        }
+
+        .host-list {
+            margin-top: 12px;
+            border-top: 1px solid #e0e7dc;
+            padding-top: 12px;
+            display: none;
+        }
+
+        .host-btn {
+            margin-top: 8px;
+        }
+
+        .muted {
+            color: #6a756a;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 12px;
+            padding: 3px 7px;
+            border-radius: 999px;
+            background: #eaf4e6;
+            color: #1f5e2f;
+            margin-left: 5px;
+        }
+
+        .badge-interim {
+            background: #fff0c2;
+            color: #7a5100;
+        }
+
+        .badge-coming {
+            background: #eeeeee;
+            color: #555555;
+        }
+
+        .warning {
+            background: #fff8e1;
+            border: 1px solid #e6d28a;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #ffebee;
+            border: 1px solid #ef9a9a;
+            padding: 12px;
+            border-radius: 8px;
+            color: #8a1c1c;
+        }
+
+        .limitations {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8fbf6;
+            border: 1px solid #d7dfd3;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #4b594b;
+        }
+
+        .limitations ul {
+            margin: 6px 0 0 18px;
+            padding: 0;
+        }
+    </style>
 </head>
 
 <body>
+<header>
+    <h1>Select Pest, Disease, or Crop</h1>
+    <p id="stationText">Station: not selected</p>
+</header>
 
-<button onclick="goHome()">Return Home</button>
+<div class="container">
+    <div class="top-actions">
+        <button class="nav-btn" onclick="goHome()">Return to Station Map</button>
+        <button class="nav-btn" onclick="goStatus()">Station Status Dashboard</button>
+        <button class="nav-btn" onclick="clearSelections()">Clear Selection</button>
+    </div>
 
-<h1>Select Crop</h1>
+    <div class="panel">
+        <h2>Choose Workflow</h2>
 
-<div id="crops"></div>
+        <div class="mode-buttons">
+            <button id="pestModeBtn" onclick="setMode('pest')">Choose Pest or Disease</button>
+            <button id="cropModeBtn" onclick="setMode('crop')">Filter by Crop</button>
+        </div>
 
-<h2 id="pestTitle"></h2>
-<div id="pests"></div>
+        <div class="warning" id="stationWarning" style="display:none;">
+            No station was selected. Deer Lake will be used by default.
+        </div>
+    </div>
+
+    <div class="panel" id="contentPanel">
+        <h2 id="contentTitle">Loading...</h2>
+        <p class="muted" id="contentHelp"></p>
+
+        <div id="cropFilterBox" class="filter-row" style="display:none;">
+            <label for="cropFilter"><strong>Crop filter:</strong></label>
+            <select id="cropFilter" onchange="renderPestMode()"></select>
+        </div>
+
+        <div id="content" class="grid"></div>
+    </div>
+</div>
 
 <script>
+let crops = [];
+let metadata = {};
+let pestMap = {};
+let mode = "pest";
 
-const cropData = {
-    cabbage: ["delia"],
-    potato: ["blight"],
-    carrot: []
-};
+const params = new URLSearchParams(window.location.search);
+const urlMode = params.get("mode");
+
+if (urlMode === "crop" || urlMode === "pest") {
+    mode = urlMode;
+} else {
+    mode = localStorage.getItem("selectionMode") || "pest";
+}
+
+const station = localStorage.getItem("station") || "deerlake";
+const stationName = localStorage.getItem("stationName") || "Deer Lake A";
+
+document.getElementById("stationText").innerText = "Station: " + stationName;
+
+if (!localStorage.getItem("station")) {
+    document.getElementById("stationWarning").style.display = "block";
+}
 
 function goHome() {
     window.location.href = "/";
 }
 
-// show crops
-const cropDiv = document.getElementById("crops");
+function goStatus() {
+    window.location.href = "/status";
+}
 
-Object.keys(cropData).forEach(crop => {
+function clearSelections() {
+    localStorage.removeItem("crop");
+    localStorage.removeItem("model");
+    localStorage.removeItem("selectionMode");
+    window.location.href = "/crop";
+}
 
-    const btn = document.createElement("button");
+function setMode(newMode) {
+    mode = newMode;
+    localStorage.setItem("selectionMode", mode);
+    render();
+}
 
-    btn.innerText = crop;
-    btn.onclick = () => selectCrop(crop);
+function updateModeButtons() {
+    document.getElementById("pestModeBtn").classList.toggle("active", mode === "pest");
+    document.getElementById("cropModeBtn").classList.toggle("active", mode === "crop");
+}
 
-    cropDiv.appendChild(btn);
-});
+function modelMeta(modelId) {
+    return metadata[modelId] || {};
+}
 
-function selectCrop(crop) {
+function isImplemented(modelId, fallbackModel) {
+    const meta = modelMeta(modelId);
 
-    localStorage.setItem("crop", crop);
+    if (meta.implemented === true) {
+        return true;
+    }
 
-    const pests = cropData[crop];
+    if (fallbackModel && fallbackModel.implemented === true) {
+        return true;
+    }
 
-    const pestDiv = document.getElementById("pests");
+    return false;
+}
 
-    pestDiv.innerHTML = "";
+function modelBadge(modelId, fallbackModel) {
+    const meta = modelMeta(modelId);
+    const typeText = meta.type || fallbackModel.type || "model";
+    const status = meta.status || fallbackModel.status || "";
 
-    document.getElementById("pestTitle").innerText =
-        "Select Pest";
+    if (!isImplemented(modelId, fallbackModel)) {
+        return `<span class="badge badge-coming">${typeText} - coming soon</span>`;
+    }
 
-    pests.forEach(p => {
+    if (status === "interim") {
+        return `<span class="badge badge-interim">${typeText} - interim</span>`;
+    }
 
-        const btn = document.createElement("button");
+    return `<span class="badge">${typeText}</span>`;
+}
 
-        btn.innerText = p;
-        btn.onclick = () => selectPest(p);
+function loadConfig() {
+    Promise.all([
+        fetch("/crops.json").then(response => response.json()),
+        fetch("/model_metadata.json").then(response => response.json())
+    ])
+        .then(results => {
+            crops = results[0];
+            metadata = results[1];
+            buildPestMap();
+            buildCropFilter();
+            render();
+        })
+        .catch(error => {
+            document.getElementById("contentTitle").innerText = "Could not load configuration";
+            document.getElementById("contentHelp").innerText = String(error);
+            document.getElementById("content").innerHTML =
+                "<div class='error'>The crop/model configuration files could not be loaded.</div>";
+        });
+}
 
-        pestDiv.appendChild(btn);
+function buildPestMap() {
+    pestMap = {};
+
+    crops.forEach(crop => {
+        if (!crop.models) {
+            return;
+        }
+
+        crop.models.forEach(model => {
+            const meta = modelMeta(model.id);
+
+            if (!pestMap[model.id]) {
+                pestMap[model.id] = {
+                    id: model.id,
+                    name: meta.name || model.name,
+                    scientific_name: meta.scientific_name || model.scientific_name || "",
+                    type: meta.type || model.type || "model",
+                    status: meta.status || model.status || "",
+                    implemented: isImplemented(model.id, model),
+                    description: meta.summary || model.description || "",
+                    source_note: meta.source_note || "",
+                    limitations: meta.limitations || [],
+                    hosts: []
+                };
+            }
+
+            if (isImplemented(model.id, model)) {
+                pestMap[model.id].implemented = true;
+            }
+
+            pestMap[model.id].hosts.push({
+                crop_id: crop.id,
+                crop_name: crop.name,
+                model_name: meta.name || model.name,
+                description: meta.summary || model.description || "",
+                implemented: isImplemented(model.id, model)
+            });
+        });
     });
-
 }
 
-function selectPest(pest) {
+function buildCropFilter() {
+    const select = document.getElementById("cropFilter");
+    select.innerHTML = "";
 
-    localStorage.setItem("model", pest);
+    const allOption = document.createElement("option");
+    allOption.value = "";
+    allOption.textContent = "All crops";
+    select.appendChild(allOption);
 
-    window.location.href = "/model?model=" + pest;
+    crops.forEach(crop => {
+        const option = document.createElement("option");
+        option.value = crop.id;
+        option.textContent = crop.name;
+        select.appendChild(option);
+    });
 }
 
+function render() {
+    updateModeButtons();
+
+    if (mode === "crop") {
+        document.getElementById("cropFilterBox").style.display = "flex";
+        renderPestMode();
+    } else {
+        document.getElementById("cropFilterBox").style.display = "none";
+        renderPestMode();
+    }
+}
+
+function limitationsHtml(pest) {
+    if (!pest.limitations || pest.limitations.length === 0) {
+        return "";
+    }
+
+    return `
+        <div class="limitations">
+            <strong>Notes / limitations:</strong>
+            <ul>
+                ${pest.limitations.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+        </div>
+    `;
+}
+
+function renderPestMode() {
+    const cropFilter = mode === "crop"
+        ? document.getElementById("cropFilter").value
+        : "";
+
+    document.getElementById("contentTitle").innerText =
+        mode === "crop" ? "Pests and Diseases for Crop" : "Select Pest or Disease";
+
+    document.getElementById("contentHelp").innerText =
+        mode === "crop"
+            ? "Crop choice filters the pest/disease list. The model still belongs to the pest or disease."
+            : "Choose a pest or disease first. If the model applies to multiple crops, choose the crop/host next.";
+
+    const content = document.getElementById("content");
+    content.innerHTML = "";
+
+    Object.keys(pestMap).forEach(pestId => {
+        const pest = pestMap[pestId];
+
+        let hosts = pest.hosts;
+
+        if (cropFilter) {
+            hosts = hosts.filter(h => h.crop_id === cropFilter);
+        }
+
+        if (hosts.length === 0) {
+            return;
+        }
+
+        const card = document.createElement("div");
+        card.className = pest.implemented ? "card" : "card disabled";
+
+        const hostNames = hosts.map(h => h.crop_name).join(", ");
+        const badge = modelBadge(pest.id, pest);
+
+        if (pest.implemented) {
+            card.innerHTML = `
+                <h3>${pest.name} ${badge}</h3>
+                <p>${pest.description || ""}</p>
+                <p class="muted">Relevant crop/host: ${hostNames}</p>
+                ${pest.source_note ? `<p class="muted"><strong>Source note:</strong> ${pest.source_note}</p>` : ""}
+                <button onclick="showHosts('${pest.id}')">Choose Crop / Open Model</button>
+                <div class="host-list" id="hosts-${pest.id}"></div>
+                ${limitationsHtml(pest)}
+            `;
+        } else {
+            card.innerHTML = `
+                <h3>${pest.name} ${badge}</h3>
+                <p>${pest.description || "This model is planned but not currently implemented."}</p>
+                <p class="muted">Relevant crop/host: ${hostNames}</p>
+                <button class="disabled-btn" disabled>Coming Soon</button>
+                ${limitationsHtml(pest)}
+            `;
+        }
+
+        content.appendChild(card);
+    });
+}
+
+function showHosts(pestId) {
+    const pest = pestMap[pestId];
+
+    if (!pest) {
+        return;
+    }
+
+    const target = document.getElementById("hosts-" + pestId);
+    target.innerHTML = "";
+
+    pest.hosts
+        .filter(h => h.implemented)
+        .forEach(host => {
+            const btn = document.createElement("button");
+            btn.className = "host-btn";
+            btn.textContent = host.crop_name + " - Open Model";
+            btn.onclick = function() {
+                openModel(host.crop_id, pest.id);
+            };
+            target.appendChild(btn);
+        });
+
+    target.style.display = "block";
+}
+
+function openModel(cropId, modelId) {
+    localStorage.setItem("crop", cropId);
+    localStorage.setItem("model", modelId);
+
+    const url =
+        "/model?station=" + encodeURIComponent(station) +
+        "&crop=" + encodeURIComponent(cropId) +
+        "&model=" + encodeURIComponent(modelId);
+
+    window.location.href = url;
+}
+
+loadConfig();
 </script>
-
 </body>
 </html>

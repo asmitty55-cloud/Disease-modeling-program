@@ -1,0 +1,822 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Ag DSS - Model Output</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f7f2;
+            color: #1f2d1f;
+        }
+
+        header {
+            background: #1f5e2f;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 8px 0 0 0;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 18px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .nav-btn {
+            border: 1px solid #b9c8b2;
+            background: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+        }
+
+        .nav-btn:hover {
+            background: #eef8ea;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #d7dfd3;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: #1f5e2f;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .summary-card {
+            border: 1px solid #d7dfd3;
+            border-radius: 10px;
+            padding: 14px;
+            background: #fbfdf9;
+        }
+
+        .summary-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: #526052;
+        }
+
+        .summary-card div {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1f5e2f;
+        }
+
+        .advisory {
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 12px;
+            line-height: 1.45;
+        }
+
+        .risk-low {
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+        }
+
+        .risk-watch,
+        .risk-low_watch,
+        .risk-moderate,
+        .risk-declining {
+            background: #fff8e1;
+            border: 1px solid #e6d28a;
+        }
+
+        .risk-high {
+            background: #ffebee;
+            border: 1px solid #ef9a9a;
+        }
+
+        .risk-unavailable,
+        .risk-error {
+            background: #eeeeee;
+            border: 1px solid #cccccc;
+        }
+
+        .warning {
+            background: #fff8e1;
+            border: 1px solid #e6d28a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .chart-wrap {
+            height: 440px;
+            position: relative;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .muted {
+            color: #6a756a;
+            font-size: 14px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #e2e8df;
+            padding: 8px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #eef8ea;
+            color: #1f5e2f;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        code {
+            background: #eef3ea;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1 id="pageTitle">Model Output</h1>
+    <p id="contextLine">Loading...</p>
+</header>
+
+<div class="container">
+    <div class="top-actions">
+        <button class="nav-btn" onclick="goHome()">Return to Station Map</button>
+        <button class="nav-btn" onclick="goCrop()">Return to Pest/Crop Selection</button>
+        <button class="nav-btn" onclick="goStatus()">Station Status Dashboard</button>
+    </div>
+
+    <div class="panel">
+        <h2>Advisory</h2>
+        <div id="advisoryBox" class="advisory risk-unavailable">
+            Loading model advisory...
+        </div>
+
+        <div class="summary-grid" id="summaryGrid"></div>
+
+        <div id="qualityBox"></div>
+    </div>
+
+    <div class="panel" id="forecastPanel" style="display:none;">
+        <h2>Forecast Outlook</h2>
+        <p class="muted">
+            Forecast is based on ECCC Citypage forecast data assigned to the selected station.
+            Delia forecast uses temperature-based degree-day projection. Blight forecast is not currently enabled from this source.
+        </p>
+        <div id="forecastSummary" class="advisory risk-unavailable"></div>
+        <div class="summary-grid" id="forecastGrid"></div>
+        <div class="table-wrap" id="forecastTableWrap"></div>
+    </div>
+
+    <div class="panel">
+        <h2>Graph</h2>
+        <p class="muted" id="chartHelp">Loading chart...</p>
+        <div class="chart-wrap">
+            <canvas id="chart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Daily Details</h2>
+        <p class="muted">
+            Table is sorted with the most recent day first.
+        </p>
+        <div class="table-wrap" id="tableWrap"></div>
+    </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const station = params.get("station") || localStorage.getItem("station") || "deerlake";
+const stationName = localStorage.getItem("stationName") || station;
+const crop = params.get("crop") || localStorage.getItem("crop") || "";
+const model = params.get("model") || localStorage.getItem("model") || "delia";
+
+let chart = null;
+
+function goHome() {
+    window.location.href = "/";
+}
+
+function goCrop() {
+    window.location.href = "/crop";
+}
+
+function goStatus() {
+    window.location.href = "/status";
+}
+
+function titleForModel(modelId) {
+    if (modelId === "blight") {
+        return "Potato Late Blight";
+    }
+
+    if (modelId === "delia") {
+        return "Cabbage Root Maggot";
+    }
+
+    if (modelId === "rust_fly") {
+        return "Carrot Rust Fly";
+    }
+
+    if (modelId === "beetle") {
+        return "Colorado Potato Beetle";
+    }
+
+    return modelId;
+}
+
+function setHeader() {
+    document.getElementById("pageTitle").innerText = titleForModel(model);
+
+    let text = "Station: " + stationName;
+
+    if (crop) {
+        text += " | Crop/Host: " + crop;
+    }
+
+    text += " | Model: " + model;
+
+    document.getElementById("contextLine").innerText = text;
+}
+
+function safeValue(value) {
+    if (value === undefined || value === null || value === "") {
+        return "N/A";
+    }
+
+    return value;
+}
+
+function fetchModel() {
+    const url =
+        "/api/model?station=" + encodeURIComponent(station) +
+        "&crop=" + encodeURIComponent(crop) +
+        "&model=" + encodeURIComponent(model);
+
+    fetch(url)
+        .then(response => {
+            return response.json().then(data => {
+                if (!response.ok) {
+                    data.http_status = response.status;
+                    throw data;
+                }
+
+                return data;
+            });
+        })
+        .then(data => {
+            if (data.error) {
+                renderError(data, url);
+                return;
+            }
+
+            renderModel(data);
+        })
+        .catch(error => {
+            renderError(error, url);
+        });
+}
+
+function riskClass(risk) {
+    if (!risk) {
+        return "risk-unavailable";
+    }
+
+    return "risk-" + String(risk).toLowerCase();
+}
+
+function renderError(data, url) {
+    const box = document.getElementById("advisoryBox");
+    box.className = "advisory risk-error";
+
+    let message = "Could not load model output.";
+
+    if (data && data.error) {
+        message = data.error;
+    }
+
+    box.innerHTML = `
+        <strong>Error:</strong> ${message}<br>
+        <strong>URL:</strong> <code>${url}</code><br>
+        <span class="muted">
+            If this URL returns JSON when opened directly, then the issue is in the frontend page.
+            If this URL returns an error, run <code>python backend.py --all-stations</code>.
+        </span>
+    `;
+
+    document.getElementById("summaryGrid").innerHTML = "";
+    document.getElementById("qualityBox").innerHTML = "";
+    document.getElementById("forecastPanel").style.display = "none";
+    document.getElementById("chartHelp").innerText = "No chart available because the model output could not be loaded.";
+    document.getElementById("tableWrap").innerHTML = "";
+}
+
+function renderModel(data) {
+    renderAdvisory(data);
+    renderSummary(data);
+    renderQuality(data);
+    renderForecast(data);
+    renderChart(data);
+    renderTable(data);
+}
+
+function renderAdvisory(data) {
+    const risk = data.risk || data.status || "unavailable";
+
+    const box = document.getElementById("advisoryBox");
+    box.className = "advisory " + riskClass(risk);
+
+    const advisory = data.advisory || "No advisory available.";
+
+    box.innerHTML = `
+        <strong>Status:</strong> ${risk}<br>
+        <strong>Advisory:</strong> ${advisory}
+    `;
+}
+
+function addSummaryCard(label, value) {
+    return `
+        <div class="summary-card">
+            <h3>${label}</h3>
+            <div>${safeValue(value)}</div>
+        </div>
+    `;
+}
+
+function renderSummary(data) {
+    const grid = document.getElementById("summaryGrid");
+    let html = "";
+
+    if (data.model === "delia_radicum" || model === "delia") {
+        html += addSummaryCard("Current DD", data.current_cumulative_dd);
+        html += addSummaryCard("Hourly DD Experimental", data.current_cumulative_hourly_dd_experimental);
+        html += addSummaryCard("DD Remaining", data.dd_remaining);
+        html += addSummaryCard("Next Threshold", data.next_threshold_dd);
+        html += addSummaryCard("Base Temp", safeValue(data.base_temp_c) + " Â°C");
+    } else if (model === "blight") {
+        const latest = data.timeline && data.timeline.length > 0
+            ? data.timeline[data.timeline.length - 1]
+            : null;
+
+        html += addSummaryCard("Current Risk Index", data.current_risk_index || (latest ? latest.risk : "N/A"));
+        html += addSummaryCard("Risk Level", data.status || "N/A");
+        html += addSummaryCard("Smith Period", latest && latest.full_smith_period ? "Yes" : "No");
+        html += addSummaryCard("Method", "Smith + Wetness");
+    } else {
+        html += addSummaryCard("Status", data.status || "Unavailable");
+    }
+
+    grid.innerHTML = html;
+}
+
+function renderQuality(data) {
+    const qualityBox = document.getElementById("qualityBox");
+    const q = data.data_quality;
+
+    if (!q) {
+        qualityBox.innerHTML = "";
+        return;
+    }
+
+    let notes = "";
+
+    if (q.notes && q.notes.length > 0) {
+        notes = "<ul>" + q.notes.map(n => "<li>" + n + "</li>").join("") + "</ul>";
+    }
+
+    qualityBox.innerHTML = `
+        <div class="warning">
+            <strong>Model data quality:</strong> ${q.status || "unknown"}
+            ${notes}
+        </div>
+    `;
+}
+
+function renderForecast(data) {
+    const panel = document.getElementById("forecastPanel");
+    const summary = document.getElementById("forecastSummary");
+    const grid = document.getElementById("forecastGrid");
+    const tableWrap = document.getElementById("forecastTableWrap");
+
+    const forecast = data.forecast;
+
+    if (!forecast) {
+        panel.style.display = "none";
+        return;
+    }
+
+    panel.style.display = "block";
+
+    const status = forecast.status || "not_available";
+    const outlook = forecast.outlook || "No forecast outlook available.";
+    const forecastType = forecast.forecast_type || "unknown";
+
+    summary.className = "advisory " + riskClass(status === "available" ? "low_watch" : "unavailable");
+
+    summary.innerHTML = `
+        <strong>Forecast status:</strong> ${status}<br>
+        <strong>Forecast type:</strong> ${forecastType}<br>
+        <strong>Forecast records:</strong> ${safeValue(forecast.record_count)}<br>
+        <strong>Forecast window:</strong> ${safeValue(forecast.start)} to ${safeValue(forecast.end)}<br>
+        <strong>Outlook:</strong> ${outlook}
+    `;
+
+    let gridHtml = "";
+
+    if (forecast.model === "delia" || forecastType === "temperature_dd_projection") {
+        gridHtml += addSummaryCard("Projected DD Added", forecast.projected_dd_added);
+        gridHtml += addSummaryCard("Projected DD End", forecast.projected_cumulative_dd_end);
+
+        if (forecast.next_threshold) {
+            gridHtml += addSummaryCard("Next Forecast Threshold", forecast.next_threshold.dd + " DD");
+            gridHtml += addSummaryCard("Threshold Date", forecast.projected_next_threshold_date || "Not in forecast window");
+        } else {
+            gridHtml += addSummaryCard("Next Forecast Threshold", "None pending");
+            gridHtml += addSummaryCard("Threshold Date", "N/A");
+        }
+    }
+
+    grid.innerHTML = gridHtml;
+
+    if (!forecast.timeline || forecast.timeline.length === 0) {
+        tableWrap.innerHTML = "<p class='muted'>No forecast timeline available.</p>";
+        return;
+    }
+
+    let html = "<table>";
+
+    if (forecast.model === "delia" || forecastType === "temperature_dd_projection") {
+        html += `
+            <tr>
+                <th>Date</th>
+                <th>Forecast Daily DD</th>
+                <th>Forecast Hourly DD Experimental</th>
+                <th>Projected Cumulative DD</th>
+                <th>Tmin</th>
+                <th>Tmax</th>
+                <th>Valid Hours</th>
+            </tr>
+        `;
+
+        forecast.timeline.forEach(d => {
+            html += `
+                <tr>
+                    <td>${safeValue(d.date)}</td>
+                    <td>${safeValue(d.forecast_daily_dd)}</td>
+                    <td>${safeValue(d.forecast_hourly_dd_experimental)}</td>
+                    <td>${safeValue(d.projected_cumulative_dd)}</td>
+                    <td>${safeValue(d.tmin_c)}</td>
+                    <td>${safeValue(d.tmax_c)}</td>
+                    <td>${safeValue(d.valid_hour_count)}</td>
+                </tr>
+            `;
+        });
+    }
+
+    html += "</table>";
+
+    tableWrap.innerHTML = html;
+}
+
+function renderChart(data) {
+    if (!data.timeline || data.timeline.length === 0) {
+        document.getElementById("chartHelp").innerText = "No timeline data available.";
+        return;
+    }
+
+    if (typeof Chart === "undefined") {
+        document.getElementById("chartHelp").innerHTML =
+            "Chart.js did not load. Advisory and table are still available. Check whether <code>cdn.jsdelivr.net</code> is blocked.";
+        return;
+    }
+
+    if (chart) {
+        chart.destroy();
+    }
+
+    const ctx = document.getElementById("chart").getContext("2d");
+
+    if (data.model === "delia_radicum" || model === "delia") {
+        renderDeliaChart(ctx, data);
+    } else if (model === "blight") {
+        renderBlightChart(ctx, data);
+    } else {
+        document.getElementById("chartHelp").innerText = "No chart implemented for this model yet.";
+    }
+}
+
+function renderDeliaChart(ctx, data) {
+    document.getElementById("chartHelp").innerText =
+        "Official advisory uses cumulative DD. Hourly DD is shown for comparison only unless thresholds are later revalidated. Forecast DD is shown as a dashed line after the observed period.";
+
+    let labels = data.timeline.map(d => d.date);
+
+    const observedByDate = {};
+
+    data.timeline.forEach(d => {
+        observedByDate[d.date] = {
+            cumulative_dd: d.cumulative_dd,
+            cumulative_hourly_dd_experimental: d.cumulative_hourly_dd_experimental,
+            activity: d.activity
+        };
+    });
+
+    const forecastByDate = {};
+
+    if (data.forecast && data.forecast.timeline && data.forecast.timeline.length > 0) {
+        data.forecast.timeline.forEach(d => {
+            forecastByDate[d.date] = d.projected_cumulative_dd;
+
+            if (!labels.includes(d.date)) {
+                labels.push(d.date);
+            }
+        });
+    }
+
+    labels = labels.sort();
+
+    const cumulativeDD = labels.map(date => {
+        return observedByDate[date] ? observedByDate[date].cumulative_dd : null;
+    });
+
+    const hourlyDD = labels.map(date => {
+        return observedByDate[date] ? observedByDate[date].cumulative_hourly_dd_experimental : null;
+    });
+
+    const activity = labels.map(date => {
+        return observedByDate[date] ? observedByDate[date].activity : null;
+    });
+
+    const forecastDD = labels.map(date => {
+        return forecastByDate[date] !== undefined ? forecastByDate[date] : null;
+    });
+
+    const datasets = [
+        {
+            label: "Cumulative DD",
+            data: cumulativeDD,
+            borderColor: "green",
+            yAxisID: "y",
+            tension: 0.25,
+            spanGaps: false
+        },
+        {
+            label: "Cumulative Hourly DD Experimental",
+            data: hourlyDD,
+            borderColor: "gray",
+            borderDash: [5, 5],
+            yAxisID: "y",
+            tension: 0.25,
+            spanGaps: false
+        },
+        {
+            label: "Activity Index",
+            data: activity,
+            borderColor: "gold",
+            yAxisID: "y1",
+            tension: 0.25,
+            spanGaps: false
+        }
+    ];
+
+    if (data.forecast && data.forecast.timeline && data.forecast.timeline.length > 0) {
+        datasets.push({
+            label: "Forecast Projected Cumulative DD",
+            data: forecastDD,
+            borderColor: "blue",
+            borderDash: [8, 5],
+            yAxisID: "y",
+            tension: 0.25,
+            spanGaps: true
+        });
+    }
+
+    chart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: datasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: "index",
+                intersect: false
+            },
+            scales: {
+                y: {
+                    position: "left",
+                    title: {
+                        display: true,
+                        text: "Cumulative DD"
+                    }
+                },
+                y1: {
+                    position: "right",
+                    min: 0,
+                    max: 100,
+                    grid: {
+                        drawOnChartArea: false
+                    },
+                    title: {
+                        display: true,
+                        text: "Activity Index"
+                    }
+                }
+            }
+        }
+    });
+}
+
+function renderBlightChart(ctx, data) {
+    document.getElementById("chartHelp").innerText =
+        "Blight graph shows observed cumulative risk index and daily wetness proxy. Forecast blight projection is not enabled from Citypage data.";
+
+    const labels = data.timeline.map(d => d.date);
+    const cumulativeRisk = data.timeline.map(d => d.risk_index || d.risk);
+    const wetHours = data.timeline.map(d => d.wet_hours_proxy);
+    const rh90Hours = data.timeline.map(d => d.rh90_hours);
+
+    chart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Observed Risk Index",
+                    data: cumulativeRisk,
+                    borderColor: "red",
+                    tension: 0.25
+                },
+                {
+                    label: "Wet Hours Proxy",
+                    data: wetHours,
+                    borderColor: "blue",
+                    tension: 0.25
+                },
+                {
+                    label: "RH >= 90% Hours",
+                    data: rh90Hours,
+                    borderColor: "purple",
+                    borderDash: [5, 5],
+                    tension: 0.25
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+}
+
+function renderTable(data) {
+    const wrap = document.getElementById("tableWrap");
+
+    if (!data.timeline || data.timeline.length === 0) {
+        wrap.innerHTML = "<p class='muted'>No table data available.</p>";
+        return;
+    }
+
+    const reversedTimeline = [...data.timeline].reverse();
+
+    let html = "<table>";
+
+    if (data.model === "delia_radicum" || model === "delia") {
+        html += `
+            <tr>
+                <th>Date</th>
+                <th>Daily DD</th>
+                <th>Cumulative DD</th>
+                <th>Hourly DD Experimental</th>
+                <th>Cumulative Hourly DD Experimental</th>
+                <th>Activity</th>
+                <th>Risk</th>
+                <th>Stage</th>
+                <th>Quality</th>
+            </tr>
+        `;
+
+        reversedTimeline.forEach(d => {
+            html += `
+                <tr>
+                    <td>${safeValue(d.date)}</td>
+                    <td>${safeValue(d.daily_dd)}</td>
+                    <td>${safeValue(d.cumulative_dd)}</td>
+                    <td>${safeValue(d.hourly_dd_experimental)}</td>
+                    <td>${safeValue(d.cumulative_hourly_dd_experimental)}</td>
+                    <td>${safeValue(d.activity)}</td>
+                    <td>${safeValue(d.risk)}</td>
+                    <td>${safeValue(d.stage)}</td>
+                    <td>${safeValue(d.data_quality)}</td>
+                </tr>
+            `;
+        });
+    } else if (model === "blight") {
+        html += `
+            <tr>
+                <th>Date</th>
+                <th>Risk Level</th>
+                <th>Risk Index</th>
+                <th>Daily Favourability</th>
+                <th>Smith Day</th>
+                <th>Full Smith Period</th>
+                <th>Wet Hours</th>
+                <th>RH >= 90% Hours</th>
+                <th>Precip Hours</th>
+                <th>Precip Total</th>
+                <th>Tmin</th>
+                <th>Tavg</th>
+            </tr>
+        `;
+
+        reversedTimeline.forEach(d => {
+            html += `
+                <tr>
+                    <td>${safeValue(d.date)}</td>
+                    <td>${safeValue(d.risk_level)}</td>
+                    <td>${safeValue(d.risk_index || d.risk)}</td>
+                    <td>${safeValue(d.daily_favourability)}</td>
+                    <td>${d.smith_day ? "Yes" : "No"}</td>
+                    <td>${d.full_smith_period ? "Yes" : "No"}</td>
+                    <td>${safeValue(d.wet_hours_proxy)}</td>
+                    <td>${safeValue(d.rh90_hours)}</td>
+                    <td>${safeValue(d.precip_hours)}</td>
+                    <td>${safeValue(d.precip_total_mm)}</td>
+                    <td>${safeValue(d.tmin_c)}</td>
+                    <td>${safeValue(d.tavg_c)}</td>
+                </tr>
+            `;
+        });
+    }
+
+    html += "</table>";
+
+    wrap.innerHTML = html;
+}
+
+setHeader();
+fetchModel();
+</script>
+</body>
+</html>
