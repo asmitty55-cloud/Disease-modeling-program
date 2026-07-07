@@ -432,7 +432,7 @@ function overrideRenderDelia(data) {
 
   if (!window.Chart) {
     document.getElementById("chartNote").textContent =
-      "Chart.js did not load. Check CDN access or host Chart.js locally.";
+      "Chart.js did not load.";
     return;
   }
 
@@ -462,52 +462,12 @@ function overrideRenderDelia(data) {
     };
   });
 
-  var emergenceSeries = springSeries.map(function (point) {
-
-    var dd = Number(point.y || 0);
-
-    var emergencePercent =
-      100 / (1 + Math.exp(-(dd - 250) / 45));
-
-    return {
-      x: point.x,
-      y: Math.max(0, Math.min(100, emergencePercent))
-    };
-
-  });
-
-  var intensitySeries = [];
-
-  for (var i = 0; i < emergenceSeries.length; i++) {
-
-    if (i === 0) {
-
-      intensitySeries.push({
-        x: emergenceSeries[i].x,
-        y: 0
-      });
-
-      continue;
-
-    }
-
-    intensitySeries.push({
-      x: emergenceSeries[i].x,
-      y: Math.max(
-        0,
-        emergenceSeries[i].y -
-        emergenceSeries[i - 1].y
-      )
-    });
-
-  }
-
   var springCurrentMax =
     Math.max.apply(
       null,
       [0].concat(
-        springSeries.map(function (point) {
-          return Number(point.y) || 0;
+        springSeries.map(function (p) {
+          return Number(p.y) || 0;
         })
       )
     );
@@ -516,39 +476,36 @@ function overrideRenderDelia(data) {
     Math.max.apply(
       null,
       [0].concat(
-        generationSeries.map(function (point) {
-          return Number(point.y) || 0;
+        generationSeries.map(function (p) {
+          return Number(p.y) || 0;
         })
       )
     );
 
   var springThresholds = selectVisibleThresholds(
-    (data.threshold_reference_lines || []).map(function (threshold) {
-      var copy = Object.assign({}, threshold);
-      copy.color = COLORS.spring;
-      return copy;
+    (data.threshold_reference_lines || []).map(function (t) {
+      t.color = COLORS.spring;
+      return t;
     }),
     springCurrentMax
   );
 
   var generationThresholds = selectVisibleThresholds(
-    (data.generation_threshold_reference_lines || []).map(function (threshold) {
-      var copy = Object.assign({}, threshold);
-      copy.color = COLORS.generation;
-      return copy;
+    (data.generation_threshold_reference_lines || []).map(function (t) {
+      t.color = COLORS.generation;
+      return t;
     }),
     generationCurrentMax
   );
 
   if (view === "both" || view === "spring") {
 
-    var springOptions =
-      baseOptions(
-        "Spring emergence",
-        timeline,
-        springThresholds,
-        observations
-      );
+    var springOptions = baseOptions(
+      "Cumulative DD base 4°C",
+      timeline,
+      springThresholds,
+      observations
+    );
 
     springOptions.scales.y.suggestedMax =
       maxYForSeriesAndThresholds(
@@ -556,93 +513,46 @@ function overrideRenderDelia(data) {
         springThresholds
       );
 
-    springChart = new Chart(
-      document.getElementById("springChart"),
-      {
-        type: "line",
-        data: {
-          datasets: [
-            {
-              label: "Cumulative DD base 4°C",
-              data: springSeries,
-              borderColor: COLORS.spring,
-              backgroundColor: COLORS.spring,
-              pointBackgroundColor:
-                pointColors(
-                  timeline,
-                  COLORS.spring
-                ),
-              pointRadius:
-                timeline.map(function (row) {
-                  return row.has_backfilled_temperature ? 5 : 3;
-                }),
-              borderWidth: 3,
-              tension: 0.15,
-              yAxisID: "y"
-            },
-            {
-              label: "Predicted emergence %",
-              data: emergenceSeries,
-              borderColor: "#c53030",
-              backgroundColor: "#c53030",
-              borderWidth: 2,
-              tension: 0.25,
-              pointRadius: 0,
-              yAxisID: "y1"
-            },
-            {
-              label: "Emergence intensity",
-              data: intensitySeries,
-              borderColor: "#f2a900",
-              backgroundColor: "rgba(242,169,0,0.25)",
-              fill: true,
-              borderWidth: 2,
-              tension: 0.25,
-              pointRadius: 0,
-              yAxisID: "y2"
-            }
-          ]
-        },
-        options: {
-          ...springOptions,
-          scales: {
-            ...springOptions.scales,
-            y: {
-              ...springOptions.scales.y,
-              position: "left"
-            },
-            y1: {
-              position: "right",
-              min: 0,
-              max: 100,
-              grid: {
-                drawOnChartArea: false
-              },
-              title: {
-                display: true,
-                text: "Emergence %"
+    springChart =
+      new Chart(
+        document.getElementById("springChart"),
+        {
+          type: "line",
+          data: {
+            datasets: [
+              {
+                label: "Spring emergence DD base 4°C",
+                data: springSeries,
+                borderColor: COLORS.spring,
+                backgroundColor: COLORS.spring,
+                pointBackgroundColor:
+                  pointColors(
+                    timeline,
+                    COLORS.spring
+                  ),
+                pointRadius:
+                  timeline.map(function (row) {
+                    return row.has_backfilled_temperature ? 5 : 3;
+                  }),
+                borderWidth: 3,
+                tension: 0.15
               }
-            },
-            y2: {
-              display: false,
-              min: 0
-            }
-          }
+            ]
+          },
+          options: springOptions
         }
-      }
-    );
+      );
 
   }
 
   if (view === "both" || view === "generation") {
 
-    var generationOptions =
-      baseOptions(
-        "Generation timing",
-        timeline,
-        generationThresholds,
-        observations
-      );
+    var generationOptions = baseOptions(
+      "Cumulative DD base 43°F / 6.1°C",
+      timeline,
+      generationThresholds,
+      observations
+    );
 
     generationOptions.scales.y.suggestedMax =
       maxYForSeriesAndThresholds(
@@ -682,12 +592,12 @@ function overrideRenderDelia(data) {
 
   }
 
-  document.getElementById("chartNote").textContent =
-    "Green = cumulative DD. Red = estimated cumulative emergence (%). Yellow = emergence intensity (daily emergence pulse). Orange points indicate backfilled temperature records.";
 
+document.getElementById("chartNote").textContent =
+  "Degree-day accumulation and published reference thresholds are displayed. Observation markers show confirmed field observations. Orange points indicate days containing backfilled temperature values.";
 }
 
-  function install() {
+function install() {
     if (typeof renderBlight === "function") {
       renderBlight = overrideRenderBlight;
     }
