@@ -6,6 +6,15 @@ from network_gapfill import resolve_weather_station_for_site
 
 app = Flask(__name__)
 
+
+@app.after_request
+def no_store_response(response):
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+    return response
+
+
 BASE_DIR = os.path.abspath(".")
 DATA_DIR = os.path.join(BASE_DIR, "data")
 MODEL_DIR = os.path.join(DATA_DIR, "models")

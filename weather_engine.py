@@ -158,13 +158,41 @@ def first_existing_value(row, keys):
     return None
 
 
+def open_with_encoding_fallback(path, encodings=["utf-8-sig", "utf-8", "latin-1", "iso-8859-1", "windows-1252", "cp1252"]):
+    """
+    Try opening a file with multiple encodings in sequence.
+    Returns the file object or raises the last encoding error if all fail.
+    """
+    last_error = None
+    
+    for encoding in encodings:
+        try:
+            f = open(path, "r", encoding=encoding, newline="")
+            # Test encoding by reading first chunk
+            f.seek(0)
+            f.read(4096)
+            f.seek(0)
+            return f
+        except UnicodeDecodeError as e:
+            last_error = e
+            try:
+                f.close()
+            except:
+                pass
+            continue
+    
+    if last_error:
+        raise last_error
+    raise FileNotFoundError(f"Could not open {path} with any supported encoding")
+
+
 def load_eccc_csv(path):
     if not os.path.exists(path):
         raise FileNotFoundError(f"Weather CSV not found: {path}")
 
     records = []
 
-    with open(path, "r", encoding="utf-8-sig", newline="") as f:
+    with open_with_encoding_fallback(path) as f:
         reader = csv.DictReader(f)
 
         for row in reader:
@@ -865,7 +893,51 @@ def load_records_from_all_sources(station):
 
     merged = merge_weather_records(*all_records)
 
+    if not merged:
+        fallback_station_id, fallback_records = get_weather_fallback_records(station.get("id", DEFAULT_STATION))
+        if fallback_records:
+            merged = list(fallback_records)
+            source_results.append({
+                "path": f"fallback:{fallback_station_id}",
+                "status": "fallback_used",
+                "records": len(merged),
+                "validation": {
+                    "validation_status": "fallback_used",
+                    "validation_notes": [f"Used latest available weather from {fallback_station_id} because no direct station records were available."
+                    ]
+                }
+            })
+
     return merged, source_results
+
+
+def get_weather_fallback_records(station_id):
+    fallback_candidates = []
+
+    for candidate_id in ["deerlake", "badger_aut", "cormack_rcs", "terra_nova_nat_park_cs", "winterland_branch_hill"]:
+        if candidate_id == station_id:
+            continue
+
+        payload = load_json(station_weather_json_path(candidate_id), default=None)
+        if not payload:
+            continue
+
+        hourly = payload.get("hourly", [])
+        if not isinstance(hourly, list) or not hourly:
+            continue
+
+        latest = latest_valid_datetime(hourly)
+        if latest is None:
+            continue
+
+        fallback_candidates.append((candidate_id, hourly, latest))
+
+    if not fallback_candidates:
+        return None, []
+
+    fallback_candidates.sort(key=lambda item: (item[2], len(item[1])), reverse=True)
+    candidate_id, hourly, _ = fallback_candidates[0]
+    return candidate_id, hourly
 
 
 def update_raw_downloads(station):

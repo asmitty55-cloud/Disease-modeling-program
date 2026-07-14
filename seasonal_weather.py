@@ -2,7 +2,7 @@ import csv
 import io
 import json
 import os
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 
@@ -203,7 +203,16 @@ def datamart_hourly_url(province, climate_id, year):
 def download_text(url, timeout=60):
     request = Request(url, headers={"User-Agent": "Disease-modeling-program/1.0"})
     with urlopen(request, timeout=timeout) as response:
-        return response.read().decode("utf-8-sig", errors="replace")
+        content = response.read()
+        # Try multiple encodings - ECCC sends CSV in latin-1, not UTF-8
+        encodings = ["utf-8-sig", "utf-8", "latin-1", "iso-8859-1", "windows-1252", "cp1252"]
+        for encoding in encodings:
+            try:
+                return content.decode(encoding)
+            except (UnicodeDecodeError, LookupError):
+                continue
+        # Fallback to utf-8 with error replacement if all fail
+        return content.decode("utf-8", errors="replace")
 
 
 def row_to_hourly_record(row, station_id):
@@ -263,6 +272,42 @@ def load_existing_current_weather(station_id):
             }
         }
     return payload
+
+
+def load_fallback_current_weather(station_id, current_records=None):
+    if current_records is None:
+        current_payload = load_existing_current_weather(station_id)
+        current_records = current_payload.get("hourly", [])
+
+    current_first, current_last = record_date_bounds(current_records)
+    cutoff = date.today() - timedelta(days=7)
+    best_payload = None
+    best_last_date = None
+
+    for candidate_id in ["deerlake", "badger_aut", "cormack_rcs", "terra_nova_nat_park_cs", "winterland_branch_hill"]:
+        if candidate_id == station_id:
+            continue
+
+        payload = load_existing_current_weather(candidate_id)
+        hourly = payload.get("hourly", [])
+        if not isinstance(hourly, list) or not hourly:
+            continue
+
+        first_date, last_date = record_date_bounds(hourly)
+        if first_date is None or last_date is None:
+            continue
+
+        if last_date < cutoff:
+            continue
+
+        if current_last is None or last_date > current_last:
+            if best_payload is None or last_date > best_last_date or (
+                last_date == best_last_date and len(hourly) > len(best_payload.get("hourly", []))
+            ):
+                best_payload = payload
+                best_last_date = last_date
+
+    return best_payload
 
 
 def normalize_current_record(record):
@@ -348,6 +393,16 @@ def load_seasonal_weather_for_station(
     current_payload = load_existing_current_weather(station_id)
     current_records = current_payload.get("hourly", [])
 
+    fallback_payload = load_fallback_current_weather(station_id, current_records=current_records)
+    if fallback_payload and fallback_payload.get("hourly"):
+        fallback_records = fallback_payload.get("hourly", [])
+        fallback_first, fallback_last = record_date_bounds(fallback_records)
+        current_first, current_last = record_date_bounds(current_records)
+
+        if not current_records or (current_first is None or current_last is None or current_last < fallback_last):
+            current_payload = fallback_payload
+            current_records = fallback_records
+
     start_date = season_start_for_year(year)
     end_date = datetime.now().date()
 
@@ -388,6 +443,12 @@ def load_seasonal_weather_for_station(
 
         if not allow_download or not force_download_if_incomplete:
             log(f"  Seasonal weather cache found but incomplete for {station_id}; using cached fallback.")
+            if current_records and current_records != cached_payload.get("hourly", []):
+                merged_records = merge_records(primary_records=cached_payload.get("hourly", []), fallback_records=current_records)
+                if len(merged_records) > len(cached_payload.get("hourly", [])):
+                    cached_payload["hourly"] = merged_records
+                    cached_payload["data_quality"]["seasonal_weather"]["notes"].append("Merged stale cached seasonal records with newer current weather fallback.")
+                    save_json(output_path, cached_payload)
             return cached_payload
 
         log(f"  Seasonal weather cache found but incomplete for {station_id}; retrying download.")
@@ -414,13 +475,23 @@ def load_seasonal_weather_for_station(
             download_error = str(exc)
             log(f"  Seasonal weather download failed for {station_id}: {exc}")
 
-    merged_records = merge_records(
-        primary_records=seasonal_records,
-        fallback_records=current_records
-    )
+    # If the seasonal download failed or is sparse, fall back to the latest current weather payload.
+    if seasonal_records:
+        merged_records = merge_records(
+            primary_records=seasonal_records,
+            fallback_records=current_records
+        )
+    else:
+        merged_records = list(current_records)
 
     first_date, last_date = record_date_bounds(merged_records)
     coverage_complete = bool(first_date and first_date <= start_date)
+
+    # If the current weather payload already spans the relevant period, treat it as usable for Delia.
+    if not seasonal_records and current_records:
+        current_first, current_last = record_date_bounds(current_records)
+        if current_first and current_last and current_first <= start_date:
+            coverage_complete = True
 
     payload = {
         "station_id": station_id,

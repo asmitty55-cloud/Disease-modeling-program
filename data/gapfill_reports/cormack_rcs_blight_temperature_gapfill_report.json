@@ -14,8 +14,8 @@
     "donor_same_hour_recent_idw"
   ],
   "method_tally": {
-    "exact_hour_spatial_idw": 0,
-    "target_same_hour_recent_mean": 120,
+    "exact_hour_spatial_idw": 120,
+    "target_same_hour_recent_mean": 0,
     "donor_same_hour_recent_idw": 0
   },
   "max_distance_km": 250,
@@ -39,24 +39,24 @@
   ],
   "donor_diagnostics": {
     "badger_aut": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 4656,
+      "hour_map_count": 4656,
       "parse_failures": 0,
-      "usable_temp_records": 600,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
+      "usable_temp_records": 4656,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-07-13T23",
       "matching_target_missing_hours": 120,
-      "matching_target_missing_hours_with_temp": 0
+      "matching_target_missing_hours_with_temp": 120
     },
     "deerlake": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 4632,
+      "hour_map_count": 4632,
       "parse_failures": 0,
-      "usable_temp_records": 551,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
+      "usable_temp_records": 4616,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-07-12T23",
       "matching_target_missing_hours": 120,
-      "matching_target_missing_hours_with_temp": 0
+      "matching_target_missing_hours_with_temp": 117
     },
     "terra_nova_nat_park_cs": {
       "record_count": 720,
@@ -82,861 +82,541 @@
   "examples": [
     {
       "datetime": "2026-06-26T00:30",
-      "filled_temp_c": 8.86,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 7.46,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 8.857,
-          "raw_temp_c": 8.857,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T00:00:00",
-              "temp_c": 8.5
-            },
-            {
-              "datetime": "2026-06-24T00:00:00",
-              "temp_c": 11.7
-            },
-            {
-              "datetime": "2026-06-23T00:00:00",
-              "temp_c": 10.1
-            },
-            {
-              "datetime": "2026-06-22T00:00:00",
-              "temp_c": 6.9
-            },
-            {
-              "datetime": "2026-06-21T00:00:00",
-              "temp_c": 6.0
-            },
-            {
-              "datetime": "2026-06-20T00:00:00",
-              "temp_c": 10.3
-            },
-            {
-              "datetime": "2026-06-19T00:00:00",
-              "temp_c": 8.5
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 8.1,
+          "bias_c": -0.551,
+          "adjusted_temp_c": 7.549,
+          "source_datetime": "2026-06-26T00:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 1.2,
+          "bias_c": -0.242,
+          "adjusted_temp_c": 0.958,
+          "source_datetime": "2026-06-26T00:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T01:30",
-      "filled_temp_c": 8.61,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 5.87,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 8.614,
-          "raw_temp_c": 8.614,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T01:00:00",
-              "temp_c": 8.0
-            },
-            {
-              "datetime": "2026-06-24T01:00:00",
-              "temp_c": 11.3
-            },
-            {
-              "datetime": "2026-06-23T01:00:00",
-              "temp_c": 10.2
-            },
-            {
-              "datetime": "2026-06-22T01:00:00",
-              "temp_c": 6.7
-            },
-            {
-              "datetime": "2026-06-21T01:00:00",
-              "temp_c": 6.0
-            },
-            {
-              "datetime": "2026-06-20T01:00:00",
-              "temp_c": 9.9
-            },
-            {
-              "datetime": "2026-06-19T01:00:00",
-              "temp_c": 8.2
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 6.5,
+          "bias_c": -0.554,
+          "adjusted_temp_c": 5.946,
+          "source_datetime": "2026-06-26T01:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 1.0,
+          "bias_c": -0.202,
+          "adjusted_temp_c": 0.798,
+          "source_datetime": "2026-06-26T01:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T02:30",
-      "filled_temp_c": 7.9,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 5.48,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 7.9,
-          "raw_temp_c": 7.9,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T02:00:00",
-              "temp_c": 7.7
-            },
-            {
-              "datetime": "2026-06-24T02:00:00",
-              "temp_c": 11.1
-            },
-            {
-              "datetime": "2026-06-23T02:00:00",
-              "temp_c": 6.5
-            },
-            {
-              "datetime": "2026-06-22T02:00:00",
-              "temp_c": 6.6
-            },
-            {
-              "datetime": "2026-06-21T02:00:00",
-              "temp_c": 5.9
-            },
-            {
-              "datetime": "2026-06-20T02:00:00",
-              "temp_c": 9.6
-            },
-            {
-              "datetime": "2026-06-19T02:00:00",
-              "temp_c": 7.9
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 6.1,
+          "bias_c": -0.559,
+          "adjusted_temp_c": 5.541,
+          "source_datetime": "2026-06-26T02:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 1.3,
+          "bias_c": -0.173,
+          "adjusted_temp_c": 1.127,
+          "source_datetime": "2026-06-26T02:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T03:30",
-      "filled_temp_c": 7.6,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 4.27,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 7.6,
-          "raw_temp_c": 7.6,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T03:00:00",
-              "temp_c": 7.5
-            },
-            {
-              "datetime": "2026-06-24T03:00:00",
-              "temp_c": 10.9
-            },
-            {
-              "datetime": "2026-06-23T03:00:00",
-              "temp_c": 6.1
-            },
-            {
-              "datetime": "2026-06-22T03:00:00",
-              "temp_c": 6.5
-            },
-            {
-              "datetime": "2026-06-21T03:00:00",
-              "temp_c": 5.9
-            },
-            {
-              "datetime": "2026-06-20T03:00:00",
-              "temp_c": 9.1
-            },
-            {
-              "datetime": "2026-06-19T03:00:00",
-              "temp_c": 7.2
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 4.9,
+          "bias_c": -0.574,
+          "adjusted_temp_c": 4.326,
+          "source_datetime": "2026-06-26T03:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 0.5,
+          "bias_c": -0.156,
+          "adjusted_temp_c": 0.344,
+          "source_datetime": "2026-06-26T03:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T04:30",
-      "filled_temp_c": 7.33,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 4.95,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 7.329,
-          "raw_temp_c": 7.329,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T04:00:00",
-              "temp_c": 7.4
-            },
-            {
-              "datetime": "2026-06-24T04:00:00",
-              "temp_c": 10.6
-            },
-            {
-              "datetime": "2026-06-23T04:00:00",
-              "temp_c": 5.3
-            },
-            {
-              "datetime": "2026-06-22T04:00:00",
-              "temp_c": 6.4
-            },
-            {
-              "datetime": "2026-06-21T04:00:00",
-              "temp_c": 6.0
-            },
-            {
-              "datetime": "2026-06-20T04:00:00",
-              "temp_c": 8.9
-            },
-            {
-              "datetime": "2026-06-19T04:00:00",
-              "temp_c": 6.7
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 5.6,
+          "bias_c": -0.584,
+          "adjusted_temp_c": 5.016,
+          "source_datetime": "2026-06-26T04:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 0.1,
+          "bias_c": -0.133,
+          "adjusted_temp_c": -0.033,
+          "source_datetime": "2026-06-26T04:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T05:30",
-      "filled_temp_c": 7.84,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 7.93,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 7.843,
-          "raw_temp_c": 7.843,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T05:00:00",
-              "temp_c": 7.5
-            },
-            {
-              "datetime": "2026-06-24T05:00:00",
-              "temp_c": 10.8
-            },
-            {
-              "datetime": "2026-06-23T05:00:00",
-              "temp_c": 7.3
-            },
-            {
-              "datetime": "2026-06-22T05:00:00",
-              "temp_c": 6.8
-            },
-            {
-              "datetime": "2026-06-21T05:00:00",
-              "temp_c": 6.4
-            },
-            {
-              "datetime": "2026-06-20T05:00:00",
-              "temp_c": 8.5
-            },
-            {
-              "datetime": "2026-06-19T05:00:00",
-              "temp_c": 7.6
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 8.6,
+          "bias_c": -0.589,
+          "adjusted_temp_c": 8.011,
+          "source_datetime": "2026-06-26T05:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 2.6,
+          "bias_c": -0.099,
+          "adjusted_temp_c": 2.501,
+          "source_datetime": "2026-06-26T05:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T06:30",
-      "filled_temp_c": 8.8,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 8.7,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 8.8,
-          "raw_temp_c": 8.8,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T06:00:00",
-              "temp_c": 8.0
-            },
-            {
-              "datetime": "2026-06-24T06:00:00",
-              "temp_c": 11.0
-            },
-            {
-              "datetime": "2026-06-23T06:00:00",
-              "temp_c": 10.7
-            },
-            {
-              "datetime": "2026-06-22T06:00:00",
-              "temp_c": 7.9
-            },
-            {
-              "datetime": "2026-06-21T06:00:00",
-              "temp_c": 7.1
-            },
-            {
-              "datetime": "2026-06-20T06:00:00",
-              "temp_c": 8.4
-            },
-            {
-              "datetime": "2026-06-19T06:00:00",
-              "temp_c": 8.5
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 9.3,
+          "bias_c": -0.591,
+          "adjusted_temp_c": 8.709,
+          "source_datetime": "2026-06-26T06:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 8.2,
+          "bias_c": -0.064,
+          "adjusted_temp_c": 8.136,
+          "source_datetime": "2026-06-26T06:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T07:30",
-      "filled_temp_c": 9.69,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 10.33,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 9.686,
-          "raw_temp_c": 9.686,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T07:00:00",
-              "temp_c": 8.7
-            },
-            {
-              "datetime": "2026-06-24T07:00:00",
-              "temp_c": 11.1
-            },
-            {
-              "datetime": "2026-06-23T07:00:00",
-              "temp_c": 13.9
-            },
-            {
-              "datetime": "2026-06-22T07:00:00",
-              "temp_c": 8.3
-            },
-            {
-              "datetime": "2026-06-21T07:00:00",
-              "temp_c": 8.4
-            },
-            {
-              "datetime": "2026-06-20T07:00:00",
-              "temp_c": 8.2
-            },
-            {
-              "datetime": "2026-06-19T07:00:00",
-              "temp_c": 9.2
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 10.9,
+          "bias_c": -0.595,
+          "adjusted_temp_c": 10.305,
+          "source_datetime": "2026-06-26T07:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 12.1,
+          "bias_c": -0.056,
+          "adjusted_temp_c": 12.044,
+          "source_datetime": "2026-06-26T07:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T08:30",
-      "filled_temp_c": 10.87,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 12.44,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 10.871,
-          "raw_temp_c": 10.871,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T08:00:00",
-              "temp_c": 10.2
-            },
-            {
-              "datetime": "2026-06-24T08:00:00",
-              "temp_c": 11.4
-            },
-            {
-              "datetime": "2026-06-23T08:00:00",
-              "temp_c": 15.8
-            },
-            {
-              "datetime": "2026-06-22T08:00:00",
-              "temp_c": 10.9
-            },
-            {
-              "datetime": "2026-06-21T08:00:00",
-              "temp_c": 10.0
-            },
-            {
-              "datetime": "2026-06-20T08:00:00",
-              "temp_c": 8.3
-            },
-            {
-              "datetime": "2026-06-19T08:00:00",
-              "temp_c": 9.5
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 13.0,
+          "bias_c": -0.598,
+          "adjusted_temp_c": 12.402,
+          "source_datetime": "2026-06-26T08:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 14.9,
+          "bias_c": -0.054,
+          "adjusted_temp_c": 14.846,
+          "source_datetime": "2026-06-26T08:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T09:30",
-      "filled_temp_c": 11.77,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 15.14,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 11.771,
-          "raw_temp_c": 11.771,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T09:00:00",
-              "temp_c": 11.4
-            },
-            {
-              "datetime": "2026-06-24T09:00:00",
-              "temp_c": 11.7
-            },
-            {
-              "datetime": "2026-06-23T09:00:00",
-              "temp_c": 18.0
-            },
-            {
-              "datetime": "2026-06-22T09:00:00",
-              "temp_c": 12.1
-            },
-            {
-              "datetime": "2026-06-21T09:00:00",
-              "temp_c": 11.1
-            },
-            {
-              "datetime": "2026-06-20T09:00:00",
-              "temp_c": 8.2
-            },
-            {
-              "datetime": "2026-06-19T09:00:00",
-              "temp_c": 9.9
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 15.7,
+          "bias_c": -0.597,
+          "adjusted_temp_c": 15.103,
+          "source_datetime": "2026-06-26T09:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 17.7,
+          "bias_c": -0.044,
+          "adjusted_temp_c": 17.656,
+          "source_datetime": "2026-06-26T09:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T10:30",
-      "filled_temp_c": 12.33,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 17.83,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 12.329,
-          "raw_temp_c": 12.329,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T10:00:00",
-              "temp_c": 13.3
-            },
-            {
-              "datetime": "2026-06-24T10:00:00",
-              "temp_c": 10.1
-            },
-            {
-              "datetime": "2026-06-23T10:00:00",
-              "temp_c": 19.3
-            },
-            {
-              "datetime": "2026-06-22T10:00:00",
-              "temp_c": 13.7
-            },
-            {
-              "datetime": "2026-06-21T10:00:00",
-              "temp_c": 11.2
-            },
-            {
-              "datetime": "2026-06-20T10:00:00",
-              "temp_c": 8.7
-            },
-            {
-              "datetime": "2026-06-19T10:00:00",
-              "temp_c": 10.0
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 18.4,
+          "bias_c": -0.593,
+          "adjusted_temp_c": 17.807,
+          "source_datetime": "2026-06-26T10:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 19.2,
+          "bias_c": -0.03,
+          "adjusted_temp_c": 19.17,
+          "source_datetime": "2026-06-26T10:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T11:30",
-      "filled_temp_c": 12.96,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 18.53,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 12.957,
-          "raw_temp_c": 12.957,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T11:00:00",
-              "temp_c": 13.9
-            },
-            {
-              "datetime": "2026-06-24T11:00:00",
-              "temp_c": 10.4
-            },
-            {
-              "datetime": "2026-06-23T11:00:00",
-              "temp_c": 19.7
-            },
-            {
-              "datetime": "2026-06-22T11:00:00",
-              "temp_c": 15.3
-            },
-            {
-              "datetime": "2026-06-21T11:00:00",
-              "temp_c": 12.8
-            },
-            {
-              "datetime": "2026-06-20T11:00:00",
-              "temp_c": 8.8
-            },
-            {
-              "datetime": "2026-06-19T11:00:00",
-              "temp_c": 9.8
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 19.1,
+          "bias_c": -0.593,
+          "adjusted_temp_c": 18.507,
+          "source_datetime": "2026-06-26T11:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 20.5,
+          "bias_c": -0.006,
+          "adjusted_temp_c": 20.494,
+          "source_datetime": "2026-06-26T11:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T12:30",
-      "filled_temp_c": 13.53,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 20.03,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 13.529,
-          "raw_temp_c": 13.529,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T12:00:00",
-              "temp_c": 15.1
-            },
-            {
-              "datetime": "2026-06-24T12:00:00",
-              "temp_c": 10.4
-            },
-            {
-              "datetime": "2026-06-23T12:00:00",
-              "temp_c": 21.0
-            },
-            {
-              "datetime": "2026-06-22T12:00:00",
-              "temp_c": 16.7
-            },
-            {
-              "datetime": "2026-06-21T12:00:00",
-              "temp_c": 13.1
-            },
-            {
-              "datetime": "2026-06-20T12:00:00",
-              "temp_c": 8.6
-            },
-            {
-              "datetime": "2026-06-19T12:00:00",
-              "temp_c": 9.8
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 20.6,
+          "bias_c": -0.591,
+          "adjusted_temp_c": 20.009,
+          "source_datetime": "2026-06-26T12:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 21.5,
+          "bias_c": 0.006,
+          "adjusted_temp_c": 21.506,
+          "source_datetime": "2026-06-26T12:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T13:30",
-      "filled_temp_c": 13.61,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 20.93,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 13.614,
-          "raw_temp_c": 13.614,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T13:00:00",
-              "temp_c": 15.4
-            },
-            {
-              "datetime": "2026-06-24T13:00:00",
-              "temp_c": 10.1
-            },
-            {
-              "datetime": "2026-06-23T13:00:00",
-              "temp_c": 21.2
-            },
-            {
-              "datetime": "2026-06-22T13:00:00",
-              "temp_c": 17.6
-            },
-            {
-              "datetime": "2026-06-21T13:00:00",
-              "temp_c": 12.5
-            },
-            {
-              "datetime": "2026-06-20T13:00:00",
-              "temp_c": 8.8
-            },
-            {
-              "datetime": "2026-06-19T13:00:00",
-              "temp_c": 9.7
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 21.5,
+          "bias_c": -0.59,
+          "adjusted_temp_c": 20.91,
+          "source_datetime": "2026-06-26T13:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 22.6,
+          "bias_c": 0.02,
+          "adjusted_temp_c": 22.62,
+          "source_datetime": "2026-06-26T13:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T14:30",
-      "filled_temp_c": 13.51,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 22.03,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 13.514,
-          "raw_temp_c": 13.514,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T14:00:00",
-              "temp_c": 14.8
-            },
-            {
-              "datetime": "2026-06-24T14:00:00",
-              "temp_c": 9.5
-            },
-            {
-              "datetime": "2026-06-23T14:00:00",
-              "temp_c": 20.9
-            },
-            {
-              "datetime": "2026-06-22T14:00:00",
-              "temp_c": 18.4
-            },
-            {
-              "datetime": "2026-06-21T14:00:00",
-              "temp_c": 12.1
-            },
-            {
-              "datetime": "2026-06-20T14:00:00",
-              "temp_c": 9.5
-            },
-            {
-              "datetime": "2026-06-19T14:00:00",
-              "temp_c": 9.4
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 22.6,
+          "bias_c": -0.59,
+          "adjusted_temp_c": 22.01,
+          "source_datetime": "2026-06-26T14:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 23.2,
+          "bias_c": 0.029,
+          "adjusted_temp_c": 23.229,
+          "source_datetime": "2026-06-26T14:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T15:30",
-      "filled_temp_c": 13.4,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 22.42,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 13.4,
-          "raw_temp_c": 13.4,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T15:00:00",
-              "temp_c": 14.4
-            },
-            {
-              "datetime": "2026-06-24T15:00:00",
-              "temp_c": 9.3
-            },
-            {
-              "datetime": "2026-06-23T15:00:00",
-              "temp_c": 21.5
-            },
-            {
-              "datetime": "2026-06-22T15:00:00",
-              "temp_c": 18.6
-            },
-            {
-              "datetime": "2026-06-21T15:00:00",
-              "temp_c": 11.5
-            },
-            {
-              "datetime": "2026-06-20T15:00:00",
-              "temp_c": 9.0
-            },
-            {
-              "datetime": "2026-06-19T15:00:00",
-              "temp_c": 9.5
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 23.0,
+          "bias_c": -0.583,
+          "adjusted_temp_c": 22.417,
+          "source_datetime": "2026-06-26T15:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 22.4,
+          "bias_c": 0.042,
+          "adjusted_temp_c": 22.442,
+          "source_datetime": "2026-06-26T15:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T16:30",
-      "filled_temp_c": 12.87,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 21.84,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 12.871,
-          "raw_temp_c": 12.871,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T16:00:00",
-              "temp_c": 14.1
-            },
-            {
-              "datetime": "2026-06-24T16:00:00",
-              "temp_c": 9.4
-            },
-            {
-              "datetime": "2026-06-23T16:00:00",
-              "temp_c": 20.8
-            },
-            {
-              "datetime": "2026-06-22T16:00:00",
-              "temp_c": 17.7
-            },
-            {
-              "datetime": "2026-06-21T16:00:00",
-              "temp_c": 10.3
-            },
-            {
-              "datetime": "2026-06-20T16:00:00",
-              "temp_c": 8.1
-            },
-            {
-              "datetime": "2026-06-19T16:00:00",
-              "temp_c": 9.7
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 22.4,
+          "bias_c": -0.572,
+          "adjusted_temp_c": 21.828,
+          "source_datetime": "2026-06-26T16:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 22.7,
+          "bias_c": 0.062,
+          "adjusted_temp_c": 22.762,
+          "source_datetime": "2026-06-26T16:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T17:30",
-      "filled_temp_c": 12.54,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 21.42,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 12.543,
-          "raw_temp_c": 12.543,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T17:00:00",
-              "temp_c": 14.1
-            },
-            {
-              "datetime": "2026-06-24T17:00:00",
-              "temp_c": 9.1
-            },
-            {
-              "datetime": "2026-06-23T17:00:00",
-              "temp_c": 20.6
-            },
-            {
-              "datetime": "2026-06-22T17:00:00",
-              "temp_c": 16.9
-            },
-            {
-              "datetime": "2026-06-21T17:00:00",
-              "temp_c": 9.5
-            },
-            {
-              "datetime": "2026-06-20T17:00:00",
-              "temp_c": 7.6
-            },
-            {
-              "datetime": "2026-06-19T17:00:00",
-              "temp_c": 10.0
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 22.0,
+          "bias_c": -0.563,
+          "adjusted_temp_c": 21.437,
+          "source_datetime": "2026-06-26T17:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 20.3,
+          "bias_c": 0.071,
+          "adjusted_temp_c": 20.371,
+          "source_datetime": "2026-06-26T17:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T18:30",
-      "filled_temp_c": 12.09,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 18.65,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 12.086,
-          "raw_temp_c": 12.086,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T18:00:00",
-              "temp_c": 13.6
-            },
-            {
-              "datetime": "2026-06-24T18:00:00",
-              "temp_c": 9.2
-            },
-            {
-              "datetime": "2026-06-23T18:00:00",
-              "temp_c": 19.2
-            },
-            {
-              "datetime": "2026-06-22T18:00:00",
-              "temp_c": 16.0
-            },
-            {
-              "datetime": "2026-06-21T18:00:00",
-              "temp_c": 9.0
-            },
-            {
-              "datetime": "2026-06-20T18:00:00",
-              "temp_c": 7.0
-            },
-            {
-              "datetime": "2026-06-19T18:00:00",
-              "temp_c": 10.6
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 19.2,
+          "bias_c": -0.561,
+          "adjusted_temp_c": 18.639,
+          "source_datetime": "2026-06-26T18:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 19.4,
+          "bias_c": 0.09,
+          "adjusted_temp_c": 19.49,
+          "source_datetime": "2026-06-26T18:30",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-06-26T19:30",
-      "filled_temp_c": 11.13,
-      "method": "target_same_hour_recent_mean",
+      "filled_temp_c": 16.86,
+      "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "method": "target_same_hour_recent_mean",
-          "adjusted_temp_c": 11.129,
-          "raw_temp_c": 11.129,
-          "bias_c": 0,
-          "source_values": [
-            {
-              "datetime": "2026-06-25T19:00:00",
-              "temp_c": 13.0
-            },
-            {
-              "datetime": "2026-06-24T19:00:00",
-              "temp_c": 9.0
-            },
-            {
-              "datetime": "2026-06-23T19:00:00",
-              "temp_c": 17.8
-            },
-            {
-              "datetime": "2026-06-22T19:00:00",
-              "temp_c": 14.0
-            },
-            {
-              "datetime": "2026-06-21T19:00:00",
-              "temp_c": 7.3
-            },
-            {
-              "datetime": "2026-06-20T19:00:00",
-              "temp_c": 6.7
-            },
-            {
-              "datetime": "2026-06-19T19:00:00",
-              "temp_c": 10.1
-            }
-          ]
+          "donor_id": "deerlake",
+          "donor_name": "Deer Lake A",
+          "distance_km": 12.451,
+          "raw_temp_c": 17.4,
+          "bias_c": -0.561,
+          "adjusted_temp_c": 16.839,
+          "source_datetime": "2026-06-26T19:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 104.272,
+          "raw_temp_c": 17.9,
+          "bias_c": 0.094,
+          "adjusted_temp_c": 17.994,
+          "source_datetime": "2026-06-26T19:30",
+          "method": "exact_hour_spatial"
         }
       ]
     }

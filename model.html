@@ -1079,7 +1079,7 @@ async function loadModel() {
   currentModel = document.getElementById('modelSelect').value;
 
   const response = await fetch(
-    `/api/model?site=${encodeURIComponent(currentSite)}&model=${encodeURIComponent(currentModel)}`
+    `/api/model?site=${encodeURIComponent(currentSite)}&model=${encodeURIComponent(currentModel)}&t=${Date.now()}`
   );
 
   const data = await response.json();

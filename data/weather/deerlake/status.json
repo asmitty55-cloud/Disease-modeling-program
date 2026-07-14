@@ -1,31 +1,30 @@
 {
   "station_id": "deerlake",
   "station_name": "Deer Lake A",
-  "last_update_attempt": "2026-07-06T11:31:14",
-  "latest_valid_temperature_datetime": "2026-06-23T23:30",
+  "last_update_attempt": "2026-07-14T10:14:17",
+  "latest_valid_temperature_datetime": "2026-07-13T23:30",
   "status": "warning",
-  "record_count": 720,
+  "record_count": 4656,
   "raw_downloads": [
     {
-      "status": "downloaded_but_unparseable",
+      "status": "ok",
       "year": 2026,
       "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401502_2026_P1H.csv",
       "path": "data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
       "validation": {
-        "validation_status": "downloaded_but_unparseable",
+        "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 803724,
-        "parsed_records": 0,
-        "usable_temp_records": 0,
-        "usable_rh_records": 0,
-        "usable_temp_and_rh_records": 0,
-        "usable_weather_text_records": 0,
+        "file_size_bytes": 838248,
+        "parsed_records": 4656,
+        "usable_temp_records": 4640,
+        "usable_rh_records": 4640,
+        "usable_temp_and_rh_records": 4640,
+        "usable_weather_text_records": 2858,
         "usable_precip_records": 0,
-        "first_datetime": null,
-        "last_datetime": null,
+        "first_datetime": "2026-01-01T00:30",
+        "last_datetime": "2026-07-13T23:30",
         "validation_notes": [
-          "Raw CSV exists but could not be parsed.",
-          "'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte"
+          "Raw CSV has usable temperature and relative humidity records."
         ]
       }
     }
@@ -33,23 +32,22 @@
   "source_files": [
     {
       "path": "data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
-      "status": "error",
-      "error": "'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte",
+      "status": "ok",
+      "records": 4656,
       "validation": {
-        "validation_status": "downloaded_but_unparseable",
+        "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 803724,
-        "parsed_records": 0,
-        "usable_temp_records": 0,
-        "usable_rh_records": 0,
-        "usable_temp_and_rh_records": 0,
-        "usable_weather_text_records": 0,
+        "file_size_bytes": 838248,
+        "parsed_records": 4656,
+        "usable_temp_records": 4640,
+        "usable_rh_records": 4640,
+        "usable_temp_and_rh_records": 4640,
+        "usable_weather_text_records": 2858,
         "usable_precip_records": 0,
-        "first_datetime": null,
-        "last_datetime": null,
+        "first_datetime": "2026-01-01T00:30",
+        "last_datetime": "2026-07-13T23:30",
         "validation_notes": [
-          "Raw CSV exists but could not be parsed.",
-          "'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte"
+          "Raw CSV has usable temperature and relative humidity records."
         ]
       }
     },
@@ -77,31 +75,30 @@
   ],
   "quality": {
     "status": "ok",
-    "record_count": 720,
+    "record_count": 4656,
     "no_synthetic_fallback": true,
     "max_gap_fill_hours": 3,
-    "latest_valid_temperature_datetime": "2026-06-23T23:30",
+    "latest_valid_temperature_datetime": "2026-07-13T23:30",
     "raw_downloads": [
       {
-        "status": "downloaded_but_unparseable",
+        "status": "ok",
         "year": 2026,
         "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401502_2026_P1H.csv",
         "path": "data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
         "validation": {
-          "validation_status": "downloaded_but_unparseable",
+          "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 803724,
-          "parsed_records": 0,
-          "usable_temp_records": 0,
-          "usable_rh_records": 0,
-          "usable_temp_and_rh_records": 0,
-          "usable_weather_text_records": 0,
+          "file_size_bytes": 838248,
+          "parsed_records": 4656,
+          "usable_temp_records": 4640,
+          "usable_rh_records": 4640,
+          "usable_temp_and_rh_records": 4640,
+          "usable_weather_text_records": 2858,
           "usable_precip_records": 0,
-          "first_datetime": null,
-          "last_datetime": null,
+          "first_datetime": "2026-01-01T00:30",
+          "last_datetime": "2026-07-13T23:30",
           "validation_notes": [
-            "Raw CSV exists but could not be parsed.",
-            "'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte"
+            "Raw CSV has usable temperature and relative humidity records."
           ]
         }
       }
@@ -109,23 +106,22 @@
     "source_files": [
       {
         "path": "data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
-        "status": "error",
-        "error": "'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte",
+        "status": "ok",
+        "records": 4656,
         "validation": {
-          "validation_status": "downloaded_but_unparseable",
+          "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 803724,
-          "parsed_records": 0,
-          "usable_temp_records": 0,
-          "usable_rh_records": 0,
-          "usable_temp_and_rh_records": 0,
-          "usable_weather_text_records": 0,
+          "file_size_bytes": 838248,
+          "parsed_records": 4656,
+          "usable_temp_records": 4640,
+          "usable_rh_records": 4640,
+          "usable_temp_and_rh_records": 4640,
+          "usable_weather_text_records": 2858,
           "usable_precip_records": 0,
-          "first_datetime": null,
-          "last_datetime": null,
+          "first_datetime": "2026-01-01T00:30",
+          "last_datetime": "2026-07-13T23:30",
           "validation_notes": [
-            "Raw CSV exists but could not be parsed.",
-            "'utf-8' codec can't decode byte 0xb0 in position 125: invalid start byte"
+            "Raw CSV has usable temperature and relative humidity records."
           ]
         }
       },
@@ -151,25 +147,17 @@
         }
       }
     ],
-    "long_essential_data_gaps": [
-      {
-        "start": "2026-06-24T00:30",
-        "end": "2026-06-30T23:30",
-        "hours": 168
-      }
-    ],
+    "long_essential_data_gaps": [],
     "filled_hours": 0,
     "missing_timestamp_hours": 0,
     "longest_timestamp_gap_hours": 0,
     "long_timestamp_gaps": [],
     "notes": [
-      "One or more ECCC raw downloads were empty, unparseable, or lacked usable weather records.",
-      "One or more long essential-data gaps were detected. These are not filled.",
-      "169 row(s) are missing temperature.",
-      "169 row(s) are missing relative humidity."
+      "16 row(s) are missing temperature.",
+      "16 row(s) are missing relative humidity."
     ],
-    "missing_temp_rows": 169,
-    "missing_rh_rows": 169,
-    "missing_temp_and_rh_rows": 169
+    "missing_temp_rows": 16,
+    "missing_rh_rows": 16,
+    "missing_temp_and_rh_rows": 16
   }
 }

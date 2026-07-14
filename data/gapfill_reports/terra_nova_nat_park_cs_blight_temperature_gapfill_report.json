@@ -2,25 +2,431 @@
   "station_id": "terra_nova_nat_park_cs",
   "status": "ok",
   "model_scope": "blight",
-  "filled_temp_hours": 0,
+  "filled_temp_hours": 120,
   "visited_missing_temp_rows": 120,
-  "remaining_missing_temp_after_backfill": 120,
-  "method": "bias_corrected_inverse_distance_weighting",
+  "unparseable_missing_temp_rows": 0,
+  "remaining_missing_temp_after_backfill": 0,
+  "method": "tiered_temperature_gapfill",
+  "method_order": [
+    "observed_target_temp",
+    "exact_hour_spatial_idw",
+    "target_same_hour_recent_mean",
+    "donor_same_hour_recent_idw"
+  ],
+  "method_tally": {
+    "exact_hour_spatial_idw": 120,
+    "target_same_hour_recent_mean": 0,
+    "donor_same_hour_recent_idw": 0
+  },
   "max_distance_km": 250,
   "max_donors": 3,
   "bias_lookback_hours": 168,
+  "temporal_lookback_days": 7,
   "idw_power": 2,
+  "target_diagnostics": {
+    "record_count": 720,
+    "hour_map_count": 720,
+    "parse_failures": 0,
+    "usable_temp_records": 600,
+    "first_hour": "2026-06-01T00",
+    "last_hour": "2026-06-30T23"
+  },
   "donor_station_ids_loaded_once": [
     "badger_aut",
     "cormack_rcs",
     "deerlake",
     "winterland_branch_hill"
   ],
-  "examples": [],
+  "donor_diagnostics": {
+    "badger_aut": {
+      "record_count": 4656,
+      "hour_map_count": 4656,
+      "parse_failures": 0,
+      "usable_temp_records": 4656,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-07-13T23",
+      "matching_target_missing_hours": 120,
+      "matching_target_missing_hours_with_temp": 120
+    },
+    "cormack_rcs": {
+      "record_count": 720,
+      "hour_map_count": 720,
+      "parse_failures": 0,
+      "usable_temp_records": 600,
+      "first_hour": "2026-06-01T00",
+      "last_hour": "2026-06-30T23",
+      "matching_target_missing_hours": 120,
+      "matching_target_missing_hours_with_temp": 0
+    },
+    "deerlake": {
+      "record_count": 4656,
+      "hour_map_count": 4656,
+      "parse_failures": 0,
+      "usable_temp_records": 4640,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-07-13T23",
+      "matching_target_missing_hours": 120,
+      "matching_target_missing_hours_with_temp": 117
+    },
+    "winterland_branch_hill": {
+      "record_count": 720,
+      "hour_map_count": 720,
+      "parse_failures": 0,
+      "usable_temp_records": 600,
+      "first_hour": "2026-06-01T00",
+      "last_hour": "2026-06-30T23",
+      "matching_target_missing_hours": 120,
+      "matching_target_missing_hours_with_temp": 0
+    }
+  },
+  "examples": [
+    {
+      "datetime": "2026-06-26T00:30",
+      "filled_temp_c": 1.75,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 1.2,
+          "bias_c": 0.555,
+          "adjusted_temp_c": 1.755,
+          "source_datetime": "2026-06-26T00:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T01:30",
+      "filled_temp_c": 1.57,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 1.0,
+          "bias_c": 0.569,
+          "adjusted_temp_c": 1.569,
+          "source_datetime": "2026-06-26T01:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T02:30",
+      "filled_temp_c": 1.88,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 1.3,
+          "bias_c": 0.582,
+          "adjusted_temp_c": 1.882,
+          "source_datetime": "2026-06-26T02:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T03:30",
+      "filled_temp_c": 1.09,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 0.5,
+          "bias_c": 0.586,
+          "adjusted_temp_c": 1.086,
+          "source_datetime": "2026-06-26T03:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T04:30",
+      "filled_temp_c": 0.69,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 0.1,
+          "bias_c": 0.591,
+          "adjusted_temp_c": 0.691,
+          "source_datetime": "2026-06-26T04:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T05:30",
+      "filled_temp_c": 3.19,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 2.6,
+          "bias_c": 0.594,
+          "adjusted_temp_c": 3.194,
+          "source_datetime": "2026-06-26T05:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T06:30",
+      "filled_temp_c": 8.79,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 8.2,
+          "bias_c": 0.593,
+          "adjusted_temp_c": 8.793,
+          "source_datetime": "2026-06-26T06:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T07:30",
+      "filled_temp_c": 12.69,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 12.1,
+          "bias_c": 0.589,
+          "adjusted_temp_c": 12.689,
+          "source_datetime": "2026-06-26T07:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T08:30",
+      "filled_temp_c": 15.48,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 14.9,
+          "bias_c": 0.584,
+          "adjusted_temp_c": 15.484,
+          "source_datetime": "2026-06-26T08:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T09:30",
+      "filled_temp_c": 18.28,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 17.7,
+          "bias_c": 0.578,
+          "adjusted_temp_c": 18.278,
+          "source_datetime": "2026-06-26T09:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T10:30",
+      "filled_temp_c": 19.77,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 19.2,
+          "bias_c": 0.57,
+          "adjusted_temp_c": 19.77,
+          "source_datetime": "2026-06-26T10:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T11:30",
+      "filled_temp_c": 21.07,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 20.5,
+          "bias_c": 0.565,
+          "adjusted_temp_c": 21.065,
+          "source_datetime": "2026-06-26T11:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T12:30",
+      "filled_temp_c": 22.05,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 21.5,
+          "bias_c": 0.55,
+          "adjusted_temp_c": 22.05,
+          "source_datetime": "2026-06-26T12:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T13:30",
+      "filled_temp_c": 23.14,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 22.6,
+          "bias_c": 0.536,
+          "adjusted_temp_c": 23.136,
+          "source_datetime": "2026-06-26T13:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T14:30",
+      "filled_temp_c": 23.73,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 23.2,
+          "bias_c": 0.529,
+          "adjusted_temp_c": 23.729,
+          "source_datetime": "2026-06-26T14:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T15:30",
+      "filled_temp_c": 22.93,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 22.4,
+          "bias_c": 0.53,
+          "adjusted_temp_c": 22.93,
+          "source_datetime": "2026-06-26T15:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T16:30",
+      "filled_temp_c": 23.23,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 22.7,
+          "bias_c": 0.535,
+          "adjusted_temp_c": 23.235,
+          "source_datetime": "2026-06-26T16:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T17:30",
+      "filled_temp_c": 20.84,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 20.3,
+          "bias_c": 0.54,
+          "adjusted_temp_c": 20.84,
+          "source_datetime": "2026-06-26T17:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T18:30",
+      "filled_temp_c": 19.95,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 19.4,
+          "bias_c": 0.545,
+          "adjusted_temp_c": 19.945,
+          "source_datetime": "2026-06-26T18:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    },
+    {
+      "datetime": "2026-06-26T19:30",
+      "filled_temp_c": 18.45,
+      "method": "exact_hour_spatial_idw",
+      "candidates": [
+        {
+          "donor_id": "badger_aut",
+          "donor_name": "Badger (AUT)",
+          "distance_km": 159.975,
+          "raw_temp_c": 17.9,
+          "bias_c": 0.554,
+          "adjusted_temp_c": 18.454,
+          "source_datetime": "2026-06-26T19:30",
+          "method": "exact_hour_spatial"
+        }
+      ]
+    }
+  ],
+  "not_filled_examples": [],
   "notes": [
     "Only temp_c was backfilled.",
     "Every filled hourly value is flagged with quality_flags and a gapfill metadata object.",
     "RH, dew point, precipitation amount, wind, weather text, and wetness inputs were not filled.",
-    "Donor station weather maps were cached once per gapfill run to avoid repeated parsing."
+    "Exact-hour spatial gapfill is preferred. If all nearby stations are also missing for the same hour, a same-hour recent temperature estimate is used and explicitly flagged.",
+    "Temporal estimates should be interpreted as operational imputation for temperature-based model continuity, not as observed weather."
   ]
 }

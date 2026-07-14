@@ -1,7 +1,7 @@
 {
   "station_id": "terra_nova_nat_park_cs",
   "station_name": "Terra Nova Nat Park CS",
-  "last_update_attempt": "2026-07-03T10:54:32",
+  "last_update_attempt": "2026-07-14T10:14:22",
   "latest_valid_temperature_datetime": "2026-06-25T23:30",
   "status": "warning",
   "record_count": 720,

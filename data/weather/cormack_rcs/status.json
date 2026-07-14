@@ -1,7 +1,7 @@
 {
   "station_id": "cormack_rcs",
   "station_name": "Cormack RCS",
-  "last_update_attempt": "2026-07-06T11:31:20",
+  "last_update_attempt": "2026-07-14T10:13:59",
   "latest_valid_temperature_datetime": "2026-06-25T23:30",
   "status": "warning",
   "record_count": 720,
