@@ -1,0 +1,272 @@
+2026-07-15 19:37:44 INFO backend Starting target model run for fixture_station
+2026-07-15 19:37:44 WARNING backend Target resolution failed for fixture_station: Unknown station/site id: fixture_station
+2026-07-15 19:39:18 INFO backend Starting target model run for fixture_station
+2026-07-15 19:39:18 INFO backend 
+2026-07-15 19:39:18 INFO backend === Running target: fixture_station (weather_station) ===
+2026-07-15 19:39:18 INFO backend  Delia weather source: fixture_station (0 km)
+2026-07-15 19:39:18 INFO backend Starting Delia run for fixture_station
+2026-07-15 19:39:18 INFO backend  Running Delia for fixture_station...
+2026-07-15 19:39:18 INFO backend   Loading seasonal Delia weather for fixture_station from March 1...
+2026-07-15 19:39:18 INFO backend   Seasonal Delia weather ready for fixture_station: 2 hourly records
+2026-07-15 19:39:18 INFO backend   Seasonal coverage for fixture_station: first=None, last=None, march1_complete=None
+2026-07-15 19:39:18 INFO backend   Applying temperature-only gapfill for Delia using fixture_station...
+2026-07-15 19:39:18 INFO backend   Wrote Delia output: C:\Users\AndrewNsmith\AppData\Local\Temp\pytest-of-AndrewNSmith\pytest-1\test_backend_smoke_generates_o0\models\fixture_station\delia.json
+2026-07-15 19:39:18 INFO backend Completed Delia run for fixture_station
+2026-07-15 19:39:18 INFO backend  Blight weather source: fixture_station (0 km)
+2026-07-15 19:39:18 INFO backend Starting blight run for fixture_station
+2026-07-15 19:39:18 INFO backend  Running blight for fixture_station...
+2026-07-15 19:39:18 INFO backend   Applying temperature-only gapfill for blight using fixture_station...
+2026-07-15 19:39:18 INFO backend   Wrote blight output: C:\Users\AndrewNsmith\AppData\Local\Temp\pytest-of-AndrewNSmith\pytest-1\test_backend_smoke_generates_o0\models\fixture_station\blight.json
+2026-07-15 19:39:18 INFO backend Completed blight run for fixture_station
+2026-07-15 19:39:18 INFO backend  Applying forecast projection for fixture_station; forecast station: fixture_station
+2026-07-15 19:39:18 INFO backend === Finished target: fixture_station ===
+2026-07-15 19:39:18 INFO backend Completed target model run for fixture_station
+2026-07-15 19:39:32 INFO backend Starting target model run for fixture_station
+2026-07-15 19:39:32 INFO backend 
+2026-07-15 19:39:32 INFO backend === Running target: fixture_station (weather_station) ===
+2026-07-15 19:39:32 INFO backend  Delia weather source: fixture_station (0 km)
+2026-07-15 19:39:32 INFO backend Starting Delia run for fixture_station
+2026-07-15 19:39:32 INFO backend  Running Delia for fixture_station...
+2026-07-15 19:39:32 INFO backend   Loading seasonal Delia weather for fixture_station from March 1...
+2026-07-15 19:39:32 INFO backend   Seasonal Delia weather ready for fixture_station: 2 hourly records
+2026-07-15 19:39:32 INFO backend   Seasonal coverage for fixture_station: first=None, last=None, march1_complete=None
+2026-07-15 19:39:32 INFO backend   Applying temperature-only gapfill for Delia using fixture_station...
+2026-07-15 19:39:32 INFO backend   Wrote Delia output: C:\Users\AndrewNsmith\AppData\Local\Temp\pytest-of-AndrewNSmith\pytest-2\test_backend_smoke_generates_o0\models\fixture_station\delia.json
+2026-07-15 19:39:32 INFO backend Completed Delia run for fixture_station
+2026-07-15 19:39:32 INFO backend  Blight weather source: fixture_station (0 km)
+2026-07-15 19:39:32 INFO backend Starting blight run for fixture_station
+2026-07-15 19:39:32 INFO backend  Running blight for fixture_station...
+2026-07-15 19:39:32 INFO backend   Applying temperature-only gapfill for blight using fixture_station...
+2026-07-15 19:39:32 INFO backend   Wrote blight output: C:\Users\AndrewNsmith\AppData\Local\Temp\pytest-of-AndrewNSmith\pytest-2\test_backend_smoke_generates_o0\models\fixture_station\blight.json
+2026-07-15 19:39:32 INFO backend Completed blight run for fixture_station
+2026-07-15 19:39:32 INFO backend  Applying forecast projection for fixture_station; forecast station: fixture_station
+2026-07-15 19:39:32 INFO backend === Finished target: fixture_station ===
+2026-07-15 19:39:32 INFO backend Completed target model run for fixture_station
+2026-07-15 19:39:57 INFO backend Starting target model run for fixture_station
+2026-07-15 19:39:57 INFO backend 
+2026-07-15 19:39:57 INFO backend === Running target: fixture_station (weather_station) ===
+2026-07-15 19:39:57 INFO backend  Delia weather source: fixture_station (0 km)
+2026-07-15 19:39:57 INFO backend Starting Delia run for fixture_station
+2026-07-15 19:39:57 INFO backend  Running Delia for fixture_station...
+2026-07-15 19:39:57 INFO backend   Loading seasonal Delia weather for fixture_station from March 1...
+2026-07-15 19:39:57 INFO backend   Seasonal Delia weather ready for fixture_station: 2 hourly records
+2026-07-15 19:39:57 INFO backend   Seasonal coverage for fixture_station: first=None, last=None, march1_complete=None
+2026-07-15 19:39:57 INFO backend   Applying temperature-only gapfill for Delia using fixture_station...
+2026-07-15 19:39:57 INFO backend   Wrote Delia output: C:\Users\AndrewNsmith\AppData\Local\Temp\pytest-of-AndrewNSmith\pytest-3\test_backend_smoke_generates_o0\models\fixture_station\delia.json
+2026-07-15 19:39:57 INFO backend Completed Delia run for fixture_station
+2026-07-15 19:39:57 INFO backend  Blight weather source: fixture_station (0 km)
+2026-07-15 19:39:57 INFO backend Starting blight run for fixture_station
+2026-07-15 19:39:57 INFO backend  Running blight for fixture_station...
+2026-07-15 19:39:57 INFO backend   Applying temperature-only gapfill for blight using fixture_station...
+2026-07-15 19:39:57 INFO backend   Wrote blight output: C:\Users\AndrewNsmith\AppData\Local\Temp\pytest-of-AndrewNSmith\pytest-3\test_backend_smoke_generates_o0\models\fixture_station\blight.json
+2026-07-15 19:39:57 INFO backend Completed blight run for fixture_station
+2026-07-15 19:39:57 INFO backend  Applying forecast projection for fixture_station; forecast station: fixture_station
+2026-07-15 19:39:57 INFO backend === Finished target: fixture_station ===
+2026-07-15 19:39:57 INFO backend Completed target model run for fixture_station
+2026-07-21 11:51:33 INFO backend Starting backend run with station=deerlake site=None all_stations=True all_sites=False allow_download=True
+2026-07-21 11:51:33 INFO backend Running all enabled weather stations: badger_aut, cormack_rcs, deerlake, terra_nova_nat_park_cs, winterland_branch_hill
+2026-07-21 11:51:33 INFO backend Seasonal Delia downloads enabled: True
+2026-07-21 11:51:33 INFO backend Starting target model run for badger_aut
+2026-07-21 11:51:33 INFO backend 
+2026-07-21 11:51:33 INFO backend === Running target: badger_aut (weather_station) ===
+2026-07-21 11:51:33 INFO backend  Delia weather source: badger_aut (0 km)
+2026-07-21 11:51:33 INFO backend Starting Delia run for badger_aut
+2026-07-21 11:51:33 INFO backend  Running Delia for badger_aut...
+2026-07-21 11:51:33 INFO backend   Loading seasonal Delia weather for badger_aut from March 1...
+2026-07-21 11:51:34 INFO backend   Seasonal Delia weather ready for badger_aut: 2976 hourly records
+2026-07-21 11:51:34 INFO backend   Seasonal coverage for badger_aut: first=2026-03-01, last=2026-07-02, march1_complete=True
+2026-07-21 11:51:34 INFO backend   Applying temperature-only gapfill for Delia using badger_aut...
+2026-07-21 11:51:48 INFO backend   Wrote Delia output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\badger_aut\delia.json
+2026-07-21 11:51:48 INFO backend Completed Delia run for badger_aut
+2026-07-21 11:51:48 INFO backend  Blight weather source: badger_aut (0 km)
+2026-07-21 11:51:48 INFO backend Starting blight run for badger_aut
+2026-07-21 11:51:48 INFO backend  Running blight for badger_aut...
+2026-07-21 11:51:48 INFO backend   Loading/updating current weather for badger_aut...
+2026-07-21 11:51:48 INFO weather_engine Starting weather engine run for station=badger_aut allow_download=True
+2026-07-21 11:51:49 INFO weather_engine Starting weather download for station=badger_aut year=2026 url=https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8400301_2026_P1H.csv
+2026-07-21 11:51:51 INFO weather_engine Weather download completed for station=badger_aut year=2026 status=ok
+2026-07-21 11:51:56 INFO weather_engine Completed weather engine run for station=badger_aut records=4824 status=ok
+2026-07-21 11:51:56 INFO backend   Current weather ready for badger_aut: 4824 hourly records
+2026-07-21 11:51:56 INFO backend   Applying temperature-only gapfill for blight using badger_aut...
+2026-07-21 11:51:56 INFO backend   Wrote blight output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\badger_aut\blight.json
+2026-07-21 11:51:56 INFO backend Completed blight run for badger_aut
+2026-07-21 11:51:56 INFO backend  Applying forecast projection for badger_aut; forecast station: badger_aut
+2026-07-21 11:51:57 INFO backend === Finished target: badger_aut ===
+2026-07-21 11:51:57 INFO backend Completed target model run for badger_aut
+2026-07-21 11:51:57 INFO backend Starting target model run for cormack_rcs
+2026-07-21 11:51:57 INFO backend 
+2026-07-21 11:51:57 INFO backend === Running target: cormack_rcs (weather_station) ===
+2026-07-21 11:51:57 INFO backend  Delia weather source: cormack_rcs (0 km)
+2026-07-21 11:51:57 INFO backend Starting Delia run for cormack_rcs
+2026-07-21 11:51:57 INFO backend  Running Delia for cormack_rcs...
+2026-07-21 11:51:57 INFO backend   Loading seasonal Delia weather for cormack_rcs from March 1...
+2026-07-21 11:51:58 INFO backend   Seasonal Delia weather ready for cormack_rcs: 4632 hourly records
+2026-07-21 11:51:58 INFO backend   Seasonal coverage for cormack_rcs: first=2026-06-01, last=2026-06-30, march1_complete=False
+2026-07-21 11:51:58 INFO backend   Applying temperature-only gapfill for Delia using cormack_rcs...
+2026-07-21 11:51:59 INFO backend   Wrote Delia output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\cormack_rcs\delia.json
+2026-07-21 11:51:59 INFO backend Completed Delia run for cormack_rcs
+2026-07-21 11:51:59 INFO backend  Blight weather source: cormack_rcs (0 km)
+2026-07-21 11:51:59 INFO backend Starting blight run for cormack_rcs
+2026-07-21 11:51:59 INFO backend  Running blight for cormack_rcs...
+2026-07-21 11:51:59 INFO backend   Loading/updating current weather for cormack_rcs...
+2026-07-21 11:52:00 INFO weather_engine Starting weather engine run for station=cormack_rcs allow_download=True
+2026-07-21 11:52:00 INFO weather_engine Starting weather download for station=cormack_rcs year=2026 url=https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401295_2026_P1H.csv
+2026-07-21 11:52:00 ERROR weather_engine Weather download failed for station=cormack_rcs year=2026
+Traceback (most recent call last):
+  File "C:\Users\AndrewNsmith\Documents\Disease modeling program\weather_engine.py", line 457, in download_station_year
+    download_url_to_file(url, output_path)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AndrewNsmith\Documents\Disease modeling program\weather_engine.py", line 422, in download_url_to_file
+    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+2026-07-21 11:52:00 INFO weather_engine Completed weather engine run for station=cormack_rcs records=720 status=warning
+2026-07-21 11:52:00 INFO backend   Current weather ready for cormack_rcs: 720 hourly records
+2026-07-21 11:52:00 INFO backend   Applying temperature-only gapfill for blight using cormack_rcs...
+2026-07-21 11:52:01 INFO backend   Wrote blight output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\cormack_rcs\blight.json
+2026-07-21 11:52:01 INFO backend Completed blight run for cormack_rcs
+2026-07-21 11:52:01 INFO backend  Applying forecast projection for cormack_rcs; forecast station: cormack_rcs
+2026-07-21 11:52:01 INFO backend === Finished target: cormack_rcs ===
+2026-07-21 11:52:01 INFO backend Completed target model run for cormack_rcs
+2026-07-21 11:52:01 INFO backend Starting target model run for deerlake
+2026-07-21 11:52:01 INFO backend 
+2026-07-21 11:52:01 INFO backend === Running target: deerlake (weather_station) ===
+2026-07-21 11:52:01 INFO backend  Delia weather source: deerlake (0 km)
+2026-07-21 11:52:01 INFO backend Starting Delia run for deerlake
+2026-07-21 11:52:01 INFO backend  Running Delia for deerlake...
+2026-07-21 11:52:01 INFO backend   Loading seasonal Delia weather for deerlake from March 1...
+2026-07-21 11:52:02 INFO backend   Seasonal Delia weather ready for deerlake: 3048 hourly records
+2026-07-21 11:52:02 INFO backend   Seasonal coverage for deerlake: first=2026-03-01, last=2026-07-05, march1_complete=True
+2026-07-21 11:52:02 INFO backend   Applying temperature-only gapfill for Delia using deerlake...
+2026-07-21 11:52:10 INFO backend   Wrote Delia output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\deerlake\delia.json
+2026-07-21 11:52:10 INFO backend Completed Delia run for deerlake
+2026-07-21 11:52:10 INFO backend  Blight weather source: deerlake (0 km)
+2026-07-21 11:52:10 INFO backend Starting blight run for deerlake
+2026-07-21 11:52:10 INFO backend  Running blight for deerlake...
+2026-07-21 11:52:10 INFO backend   Loading/updating current weather for deerlake...
+2026-07-21 11:52:10 INFO weather_engine Starting weather engine run for station=deerlake allow_download=True
+2026-07-21 11:52:11 INFO weather_engine Starting weather download for station=deerlake year=2026 url=https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401502_2026_P1H.csv
+2026-07-21 11:52:13 INFO weather_engine Weather download completed for station=deerlake year=2026 status=ok
+2026-07-21 11:52:16 INFO weather_engine Completed weather engine run for station=deerlake records=4824 status=warning
+2026-07-21 11:52:16 INFO backend   Current weather ready for deerlake: 4824 hourly records
+2026-07-21 11:52:16 INFO backend   Applying temperature-only gapfill for blight using deerlake...
+2026-07-21 11:52:17 INFO backend   Wrote blight output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\deerlake\blight.json
+2026-07-21 11:52:17 INFO backend Completed blight run for deerlake
+2026-07-21 11:52:17 INFO backend  Applying forecast projection for deerlake; forecast station: deerlake
+2026-07-21 11:52:17 INFO backend === Finished target: deerlake ===
+2026-07-21 11:52:17 INFO backend Completed target model run for deerlake
+2026-07-21 11:52:17 INFO backend Starting target model run for terra_nova_nat_park_cs
+2026-07-21 11:52:17 INFO backend 
+2026-07-21 11:52:17 INFO backend === Running target: terra_nova_nat_park_cs (weather_station) ===
+2026-07-21 11:52:17 INFO backend  Delia weather source: terra_nova_nat_park_cs (0 km)
+2026-07-21 11:52:17 INFO backend Starting Delia run for terra_nova_nat_park_cs
+2026-07-21 11:52:17 INFO backend  Running Delia for terra_nova_nat_park_cs...
+2026-07-21 11:52:17 INFO backend   Loading seasonal Delia weather for terra_nova_nat_park_cs from March 1...
+2026-07-21 11:52:18 INFO backend   Seasonal Delia weather ready for terra_nova_nat_park_cs: 4656 hourly records
+2026-07-21 11:52:18 INFO backend   Seasonal coverage for terra_nova_nat_park_cs: first=2026-01-01, last=2026-07-13, march1_complete=True
+2026-07-21 11:52:18 INFO backend   Applying temperature-only gapfill for Delia using terra_nova_nat_park_cs...
+2026-07-21 11:52:19 INFO backend   Wrote Delia output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\terra_nova_nat_park_cs\delia.json
+2026-07-21 11:52:19 INFO backend Completed Delia run for terra_nova_nat_park_cs
+2026-07-21 11:52:19 INFO backend  Blight weather source: terra_nova_nat_park_cs (0 km)
+2026-07-21 11:52:19 INFO backend Starting blight run for terra_nova_nat_park_cs
+2026-07-21 11:52:19 INFO backend  Running blight for terra_nova_nat_park_cs...
+2026-07-21 11:52:19 INFO backend   Loading/updating current weather for terra_nova_nat_park_cs...
+2026-07-21 11:52:19 INFO weather_engine Starting weather engine run for station=terra_nova_nat_park_cs allow_download=True
+2026-07-21 11:52:19 INFO weather_engine Starting weather download for station=terra_nova_nat_park_cs year=2026 url=https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8403851_2026_P1H.csv
+2026-07-21 11:52:19 ERROR weather_engine Weather download failed for station=terra_nova_nat_park_cs year=2026
+Traceback (most recent call last):
+  File "C:\Users\AndrewNsmith\Documents\Disease modeling program\weather_engine.py", line 457, in download_station_year
+    download_url_to_file(url, output_path)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AndrewNsmith\Documents\Disease modeling program\weather_engine.py", line 422, in download_url_to_file
+    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+2026-07-21 11:52:20 INFO weather_engine Completed weather engine run for station=terra_nova_nat_park_cs records=720 status=warning
+2026-07-21 11:52:20 INFO backend   Current weather ready for terra_nova_nat_park_cs: 720 hourly records
+2026-07-21 11:52:20 INFO backend   Applying temperature-only gapfill for blight using terra_nova_nat_park_cs...
+2026-07-21 11:52:20 INFO backend   Wrote blight output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\terra_nova_nat_park_cs\blight.json
+2026-07-21 11:52:20 INFO backend Completed blight run for terra_nova_nat_park_cs
+2026-07-21 11:52:20 INFO backend  Applying forecast projection for terra_nova_nat_park_cs; forecast station: terra_nova_nat_park_cs
+2026-07-21 11:52:20 INFO backend === Finished target: terra_nova_nat_park_cs ===
+2026-07-21 11:52:20 INFO backend Completed target model run for terra_nova_nat_park_cs
+2026-07-21 11:52:20 INFO backend Starting target model run for winterland_branch_hill
+2026-07-21 11:52:20 INFO backend 
+2026-07-21 11:52:20 INFO backend === Running target: winterland_branch_hill (weather_station) ===
+2026-07-21 11:52:20 INFO backend  Delia weather source: winterland_branch_hill (0 km)
+2026-07-21 11:52:20 INFO backend Starting Delia run for winterland_branch_hill
+2026-07-21 11:52:20 INFO backend  Running Delia for winterland_branch_hill...
+2026-07-21 11:52:20 INFO backend   Loading seasonal Delia weather for winterland_branch_hill from March 1...
+2026-07-21 11:52:21 INFO backend   Seasonal Delia weather ready for winterland_branch_hill: 4656 hourly records
+2026-07-21 11:52:21 INFO backend   Seasonal coverage for winterland_branch_hill: first=2026-01-01, last=2026-07-13, march1_complete=True
+2026-07-21 11:52:21 INFO backend   Applying temperature-only gapfill for Delia using winterland_branch_hill...
+2026-07-21 11:52:23 INFO backend   Wrote Delia output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\winterland_branch_hill\delia.json
+2026-07-21 11:52:23 INFO backend Completed Delia run for winterland_branch_hill
+2026-07-21 11:52:23 INFO backend  Blight weather source: winterland_branch_hill (0 km)
+2026-07-21 11:52:23 INFO backend Starting blight run for winterland_branch_hill
+2026-07-21 11:52:23 INFO backend  Running blight for winterland_branch_hill...
+2026-07-21 11:52:23 INFO backend   Loading/updating current weather for winterland_branch_hill...
+2026-07-21 11:52:23 INFO weather_engine Starting weather engine run for station=winterland_branch_hill allow_download=True
+2026-07-21 11:52:23 INFO weather_engine Starting weather download for station=winterland_branch_hill year=2026 url=https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8404242_2026_P1H.csv
+2026-07-21 11:52:23 ERROR weather_engine Weather download failed for station=winterland_branch_hill year=2026
+Traceback (most recent call last):
+  File "C:\Users\AndrewNsmith\Documents\Disease modeling program\weather_engine.py", line 457, in download_station_year
+    download_url_to_file(url, output_path)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AndrewNsmith\Documents\Disease modeling program\weather_engine.py", line 422, in download_url_to_file
+    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+2026-07-21 11:52:24 INFO weather_engine Completed weather engine run for station=winterland_branch_hill records=720 status=warning
+2026-07-21 11:52:24 INFO backend   Current weather ready for winterland_branch_hill: 720 hourly records
+2026-07-21 11:52:24 INFO backend   Applying temperature-only gapfill for blight using winterland_branch_hill...
+2026-07-21 11:52:25 INFO backend   Wrote blight output: C:\Users\AndrewNsmith\Documents\Disease modeling program\data\models\winterland_branch_hill\blight.json
+2026-07-21 11:52:25 INFO backend Completed blight run for winterland_branch_hill
+2026-07-21 11:52:25 INFO backend  Applying forecast projection for winterland_branch_hill; forecast station: winterland_branch_hill
+2026-07-21 11:52:25 INFO backend === Finished target: winterland_branch_hill ===
+2026-07-21 11:52:25 INFO backend Completed target model run for winterland_branch_hill

@@ -62,12 +62,12 @@
       ],
       "donor_diagnostics": {
         "badger_aut": {
-          "record_count": 4656,
-          "hour_map_count": 4656,
+          "record_count": 4824,
+          "hour_map_count": 4824,
           "parse_failures": 0,
-          "usable_temp_records": 4656,
+          "usable_temp_records": 4824,
           "first_hour": "2026-01-01T00",
-          "last_hour": "2026-07-13T23",
+          "last_hour": "2026-07-20T23",
           "matching_target_missing_hours": 120,
           "matching_target_missing_hours_with_temp": 120
         },
@@ -82,12 +82,12 @@
           "matching_target_missing_hours_with_temp": 0
         },
         "deerlake": {
-          "record_count": 4656,
-          "hour_map_count": 4656,
+          "record_count": 4824,
+          "hour_map_count": 4824,
           "parse_failures": 0,
-          "usable_temp_records": 4640,
+          "usable_temp_records": 4808,
           "first_hour": "2026-01-01T00",
-          "last_hour": "2026-07-13T23",
+          "last_hour": "2026-07-20T23",
           "matching_target_missing_hours": 120,
           "matching_target_missing_hours_with_temp": 117
         },

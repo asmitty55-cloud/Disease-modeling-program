@@ -1,11 +1,13 @@
-import json
 import math
 import os
 from datetime import datetime, timedelta
 
-DATA_DIR = "data"
-WEATHER_DIR = os.path.join(DATA_DIR, "weather")
-REPORT_DIR = os.path.join(DATA_DIR, "gapfill_reports")
+from config.settings import REPORT_DIR_STR, WEATHER_DIR_STR
+from utils.json_utils import load_json, save_json, normalize_list
+from utils.path_utils import ensure_directory, resolve_path
+
+WEATHER_DIR = WEATHER_DIR_STR
+REPORT_DIR = REPORT_DIR_STR
 
 DEFAULT_MAX_DISTANCE_KM = 250
 DEFAULT_MAX_DONORS = 3
@@ -57,37 +59,6 @@ HOUR_KEYS = [
 
 def log(message):
     print(message, flush=True)
-
-
-def load_json(path, default=None):
-    if not os.path.exists(path):
-        return default
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def save_json(path, data):
-    folder = os.path.dirname(path)
-    if folder:
-        os.makedirs(folder, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
-
-
-def normalize_list(payload):
-    if isinstance(payload, list):
-        return payload
-
-    if isinstance(payload, dict):
-        output = []
-        for item_id, value in payload.items():
-            if isinstance(value, dict):
-                item = dict(value)
-                item.setdefault("id", item_id)
-                output.append(item)
-        return output
-
-    return []
 
 
 def load_stations(stations_file="stations.json"):
@@ -946,7 +917,7 @@ def build_gapfilled_temperature_records(
     }
 
     if write_report:
-        os.makedirs(REPORT_DIR, exist_ok=True)
+        ensure_directory(REPORT_DIR)
         report_path = os.path.join(REPORT_DIR, f"{target_station_id}_{report_suffix}.json")
         save_json(report_path, report)
         log(f"  Wrote gapfill report: {report_path}")

@@ -1,8 +1,23 @@
-from flask import Flask, jsonify, request, send_from_directory
-import json
 import os
 
+from flask import Flask, jsonify, request, send_from_directory
+
+from config.settings import (
+    ALLOWED_MODELS,
+    BASE_DIR,
+    DATA_DIR_STR,
+    FIELD_OBSERVATIONS_FILE,
+    MODEL_DIR_STR,
+    MODEL_LABELS,
+    MODEL_METADATA_FILE,
+    PRODUCTION_SITES_FILE,
+    STATIONS_FILE,
+    WEATHER_DIR_STR,
+)
 from network_gapfill import resolve_weather_station_for_site
+from utils.json_utils import load_json, normalize_list
+from utils.path_utils import resolve_path
+from utils.station_utils import normalize_station_id
 
 app = Flask(__name__)
 
@@ -15,46 +30,10 @@ def no_store_response(response):
     return response
 
 
-BASE_DIR = os.path.abspath(".")
-DATA_DIR = os.path.join(BASE_DIR, "data")
-MODEL_DIR = os.path.join(DATA_DIR, "models")
-WEATHER_DIR = os.path.join(DATA_DIR, "weather")
-
-STATIONS_FILE = os.path.join(BASE_DIR, "stations.json")
-PRODUCTION_SITES_FILE = os.path.join(BASE_DIR, "production_sites.json")
-MODEL_METADATA_FILE = os.path.join(BASE_DIR, "model_metadata.json")
-FIELD_OBSERVATIONS_FILE = os.path.join(BASE_DIR, "field_observations.json")
-
-ALLOWED_MODELS = {
-    "delia": "delia.json",
-    "blight": "blight.json"
-}
-
-MODEL_LABELS = {
-    "delia": "Cabbage root maggot / Delia radicum",
-    "blight": "Potato late blight"
-}
-
-
-def load_json(path, default=None):
-    if not os.path.exists(path):
-        return default
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def normalize_list(payload):
-    if isinstance(payload, list):
-        return payload
-    if isinstance(payload, dict):
-        output = []
-        for item_id, value in payload.items():
-            if isinstance(value, dict):
-                item = dict(value)
-                item.setdefault("id", item_id)
-                output.append(item)
-        return output
-    return []
+BASE_DIR = BASE_DIR
+DATA_DIR = DATA_DIR_STR
+MODEL_DIR = MODEL_DIR_STR
+WEATHER_DIR = WEATHER_DIR_STR
 
 
 def load_stations():
@@ -80,7 +59,7 @@ def get_site(site_id):
 
 
 def model_id_from_request(default="delia"):
-    model_id = request.args.get("model", default).lower()
+    model_id = normalize_station_id(request.args.get("model", default))
     if model_id not in ALLOWED_MODELS:
         return default
     return model_id

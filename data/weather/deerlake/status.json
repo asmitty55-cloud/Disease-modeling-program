@@ -1,28 +1,28 @@
 {
   "station_id": "deerlake",
   "station_name": "Deer Lake A",
-  "last_update_attempt": "2026-07-14T10:14:17",
-  "latest_valid_temperature_datetime": "2026-07-13T23:30",
+  "last_update_attempt": "2026-07-21T11:52:16",
+  "latest_valid_temperature_datetime": "2026-07-20T23:30",
   "status": "warning",
-  "record_count": 4656,
+  "record_count": 4824,
   "raw_downloads": [
     {
       "status": "ok",
       "year": 2026,
       "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401502_2026_P1H.csv",
-      "path": "data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
+      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 838248,
-        "parsed_records": 4656,
-        "usable_temp_records": 4640,
-        "usable_rh_records": 4640,
-        "usable_temp_and_rh_records": 4640,
-        "usable_weather_text_records": 2858,
+        "file_size_bytes": 871083,
+        "parsed_records": 4824,
+        "usable_temp_records": 4808,
+        "usable_rh_records": 4808,
+        "usable_temp_and_rh_records": 4808,
+        "usable_weather_text_records": 2933,
         "usable_precip_records": 0,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-07-13T23:30",
+        "last_datetime": "2026-07-20T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -31,28 +31,28 @@
   ],
   "source_files": [
     {
-      "path": "data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
+      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
       "status": "ok",
-      "records": 4656,
+      "records": 4824,
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 838248,
-        "parsed_records": 4656,
-        "usable_temp_records": 4640,
-        "usable_rh_records": 4640,
-        "usable_temp_and_rh_records": 4640,
-        "usable_weather_text_records": 2858,
+        "file_size_bytes": 871083,
+        "parsed_records": 4824,
+        "usable_temp_records": 4808,
+        "usable_rh_records": 4808,
+        "usable_temp_and_rh_records": 4808,
+        "usable_weather_text_records": 2933,
         "usable_precip_records": 0,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-07-13T23:30",
+        "last_datetime": "2026-07-20T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
       }
     },
     {
-      "path": "data\\weather\\deer_lake.csv",
+      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deer_lake.csv",
       "status": "ok",
       "records": 720,
       "validation": {
@@ -75,28 +75,28 @@
   ],
   "quality": {
     "status": "ok",
-    "record_count": 4656,
+    "record_count": 4824,
     "no_synthetic_fallback": true,
     "max_gap_fill_hours": 3,
-    "latest_valid_temperature_datetime": "2026-07-13T23:30",
+    "latest_valid_temperature_datetime": "2026-07-20T23:30",
     "raw_downloads": [
       {
         "status": "ok",
         "year": 2026,
         "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401502_2026_P1H.csv",
-        "path": "data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
+        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 838248,
-          "parsed_records": 4656,
-          "usable_temp_records": 4640,
-          "usable_rh_records": 4640,
-          "usable_temp_and_rh_records": 4640,
-          "usable_weather_text_records": 2858,
+          "file_size_bytes": 871083,
+          "parsed_records": 4824,
+          "usable_temp_records": 4808,
+          "usable_rh_records": 4808,
+          "usable_temp_and_rh_records": 4808,
+          "usable_weather_text_records": 2933,
           "usable_precip_records": 0,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-07-13T23:30",
+          "last_datetime": "2026-07-20T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
@@ -105,28 +105,28 @@
     ],
     "source_files": [
       {
-        "path": "data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
+        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
         "status": "ok",
-        "records": 4656,
+        "records": 4824,
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 838248,
-          "parsed_records": 4656,
-          "usable_temp_records": 4640,
-          "usable_rh_records": 4640,
-          "usable_temp_and_rh_records": 4640,
-          "usable_weather_text_records": 2858,
+          "file_size_bytes": 871083,
+          "parsed_records": 4824,
+          "usable_temp_records": 4808,
+          "usable_rh_records": 4808,
+          "usable_temp_and_rh_records": 4808,
+          "usable_weather_text_records": 2933,
           "usable_precip_records": 0,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-07-13T23:30",
+          "last_datetime": "2026-07-20T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
         }
       },
       {
-        "path": "data\\weather\\deer_lake.csv",
+        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deer_lake.csv",
         "status": "ok",
         "records": 720,
         "validation": {

@@ -1,7 +1,21 @@
 import argparse
-import json
 import os
 from datetime import datetime
+
+from config.settings import (
+    DEFAULT_CANDIDATE_RADIUS_KM,
+    DEFAULT_PRIMARY_RADIUS_KM,
+    DEFAULT_SUPPLEMENTARY_RADIUS_KM,
+    MIN_CURRENT_TEMP_RH_RECORDS_BLIGHT,
+    MIN_CURRENT_TEMP_RECORDS_DELIA,
+    PRIMARY_SCORE,
+    STATION_DIR_STR,
+    STATIONS_FILE,
+    SUPPLEMENTARY_SCORE,
+)
+from utils.json_utils import load_json, save_json
+from utils.logging_utils import get_logger
+from utils.path_utils import ensure_directory, resolve_path
 
 from weather_engine import (
     load_stations,
@@ -13,46 +27,16 @@ from weather_engine import (
 )
 
 
-DATA_DIR = "data"
-STATION_DIR = os.path.join(DATA_DIR, "stations")
-
-STATIONS_FILE = "stations.json"
+STATION_DIR = STATION_DIR_STR
+logger = get_logger("station_manager")
 
 VALIDATION_FILE = os.path.join(STATION_DIR, "station_validation.json")
 SCORES_FILE = os.path.join(STATION_DIR, "station_scores.json")
 PROPOSED_FILE = os.path.join(STATION_DIR, "stations_proposed.json")
 
-MIN_CURRENT_TEMP_RECORDS_DELIA = 24
-MIN_CURRENT_TEMP_RH_RECORDS_BLIGHT = 24
-
-PRIMARY_SCORE = 80
-SUPPLEMENTARY_SCORE = 55
-
-DEFAULT_PRIMARY_RADIUS_KM = 50
-DEFAULT_SUPPLEMENTARY_RADIUS_KM = 35
-DEFAULT_CANDIDATE_RADIUS_KM = 30
-
 
 def ensure_dirs():
-    os.makedirs(STATION_DIR, exist_ok=True)
-
-
-def save_json(path, data):
-    output_dir = os.path.dirname(path)
-
-    if output_dir:
-        os.makedirs(output_dir, exist_ok=True)
-
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
-
-
-def load_json(path, default=None):
-    if not os.path.exists(path):
-        return default
-
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    ensure_directory(STATION_DIR)
 
 
 def current_year():
@@ -151,6 +135,9 @@ def validate_local_csv(station):
 
 
 def validate_downloads(station, years_to_test):
+    station_id = station.get("id", "unknown")
+    logger.info("Validating downloads for station=%s years=%s", station_id, years_to_test)
+
     if not station.get("climate_id"):
         return [{
             "download_status": "no_climate_id",
@@ -178,6 +165,7 @@ def validate_downloads(station, years_to_test):
         result = download_station_year(station, year)
         results.append(summarized_download_result(result))
 
+    logger.info("Completed download validation for station=%s results=%s", station_id, len(results))
     return results
 
 
@@ -353,6 +341,7 @@ def validation_status_text(current_download, local_validation, supported_models)
 
 def validate_station(station, years_to_test, auto_enable_valid=False, disable_invalid=False):
     station_id = station.get("id", "")
+    logger.info("Starting station validation for %s", station_id)
 
     download_results = validate_downloads(station, years_to_test)
     local_validation = validate_local_csv(station)
@@ -473,6 +462,7 @@ def validate_station(station, years_to_test, auto_enable_valid=False, disable_in
         "score_reasons": reasons
     }
 
+    logger.info("Completed station validation for %s status=%s score=%s", station_id, proposed.get("status"), score)
     return validation_record, score_record, proposed
 
 
@@ -548,6 +538,7 @@ def run_station_validation(
     previous_year=False
 ):
     ensure_dirs()
+    logger.info("Starting station validation batch")
 
     stations = load_stations()
 
@@ -599,6 +590,8 @@ def run_station_validation(
         print("Did not overwrite stations.json.")
         print("Review stations_proposed.json first.")
         print("To overwrite stations.json, rerun with --write-stations.")
+
+    logger.info("Completed station validation batch stations_checked=%s", len(stations))
 
     return {
         "stations_checked": len(stations),

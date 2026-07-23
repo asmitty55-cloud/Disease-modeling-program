@@ -1,40 +1,25 @@
 import csv
-import json
 import os
 import urllib.request
 from datetime import datetime, timedelta
 
-
-DATA_DIR = "data"
-WEATHER_DIR = os.path.join(DATA_DIR, "weather")
-STATIONS_FILE = "stations.json"
-
-DEFAULT_STATION = "deerlake"
-MAX_GAP_FILL_HOURS = 3
-
-REQUEST_TIMEOUT_SECONDS = 60
-
-DATAMART_HOURLY_BASE = "https://dd.weather.gc.ca/today/climate/observations/hourly/csv"
-
-os.makedirs(WEATHER_DIR, exist_ok=True)
+from config.settings import (
+    DATAMART_HOURLY_BASE,
+    DEFAULT_STATION,
+    MAX_GAP_FILL_HOURS,
+    REQUEST_TIMEOUT_SECONDS,
+    STATIONS_FILE,
+    WEATHER_DIR_STR,
+)
+from utils.json_utils import load_json, save_json
+from utils.logging_utils import get_logger
+from utils.path_utils import ensure_directory, resolve_path
 
 
-def load_json(path, default=None):
-    if not os.path.exists(path):
-        return default
+WEATHER_DIR = WEATHER_DIR_STR
+logger = get_logger("weather_engine")
 
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def save_json(path, data):
-    output_dir = os.path.dirname(path)
-
-    if output_dir:
-        os.makedirs(output_dir, exist_ok=True)
-
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
+ensure_directory(WEATHER_DIR)
 
 
 def load_stations():
@@ -55,19 +40,19 @@ def get_station(station_id):
 
 
 def station_weather_dir(station_id):
-    return os.path.join(WEATHER_DIR, station_id)
+    return resolve_path(WEATHER_DIR, station_id)
 
 
 def station_raw_dir(station_id):
-    return os.path.join(station_weather_dir(station_id), "raw")
+    return resolve_path(station_weather_dir(station_id), "raw")
 
 
 def station_weather_json_path(station_id):
-    return os.path.join(station_weather_dir(station_id), "weather.json")
+    return resolve_path(station_weather_dir(station_id), "weather.json")
 
 
 def station_status_path(station_id):
-    return os.path.join(station_weather_dir(station_id), "status.json")
+    return resolve_path(station_weather_dir(station_id), "status.json")
 
 
 def station_csv_candidates(station):
@@ -446,6 +431,7 @@ def download_url_to_file(url, output_path):
 def download_station_year(station, year):
     station_id = station.get("id", DEFAULT_STATION)
     url = build_datamart_url(station, year)
+    logger.info("Starting weather download for station=%s year=%s url=%s", station_id, year, url)
 
     if url is None:
         return {
@@ -480,6 +466,7 @@ def download_station_year(station, year):
         else:
             status = validation_status
 
+        logger.info("Weather download completed for station=%s year=%s status=%s", station_id, year, status)
         return {
             "status": status,
             "year": year,
@@ -489,6 +476,7 @@ def download_station_year(station, year):
         }
 
     except Exception as exc:
+        logger.exception("Weather download failed for station=%s year=%s", station_id, year)
         validation = validate_raw_csv(output_path)
 
         return {
@@ -976,6 +964,7 @@ def write_status(station_id, status_payload):
 
 def run_weather_engine(station_id=DEFAULT_STATION, allow_download=True):
     station = get_station(station_id)
+    logger.info("Starting weather engine run for station=%s allow_download=%s", station_id, allow_download)
 
     download_results = []
 
@@ -985,6 +974,7 @@ def run_weather_engine(station_id=DEFAULT_STATION, allow_download=True):
     source_records, source_results = load_records_from_all_sources(station)
 
     if not source_records:
+        logger.warning("No weather records available for station=%s", station_id)
         status_payload = {
             "station_id": station_id,
             "station_name": station.get("name", station_id),
@@ -1091,6 +1081,7 @@ def run_weather_engine(station_id=DEFAULT_STATION, allow_download=True):
     }
 
     write_status(station_id, status_payload)
+    logger.info("Completed weather engine run for station=%s records=%s status=%s", station_id, len(filled_records), status)
 
     return payload
 

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "springdale",
+    "name": "Springdale",
+    "lat": 47.4,
+    "lon": -52.6,
+    "enabled": true,
+    "models_supported": ["delia", "blight"]
+  }
+]

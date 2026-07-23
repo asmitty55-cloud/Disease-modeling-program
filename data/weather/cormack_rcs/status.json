@@ -1,7 +1,7 @@
 {
   "station_id": "cormack_rcs",
   "station_name": "Cormack RCS",
-  "last_update_attempt": "2026-07-14T10:13:59",
+  "last_update_attempt": "2026-07-21T11:52:00",
   "latest_valid_temperature_datetime": "2026-06-25T23:30",
   "status": "warning",
   "record_count": 720,
@@ -10,7 +10,7 @@
       "status": "download_failed",
       "year": 2026,
       "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401295_2026_P1H.csv",
-      "path": "data\\weather\\cormack_rcs\\raw\\climate_hourly_NL_8401295_2026_P1H.csv",
+      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\cormack_rcs\\raw\\climate_hourly_NL_8401295_2026_P1H.csv",
       "error": "HTTP Error 404: Not Found",
       "validation": {
         "validation_status": "file_missing",
@@ -32,7 +32,7 @@
   ],
   "source_files": [
     {
-      "path": "data\\weather\\cormack_rcs\\raw.csv",
+      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\cormack_rcs\\raw.csv",
       "status": "ok",
       "records": 720,
       "validation": {
@@ -64,7 +64,7 @@
         "status": "download_failed",
         "year": 2026,
         "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8401295_2026_P1H.csv",
-        "path": "data\\weather\\cormack_rcs\\raw\\climate_hourly_NL_8401295_2026_P1H.csv",
+        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\cormack_rcs\\raw\\climate_hourly_NL_8401295_2026_P1H.csv",
         "error": "HTTP Error 404: Not Found",
         "validation": {
           "validation_status": "file_missing",
@@ -86,7 +86,7 @@
     ],
     "source_files": [
       {
-        "path": "data\\weather\\cormack_rcs\\raw.csv",
+        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\cormack_rcs\\raw.csv",
         "status": "ok",
         "records": 720,
         "validation": {

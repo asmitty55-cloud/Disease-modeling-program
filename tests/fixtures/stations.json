@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fixture_station",
+    "name": "Fixture Station",
+    "lat": 47.5,
+    "lon": -52.7,
+    "enabled": true,
+    "update_enabled": true,
+    "models_supported": ["delia", "blight"]
+  },
+  {
+    "id": "donor_station",
+    "name": "Donor Station",
+    "lat": 47.6,
+    "lon": -52.8,
+    "enabled": true,
+    "update_enabled": true,
+    "models_supported": ["delia", "blight"]
+  },
+  {
+    "id": "disabled_station",
+    "name": "Disabled Station",
+    "lat": 47.7,
+    "lon": -52.9,
+    "enabled": false,
+    "update_enabled": false,
+    "models_supported": ["delia", "blight"]
+  },
+  {
+    "id": "blight_only_station",
+    "name": "Blight Only Station",
+    "lat": 47.8,
+    "lon": -53.0,
+    "enabled": true,
+    "update_enabled": true,
+    "models_supported": ["blight"]
+  }
+]

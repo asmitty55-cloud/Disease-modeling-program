@@ -1,28 +1,28 @@
 {
   "station_id": "badger_aut",
   "station_name": "Badger (AUT)",
-  "last_update_attempt": "2026-07-14T10:13:54",
-  "latest_valid_temperature_datetime": "2026-07-13T23:30",
+  "last_update_attempt": "2026-07-21T11:51:56",
+  "latest_valid_temperature_datetime": "2026-07-20T23:30",
   "status": "ok",
-  "record_count": 4656,
+  "record_count": 4824,
   "raw_downloads": [
     {
       "status": "ok",
       "year": 2026,
       "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8400301_2026_P1H.csv",
-      "path": "data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
+      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 819678,
-        "parsed_records": 4656,
-        "usable_temp_records": 4656,
-        "usable_rh_records": 4656,
-        "usable_temp_and_rh_records": 4656,
+        "file_size_bytes": 849086,
+        "parsed_records": 4824,
+        "usable_temp_records": 4824,
+        "usable_rh_records": 4824,
+        "usable_temp_and_rh_records": 4824,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 4656,
+        "usable_precip_records": 4824,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-07-13T23:30",
+        "last_datetime": "2026-07-20T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -31,28 +31,28 @@
   ],
   "source_files": [
     {
-      "path": "data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
+      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
       "status": "ok",
-      "records": 4656,
+      "records": 4824,
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 819678,
-        "parsed_records": 4656,
-        "usable_temp_records": 4656,
-        "usable_rh_records": 4656,
-        "usable_temp_and_rh_records": 4656,
+        "file_size_bytes": 849086,
+        "parsed_records": 4824,
+        "usable_temp_records": 4824,
+        "usable_rh_records": 4824,
+        "usable_temp_and_rh_records": 4824,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 4656,
+        "usable_precip_records": 4824,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-07-13T23:30",
+        "last_datetime": "2026-07-20T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
       }
     },
     {
-      "path": "data\\weather\\badger_aut\\raw.csv",
+      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw.csv",
       "status": "ok",
       "records": 720,
       "validation": {
@@ -75,28 +75,28 @@
   ],
   "quality": {
     "status": "ok",
-    "record_count": 4656,
+    "record_count": 4824,
     "no_synthetic_fallback": true,
     "max_gap_fill_hours": 3,
-    "latest_valid_temperature_datetime": "2026-07-13T23:30",
+    "latest_valid_temperature_datetime": "2026-07-20T23:30",
     "raw_downloads": [
       {
         "status": "ok",
         "year": 2026,
         "url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv/NL/climate_hourly_NL_8400301_2026_P1H.csv",
-        "path": "data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
+        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 819678,
-          "parsed_records": 4656,
-          "usable_temp_records": 4656,
-          "usable_rh_records": 4656,
-          "usable_temp_and_rh_records": 4656,
+          "file_size_bytes": 849086,
+          "parsed_records": 4824,
+          "usable_temp_records": 4824,
+          "usable_rh_records": 4824,
+          "usable_temp_and_rh_records": 4824,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 4656,
+          "usable_precip_records": 4824,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-07-13T23:30",
+          "last_datetime": "2026-07-20T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
@@ -105,28 +105,28 @@
     ],
     "source_files": [
       {
-        "path": "data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
+        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
         "status": "ok",
-        "records": 4656,
+        "records": 4824,
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 819678,
-          "parsed_records": 4656,
-          "usable_temp_records": 4656,
-          "usable_rh_records": 4656,
-          "usable_temp_and_rh_records": 4656,
+          "file_size_bytes": 849086,
+          "parsed_records": 4824,
+          "usable_temp_records": 4824,
+          "usable_rh_records": 4824,
+          "usable_temp_and_rh_records": 4824,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 4656,
+          "usable_precip_records": 4824,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-07-13T23:30",
+          "last_datetime": "2026-07-20T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
         }
       },
       {
-        "path": "data\\weather\\badger_aut\\raw.csv",
+        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw.csv",
         "status": "ok",
         "records": 720,
         "validation": {

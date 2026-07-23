@@ -14,49 +14,22 @@ from network_gapfill import (
     resolve_weather_station_for_site
 )
 from observation_engine import apply_field_observations
+from config.settings import MODEL_DIR_STR, PRODUCTION_SITES_FILE, WEATHER_DIR_STR
+from utils.json_utils import load_json, save_json, normalize_list
+from utils.logging_utils import get_logger
+from utils.path_utils import ensure_directory, resolve_path
 
 DATA_DIR = "data"
-WEATHER_DIR = os.path.join(DATA_DIR, "weather")
-MODEL_DIR = os.path.join(DATA_DIR, "models")
-PRODUCTION_SITES_FILE = "production_sites.json"
+WEATHER_DIR = WEATHER_DIR_STR
+MODEL_DIR = MODEL_DIR_STR
+logger = get_logger("backend")
 
-os.makedirs(WEATHER_DIR, exist_ok=True)
-os.makedirs(MODEL_DIR, exist_ok=True)
+ensure_directory(WEATHER_DIR)
+ensure_directory(MODEL_DIR)
 
 
 def log(message):
-    print(message, flush=True)
-
-
-def load_json(path, default=None):
-    if not os.path.exists(path):
-        return default
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def save_json(path, data):
-    folder = os.path.dirname(path)
-    if folder:
-        os.makedirs(folder, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2)
-
-
-def normalize_list(payload):
-    if isinstance(payload, list):
-        return payload
-
-    if isinstance(payload, dict):
-        output = []
-        for item_id, value in payload.items():
-            if isinstance(value, dict):
-                item = dict(value)
-                item.setdefault("id", item_id)
-                output.append(item)
-        return output
-
-    return []
+    logger.info(message)
 
 
 def load_weather_stations():
@@ -82,15 +55,15 @@ def production_site_by_id(site_id):
 
 
 def station_weather_path(station_id):
-    return os.path.join(WEATHER_DIR, station_id, "weather.json")
+    return resolve_path(WEATHER_DIR, station_id, "weather.json")
 
 
 def model_dir(output_id):
-    return os.path.join(MODEL_DIR, output_id)
+    return resolve_path(MODEL_DIR, output_id)
 
 
 def model_path(output_id, file_name):
-    return os.path.join(model_dir(output_id), file_name)
+    return resolve_path(model_dir(output_id), file_name)
 
 
 def unavailable_model_output(output_id, model_id, common_name, reason):
@@ -269,6 +242,7 @@ def run_delia_for_target(target, station_selection, output_path, allow_download=
     output_id = target["output_id"]
     weather_station_id = station_selection.get("selected_station_id")
 
+    logger.info("Starting Delia run for %s", output_id)
     log(f" Running Delia for {output_id}...")
 
     if station_selection.get("status") != "ok" or not weather_station_id:
@@ -341,6 +315,7 @@ def run_delia_for_target(target, station_selection, output_path, allow_download=
 
     save_json(output_path, result)
     log(f"  Wrote Delia output: {output_path}")
+    logger.info("Completed Delia run for %s", output_id)
 
     return result
 
@@ -349,6 +324,7 @@ def run_blight_for_target(target, station_selection, output_path, weather_cache)
     output_id = target["output_id"]
     weather_station_id = station_selection.get("selected_station_id")
 
+    logger.info("Starting blight run for %s", output_id)
     log(f" Running blight for {output_id}...")
 
     if station_selection.get("status") != "ok" or not weather_station_id:
@@ -406,6 +382,7 @@ def run_blight_for_target(target, station_selection, output_path, weather_cache)
 
     save_json(output_path, result)
     log(f"  Wrote blight output: {output_path}")
+    logger.info("Completed blight run for %s", output_id)
 
     return result
 
@@ -466,9 +443,12 @@ def run_target_models(target_id, weather_cache=None, allow_download=True):
     if weather_cache is None:
         weather_cache = {}
 
+    logger.info("Starting target model run for %s", target_id)
+
     try:
         target = resolve_target(target_id)
     except ValueError as exc:
+        logger.warning("Target resolution failed for %s: %s", target_id, exc)
         return {
             "status": "error",
             "target_id": target_id,
@@ -549,6 +529,7 @@ def run_target_models(target_id, weather_cache=None, allow_download=True):
     )
 
     log(f"=== Finished target: {output_id} ===")
+    logger.info("Completed target model run for %s", output_id)
 
     return {
         "status": "ok",
@@ -563,6 +544,7 @@ def run_target_models(target_id, weather_cache=None, allow_download=True):
 
 def run_backend(station_id="deerlake", site_id=None, all_stations=False, all_sites=False, allow_download=True):
     weather_cache = {}
+    logger.info("Starting backend run with station=%s site=%s all_stations=%s all_sites=%s allow_download=%s", station_id, site_id, all_stations, all_sites, allow_download)
 
     if all_stations:
         results = {}
@@ -657,13 +639,17 @@ def parse_args():
 if __name__ == "__main__":
     args = parse_args()
 
-    result = run_backend(
-        station_id=args.station,
-        site_id=args.site,
-        all_stations=args.all_stations,
-        all_sites=args.all_sites,
-        allow_download=not args.no_download
-    )
+    try:
+        result = run_backend(
+            station_id=args.station,
+            site_id=args.site,
+            all_stations=args.all_stations,
+            all_sites=args.all_sites,
+            allow_download=not args.no_download
+        )
 
-    print("")
-    print(json.dumps(result, indent=2))
+        print("")
+        print(json.dumps(result, indent=2))
+    except Exception as exc:
+        logger.exception("Backend execution failed: %s", exc)
+        raise
