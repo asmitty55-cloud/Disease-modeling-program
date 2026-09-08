@@ -24,12 +24,12 @@
   "temporal_lookback_days": 7,
   "idw_power": 2,
   "target_diagnostics": {
-    "record_count": 4824,
-    "hour_map_count": 4824,
+    "record_count": 4872,
+    "hour_map_count": 4872,
     "parse_failures": 0,
-    "usable_temp_records": 4824,
+    "usable_temp_records": 4872,
     "first_hour": "2026-01-01T00",
-    "last_hour": "2026-07-20T23"
+    "last_hour": "2026-07-22T23"
   },
   "donor_station_ids_loaded_once": [
     "cormack_rcs",
@@ -49,12 +49,12 @@
       "matching_target_missing_hours_with_temp": 0
     },
     "deerlake": {
-      "record_count": 4656,
-      "hour_map_count": 4656,
+      "record_count": 4824,
+      "hour_map_count": 4824,
       "parse_failures": 0,
-      "usable_temp_records": 4640,
+      "usable_temp_records": 4808,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-07-13T23",
+      "last_hour": "2026-07-20T23",
       "matching_target_missing_hours": 0,
       "matching_target_missing_hours_with_temp": 0
     },

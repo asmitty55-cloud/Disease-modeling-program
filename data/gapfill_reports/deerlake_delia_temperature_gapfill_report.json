@@ -2,8 +2,8 @@
   "station_id": "deerlake",
   "status": "ok",
   "model_scope": "delia",
-  "filled_temp_hours": 3048,
-  "visited_missing_temp_rows": 3048,
+  "filled_temp_hours": 16,
+  "visited_missing_temp_rows": 16,
   "unparseable_missing_temp_rows": 0,
   "remaining_missing_temp_after_backfill": 0,
   "method": "tiered_temperature_gapfill",
@@ -14,7 +14,7 @@
     "donor_same_hour_recent_idw"
   ],
   "method_tally": {
-    "exact_hour_spatial_idw": 3048,
+    "exact_hour_spatial_idw": 16,
     "target_same_hour_recent_mean": 0,
     "donor_same_hour_recent_idw": 0
   },
@@ -24,12 +24,12 @@
   "temporal_lookback_days": 7,
   "idw_power": 2,
   "target_diagnostics": {
-    "record_count": 3048,
-    "hour_map_count": 3048,
+    "record_count": 6000,
+    "hour_map_count": 6000,
     "parse_failures": 0,
-    "usable_temp_records": 0,
-    "first_hour": "2026-03-01T00",
-    "last_hour": "2026-07-05T23"
+    "usable_temp_records": 5984,
+    "first_hour": "2026-01-01T00",
+    "last_hour": "2026-09-07T23"
   },
   "donor_station_ids_loaded_once": [
     "badger_aut",
@@ -39,24 +39,24 @@
   ],
   "donor_diagnostics": {
     "badger_aut": {
-      "record_count": 4824,
-      "hour_map_count": 4824,
+      "record_count": 4872,
+      "hour_map_count": 4872,
       "parse_failures": 0,
-      "usable_temp_records": 4824,
+      "usable_temp_records": 4872,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-07-20T23",
-      "matching_target_missing_hours": 3048,
-      "matching_target_missing_hours_with_temp": 3048
+      "last_hour": "2026-07-22T23",
+      "matching_target_missing_hours": 16,
+      "matching_target_missing_hours_with_temp": 16
     },
     "cormack_rcs": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 5760,
+      "hour_map_count": 5760,
       "parse_failures": 0,
-      "usable_temp_records": 600,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 720,
-      "matching_target_missing_hours_with_temp": 600
+      "usable_temp_records": 5755,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-08-28T23",
+      "matching_target_missing_hours": 16,
+      "matching_target_missing_hours_with_temp": 16
     },
     "terra_nova_nat_park_cs": {
       "record_count": 720,
@@ -65,8 +65,8 @@
       "usable_temp_records": 600,
       "first_hour": "2026-06-01T00",
       "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 720,
-      "matching_target_missing_hours_with_temp": 600
+      "matching_target_missing_hours": 4,
+      "matching_target_missing_hours_with_temp": 1
     },
     "winterland_branch_hill": {
       "record_count": 720,
@@ -75,347 +75,439 @@
       "usable_temp_records": 600,
       "first_hour": "2026-06-01T00",
       "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 720,
-      "matching_target_missing_hours_with_temp": 600
+      "matching_target_missing_hours": 4,
+      "matching_target_missing_hours_with_temp": 1
     }
   },
   "examples": [
     {
-      "datetime": "2026-03-01T00:00:00",
-      "filled_temp_c": -4.4,
+      "datetime": "2026-01-17T12:00:00",
+      "filled_temp_c": -5.08,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": -5.7,
+          "bias_c": 0.634,
+          "adjusted_temp_c": -5.066,
+          "source_datetime": "2026-01-17T12:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": -4.4,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -4.4,
-          "source_datetime": "2026-03-01T00:30",
+          "raw_temp_c": -5.1,
+          "bias_c": -0.825,
+          "adjusted_temp_c": -5.925,
+          "source_datetime": "2026-01-17T12:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T01:00:00",
-      "filled_temp_c": -3.8,
+      "datetime": "2026-01-24T23:00:00",
+      "filled_temp_c": -16.03,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": -17.1,
+          "bias_c": 1.058,
+          "adjusted_temp_c": -16.042,
+          "source_datetime": "2026-01-24T23:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": -3.8,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -3.8,
-          "source_datetime": "2026-03-01T01:30",
+          "raw_temp_c": -15.5,
+          "bias_c": 0.285,
+          "adjusted_temp_c": -15.215,
+          "source_datetime": "2026-01-24T23:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T02:00:00",
-      "filled_temp_c": -2.8,
+      "datetime": "2026-01-25T02:00:00",
+      "filled_temp_c": -16.16,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": -17.2,
+          "bias_c": 1.056,
+          "adjusted_temp_c": -16.144,
+          "source_datetime": "2026-01-25T02:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": -2.8,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -2.8,
-          "source_datetime": "2026-03-01T02:30",
+          "raw_temp_c": -17.3,
+          "bias_c": 0.271,
+          "adjusted_temp_c": -17.029,
+          "source_datetime": "2026-01-25T02:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T03:00:00",
-      "filled_temp_c": -2.4,
+      "datetime": "2026-02-08T09:00:00",
+      "filled_temp_c": -9.09,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": -9.4,
+          "bias_c": 0.257,
+          "adjusted_temp_c": -9.143,
+          "source_datetime": "2026-02-08T09:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": -2.4,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -2.4,
-          "source_datetime": "2026-03-01T03:30",
+          "raw_temp_c": -6.8,
+          "bias_c": 0.839,
+          "adjusted_temp_c": -5.961,
+          "source_datetime": "2026-02-08T09:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T04:00:00",
-      "filled_temp_c": -2.4,
+      "datetime": "2026-02-08T18:00:00",
+      "filled_temp_c": -7.56,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": -7.8,
+          "bias_c": 0.202,
+          "adjusted_temp_c": -7.598,
+          "source_datetime": "2026-02-08T18:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": -2.4,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -2.4,
-          "source_datetime": "2026-03-01T04:30",
+          "raw_temp_c": -5.6,
+          "bias_c": 0.754,
+          "adjusted_temp_c": -4.846,
+          "source_datetime": "2026-02-08T18:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T05:00:00",
-      "filled_temp_c": -1.5,
+      "datetime": "2026-03-05T16:00:00",
+      "filled_temp_c": -12.26,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": -13.4,
+          "bias_c": 1.137,
+          "adjusted_temp_c": -12.263,
+          "source_datetime": "2026-03-05T16:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": -1.5,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -1.5,
-          "source_datetime": "2026-03-01T05:30",
+          "raw_temp_c": -13.2,
+          "bias_c": 0.968,
+          "adjusted_temp_c": -12.232,
+          "source_datetime": "2026-03-05T16:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T06:00:00",
-      "filled_temp_c": -1.1,
+      "datetime": "2026-04-05T08:00:00",
+      "filled_temp_c": -7.51,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": -7.9,
+          "bias_c": 0.368,
+          "adjusted_temp_c": -7.532,
+          "source_datetime": "2026-04-05T08:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": -1.1,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -1.1,
-          "source_datetime": "2026-03-01T06:30",
+          "raw_temp_c": -7.4,
+          "bias_c": 1.117,
+          "adjusted_temp_c": -6.283,
+          "source_datetime": "2026-04-05T08:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T07:00:00",
-      "filled_temp_c": -0.1,
+      "datetime": "2026-05-03T23:00:00",
+      "filled_temp_c": 3.31,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": 2.8,
+          "bias_c": 0.457,
+          "adjusted_temp_c": 3.257,
+          "source_datetime": "2026-05-03T23:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": -0.1,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -0.1,
-          "source_datetime": "2026-03-01T07:30",
+          "raw_temp_c": 6.8,
+          "bias_c": 0.209,
+          "adjusted_temp_c": 7.009,
+          "source_datetime": "2026-05-03T23:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T08:00:00",
-      "filled_temp_c": 0.4,
+      "datetime": "2026-05-16T14:00:00",
+      "filled_temp_c": 12.84,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": 11.9,
+          "bias_c": 1.034,
+          "adjusted_temp_c": 12.934,
+          "source_datetime": "2026-05-16T14:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": 0.4,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 0.4,
-          "source_datetime": "2026-03-01T08:30",
+          "raw_temp_c": 6.4,
+          "bias_c": 0.418,
+          "adjusted_temp_c": 6.818,
+          "source_datetime": "2026-05-16T14:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T09:00:00",
-      "filled_temp_c": 1.5,
+      "datetime": "2026-05-23T05:00:00",
+      "filled_temp_c": 4.69,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": 3.9,
+          "bias_c": 0.801,
+          "adjusted_temp_c": 4.701,
+          "source_datetime": "2026-05-23T05:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": 1.5,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.5,
-          "source_datetime": "2026-03-01T09:30",
+          "raw_temp_c": 3.6,
+          "bias_c": 0.599,
+          "adjusted_temp_c": 4.199,
+          "source_datetime": "2026-05-23T05:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T10:00:00",
-      "filled_temp_c": 1.8,
+      "datetime": "2026-05-24T07:00:00",
+      "filled_temp_c": 10.18,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": 9.2,
+          "bias_c": 1.009,
+          "adjusted_temp_c": 10.209,
+          "source_datetime": "2026-05-24T07:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": 1.8,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.8,
-          "source_datetime": "2026-03-01T10:30",
+          "raw_temp_c": 7.9,
+          "bias_c": 0.383,
+          "adjusted_temp_c": 8.283,
+          "source_datetime": "2026-05-24T07:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T11:00:00",
-      "filled_temp_c": 1.9,
+      "datetime": "2026-06-17T20:00:00",
+      "filled_temp_c": 9.35,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": 8.5,
+          "bias_c": 0.826,
+          "adjusted_temp_c": 9.326,
+          "source_datetime": "2026-06-17T20:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": 1.9,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.9,
-          "source_datetime": "2026-03-01T11:30",
+          "raw_temp_c": 10.5,
+          "bias_c": 0.324,
+          "adjusted_temp_c": 10.824,
+          "source_datetime": "2026-06-17T20:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T12:00:00",
-      "filled_temp_c": 2.0,
+      "datetime": "2026-06-29T10:00:00",
+      "filled_temp_c": 19.61,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": 18.9,
+          "bias_c": 0.651,
+          "adjusted_temp_c": 19.551,
+          "source_datetime": "2026-06-29T10:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": 2.0,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 2.0,
-          "source_datetime": "2026-03-01T12:30",
+          "raw_temp_c": 23.0,
+          "bias_c": 0.73,
+          "adjusted_temp_c": 23.73,
+          "source_datetime": "2026-06-29T10:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T13:00:00",
-      "filled_temp_c": 1.8,
+      "datetime": "2026-06-29T11:00:00",
+      "filled_temp_c": 20.82,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": 20.1,
+          "bias_c": 0.649,
+          "adjusted_temp_c": 20.749,
+          "source_datetime": "2026-06-29T11:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": 1.8,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.8,
-          "source_datetime": "2026-03-01T13:30",
+          "raw_temp_c": 24.4,
+          "bias_c": 0.69,
+          "adjusted_temp_c": 25.09,
+          "source_datetime": "2026-06-29T11:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T14:00:00",
-      "filled_temp_c": 1.6,
+      "datetime": "2026-06-30T15:00:00",
+      "filled_temp_c": 23.18,
       "method": "exact_hour_spatial_idw",
       "candidates": [
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": 22.4,
+          "bias_c": 0.747,
+          "adjusted_temp_c": 23.147,
+          "source_datetime": "2026-06-30T15:30",
+          "method": "exact_hour_spatial"
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": 1.6,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.6,
-          "source_datetime": "2026-03-01T14:30",
+          "raw_temp_c": 24.4,
+          "bias_c": 0.592,
+          "adjusted_temp_c": 24.992,
+          "source_datetime": "2026-06-30T15:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T15:00:00",
-      "filled_temp_c": 1.6,
+      "datetime": "2026-07-04T06:00:00",
+      "filled_temp_c": 15.68,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
-          "donor_id": "badger_aut",
-          "donor_name": "Badger (AUT)",
-          "distance_km": 100.091,
-          "raw_temp_c": 1.6,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.6,
-          "source_datetime": "2026-03-01T15:30",
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 12.451,
+          "raw_temp_c": 14.9,
+          "bias_c": 0.746,
+          "adjusted_temp_c": 15.646,
+          "source_datetime": "2026-07-04T06:30",
           "method": "exact_hour_spatial"
-        }
-      ]
-    },
-    {
-      "datetime": "2026-03-01T16:00:00",
-      "filled_temp_c": 1.7,
-      "method": "exact_hour_spatial_idw",
-      "candidates": [
+        },
         {
           "donor_id": "badger_aut",
           "donor_name": "Badger (AUT)",
           "distance_km": 100.091,
-          "raw_temp_c": 1.7,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.7,
-          "source_datetime": "2026-03-01T16:30",
-          "method": "exact_hour_spatial"
-        }
-      ]
-    },
-    {
-      "datetime": "2026-03-01T17:00:00",
-      "filled_temp_c": 1.4,
-      "method": "exact_hour_spatial_idw",
-      "candidates": [
-        {
-          "donor_id": "badger_aut",
-          "donor_name": "Badger (AUT)",
-          "distance_km": 100.091,
-          "raw_temp_c": 1.4,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.4,
-          "source_datetime": "2026-03-01T17:30",
-          "method": "exact_hour_spatial"
-        }
-      ]
-    },
-    {
-      "datetime": "2026-03-01T18:00:00",
-      "filled_temp_c": 0.8,
-      "method": "exact_hour_spatial_idw",
-      "candidates": [
-        {
-          "donor_id": "badger_aut",
-          "donor_name": "Badger (AUT)",
-          "distance_km": 100.091,
-          "raw_temp_c": 0.8,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 0.8,
-          "source_datetime": "2026-03-01T18:30",
-          "method": "exact_hour_spatial"
-        }
-      ]
-    },
-    {
-      "datetime": "2026-03-01T19:00:00",
-      "filled_temp_c": 0.3,
-      "method": "exact_hour_spatial_idw",
-      "candidates": [
-        {
-          "donor_id": "badger_aut",
-          "donor_name": "Badger (AUT)",
-          "distance_km": 100.091,
-          "raw_temp_c": 0.3,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 0.3,
-          "source_datetime": "2026-03-01T19:30",
+          "raw_temp_c": 17.8,
+          "bias_c": -0.012,
+          "adjusted_temp_c": 17.788,
+          "source_datetime": "2026-07-04T06:30",
           "method": "exact_hour_spatial"
         }
       ]

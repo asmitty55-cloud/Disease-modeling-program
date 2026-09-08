@@ -24,12 +24,12 @@
   "temporal_lookback_days": 7,
   "idw_power": 2,
   "target_diagnostics": {
-    "record_count": 4656,
-    "hour_map_count": 4656,
+    "record_count": 6000,
+    "hour_map_count": 6000,
     "parse_failures": 0,
-    "usable_temp_records": 4640,
+    "usable_temp_records": 5984,
     "first_hour": "2026-01-01T00",
-    "last_hour": "2026-07-13T23"
+    "last_hour": "2026-09-07T23"
   },
   "donor_station_ids_loaded_once": [
     "badger_aut",
@@ -39,44 +39,44 @@
   ],
   "donor_diagnostics": {
     "badger_aut": {
-      "record_count": 4824,
-      "hour_map_count": 4824,
+      "record_count": 4872,
+      "hour_map_count": 4872,
       "parse_failures": 0,
-      "usable_temp_records": 4824,
+      "usable_temp_records": 4872,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-07-20T23",
+      "last_hour": "2026-07-22T23",
       "matching_target_missing_hours": 16,
       "matching_target_missing_hours_with_temp": 16
     },
     "cormack_rcs": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 5760,
+      "hour_map_count": 5760,
       "parse_failures": 0,
-      "usable_temp_records": 600,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 4,
-      "matching_target_missing_hours_with_temp": 1
+      "usable_temp_records": 5755,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-08-28T23",
+      "matching_target_missing_hours": 16,
+      "matching_target_missing_hours_with_temp": 16
     },
     "deerlake": {
-      "record_count": 4824,
-      "hour_map_count": 4824,
+      "record_count": 6000,
+      "hour_map_count": 6000,
       "parse_failures": 0,
-      "usable_temp_records": 4808,
+      "usable_temp_records": 5984,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-07-20T23",
+      "last_hour": "2026-09-07T23",
       "matching_target_missing_hours": 16,
       "matching_target_missing_hours_with_temp": 0
     },
     "winterland_branch_hill": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 0,
+      "hour_map_count": 0,
       "parse_failures": 0,
-      "usable_temp_records": 600,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 4,
-      "matching_target_missing_hours_with_temp": 1
+      "usable_temp_records": 0,
+      "first_hour": null,
+      "last_hour": null,
+      "matching_target_missing_hours": 0,
+      "matching_target_missing_hours_with_temp": 0
     }
   },
   "examples": [
@@ -269,7 +269,7 @@
     },
     {
       "datetime": "2026-06-17T20:30",
-      "filled_temp_c": 10.16,
+      "filled_temp_c": 10.82,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
@@ -280,16 +280,6 @@
           "bias_c": 0.324,
           "adjusted_temp_c": 10.824,
           "source_datetime": "2026-06-17T20:30",
-          "method": "exact_hour_spatial"
-        },
-        {
-          "donor_id": "winterland_branch_hill",
-          "donor_name": "Winterland Branch Hill",
-          "distance_km": 187.514,
-          "raw_temp_c": 8.7,
-          "bias_c": 0.556,
-          "adjusted_temp_c": 9.256,
-          "source_datetime": "2026-06-17T20:00",
           "method": "exact_hour_spatial"
         }
       ]

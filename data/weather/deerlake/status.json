@@ -1,10 +1,10 @@
 {
   "station_id": "deerlake",
   "station_name": "Deer Lake A",
-  "last_update_attempt": "2026-07-21T11:52:16",
-  "latest_valid_temperature_datetime": "2026-07-20T23:30",
+  "last_update_attempt": "2026-09-08T11:31:35",
+  "latest_valid_temperature_datetime": "2026-09-07T23:30",
   "status": "warning",
-  "record_count": 4824,
+  "record_count": 6000,
   "raw_downloads": [
     {
       "status": "ok",
@@ -14,15 +14,15 @@
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 871083,
-        "parsed_records": 4824,
-        "usable_temp_records": 4808,
-        "usable_rh_records": 4808,
-        "usable_temp_and_rh_records": 4808,
-        "usable_weather_text_records": 2933,
+        "file_size_bytes": 1082196,
+        "parsed_records": 6000,
+        "usable_temp_records": 5984,
+        "usable_rh_records": 5984,
+        "usable_temp_and_rh_records": 5984,
+        "usable_weather_text_records": 3500,
         "usable_precip_records": 0,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-07-20T23:30",
+        "last_datetime": "2026-09-07T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -33,40 +33,19 @@
     {
       "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
       "status": "ok",
-      "records": 4824,
+      "records": 6000,
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 871083,
-        "parsed_records": 4824,
-        "usable_temp_records": 4808,
-        "usable_rh_records": 4808,
-        "usable_temp_and_rh_records": 4808,
-        "usable_weather_text_records": 2933,
+        "file_size_bytes": 1082196,
+        "parsed_records": 6000,
+        "usable_temp_records": 5984,
+        "usable_rh_records": 5984,
+        "usable_temp_and_rh_records": 5984,
+        "usable_weather_text_records": 3500,
         "usable_precip_records": 0,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-07-20T23:30",
-        "validation_notes": [
-          "Raw CSV has usable temperature and relative humidity records."
-        ]
-      }
-    },
-    {
-      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deer_lake.csv",
-      "status": "ok",
-      "records": 720,
-      "validation": {
-        "validation_status": "downloaded_and_usable",
-        "file_exists": true,
-        "file_size_bytes": 113593,
-        "parsed_records": 720,
-        "usable_temp_records": 551,
-        "usable_rh_records": 551,
-        "usable_temp_and_rh_records": 551,
-        "usable_weather_text_records": 274,
-        "usable_precip_records": 0,
-        "first_datetime": "2026-06-01T00:30",
-        "last_datetime": "2026-06-30T23:30",
+        "last_datetime": "2026-09-07T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -75,10 +54,10 @@
   ],
   "quality": {
     "status": "ok",
-    "record_count": 4824,
+    "record_count": 6000,
     "no_synthetic_fallback": true,
     "max_gap_fill_hours": 3,
-    "latest_valid_temperature_datetime": "2026-07-20T23:30",
+    "latest_valid_temperature_datetime": "2026-09-07T23:30",
     "raw_downloads": [
       {
         "status": "ok",
@@ -88,15 +67,15 @@
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 871083,
-          "parsed_records": 4824,
-          "usable_temp_records": 4808,
-          "usable_rh_records": 4808,
-          "usable_temp_and_rh_records": 4808,
-          "usable_weather_text_records": 2933,
+          "file_size_bytes": 1082196,
+          "parsed_records": 6000,
+          "usable_temp_records": 5984,
+          "usable_rh_records": 5984,
+          "usable_temp_and_rh_records": 5984,
+          "usable_weather_text_records": 3500,
           "usable_precip_records": 0,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-07-20T23:30",
+          "last_datetime": "2026-09-07T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
@@ -107,40 +86,19 @@
       {
         "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deerlake\\raw\\climate_hourly_NL_8401502_2026_P1H.csv",
         "status": "ok",
-        "records": 4824,
+        "records": 6000,
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 871083,
-          "parsed_records": 4824,
-          "usable_temp_records": 4808,
-          "usable_rh_records": 4808,
-          "usable_temp_and_rh_records": 4808,
-          "usable_weather_text_records": 2933,
+          "file_size_bytes": 1082196,
+          "parsed_records": 6000,
+          "usable_temp_records": 5984,
+          "usable_rh_records": 5984,
+          "usable_temp_and_rh_records": 5984,
+          "usable_weather_text_records": 3500,
           "usable_precip_records": 0,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-07-20T23:30",
-          "validation_notes": [
-            "Raw CSV has usable temperature and relative humidity records."
-          ]
-        }
-      },
-      {
-        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\deer_lake.csv",
-        "status": "ok",
-        "records": 720,
-        "validation": {
-          "validation_status": "downloaded_and_usable",
-          "file_exists": true,
-          "file_size_bytes": 113593,
-          "parsed_records": 720,
-          "usable_temp_records": 551,
-          "usable_rh_records": 551,
-          "usable_temp_and_rh_records": 551,
-          "usable_weather_text_records": 274,
-          "usable_precip_records": 0,
-          "first_datetime": "2026-06-01T00:30",
-          "last_datetime": "2026-06-30T23:30",
+          "last_datetime": "2026-09-07T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]

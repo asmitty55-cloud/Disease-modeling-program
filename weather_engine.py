@@ -1,7 +1,13 @@
 import csv
 import os
+import re
 import urllib.request
+import time
+import random
+from html import unescape
+from urllib.error import URLError, HTTPError
 from datetime import datetime, timedelta
+from urllib.parse import urlencode
 
 from config.settings import (
     DATAMART_HOURLY_BASE,
@@ -406,6 +412,268 @@ def build_datamart_url(station, year):
     return f"{DATAMART_HOURLY_BASE}/{province}/{filename}"
 
 
+def normalize_archive_text(value):
+    if value is None:
+        return ""
+
+    text = unescape(str(value)).replace("&nbsp;", " ").replace("\xa0", " ")
+    text = re.sub(r"<.*?>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def clean_archive_numeric(value):
+    text = normalize_archive_text(value)
+    if not text or text.lower() in {"na", "n/a", "--", "—", "missing"}:
+        return ""
+
+    text = text.replace(",", "")
+    if text.lower().endswith("mm"):
+        text = text[:-2].strip()
+    if text.lower().endswith("%"):
+        text = text[:-1].strip()
+    if text.lower().endswith("c"):
+        text = text[:-1].strip()
+
+    try:
+        return str(float(text))
+    except ValueError:
+        return text
+
+
+def build_climate_archive_url(station, year, month=None, day=None):
+    province = station.get("province") or station.get("prov") or "NL"
+    climate_id = station.get("climate_id", "")
+    station_name = station.get("name", "") or station.get("id", "")
+
+    if not climate_id:
+        return None
+
+    now = datetime.now()
+    target_year = int(year)
+    target_month = int(month) if month is not None else now.month
+    target_day = int(day) if day is not None else min(now.day, 1)
+
+    if target_month < 1 or target_month > 12:
+        target_month = now.month
+    if target_day < 1 or target_day > 31:
+        target_day = 1
+
+    params = {
+        "searchType": "stnName",
+        "optLimit": "yearRange",
+        "StartYear": "1840",
+        "EndYear": str(target_year),
+        "Line": "1",
+        "searchMethod": "contains",
+        "Month": str(target_month),
+        "Day": str(target_day),
+        "txtStationName": station_name,
+        "timeframe": "1",
+        "Year": str(target_year),
+        "climate_id": climate_id,
+        "Prov": province,
+    }
+
+    return "https://climate.weather.gc.ca/climate_data/hourly_data_e.html?" + urlencode(params)
+
+
+def days_in_month(year, month):
+    if month == 12:
+        next_month = datetime(year + 1, 1, 1)
+    else:
+        next_month = datetime(year, month + 1, 1)
+
+    return (next_month - datetime(year, month, 1)).days
+
+
+def parse_climate_archive_hourly_html(html, station, year=None, month=None, day=None):
+    rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", html, flags=re.I | re.S)
+    if not rows:
+        return []
+
+    header_idx = None
+    for idx, row_html in enumerate(rows):
+        cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row_html, flags=re.I | re.S)
+        labels = [normalize_archive_text(cell).lower() for cell in cells]
+        if any("time" in label for label in labels) and any("temp" in label for label in labels):
+            header_idx = idx
+            break
+
+    if header_idx is None:
+        return []
+
+    station_name = station.get("name") or station.get("id") or ""
+    climate_id = station.get("climate_id", "")
+    target_year = int(year) if year is not None else datetime.now().year
+    target_month = int(month) if month is not None else datetime.now().month
+    target_day = int(day) if day is not None else datetime.now().day
+
+    parsed_rows = []
+    for row_html in rows[header_idx + 1:]:
+        cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row_html, flags=re.I | re.S)
+        if not cells:
+            continue
+
+        values = [normalize_archive_text(cell) for cell in cells]
+        if len(values) < 12:
+            continue
+
+        time_text = values[0]
+        if not re.fullmatch(r"\d{1,2}:\d{2}", time_text):
+            continue
+
+        date_value = f"{target_year:04d}-{target_month:02d}-{target_day:02d}"
+        dt_value = f"{date_value} {time_text}"
+
+        temperature = clean_archive_numeric(values[1])
+        dew_point = clean_archive_numeric(values[2])
+        rh_value = clean_archive_numeric(values[3])
+        precip_value = clean_archive_numeric(values[4])
+        wind_value = clean_archive_numeric(values[6])
+        weather_value = values[11] if len(values) > 11 else ""
+        weather_text = "" if not weather_value or weather_value.lower().startswith("legend") else weather_value
+
+        row = {
+            "Date/Time (LST)": dt_value,
+            "Station Name": station_name,
+            "Climate ID": climate_id,
+            "Temp (°C)": temperature,
+            "Dew Point Temp (°C)": dew_point,
+            "Rel Hum (%)": rh_value,
+            "Precip. Amount (mm)": precip_value,
+            "Wind Spd (km/h)": wind_value,
+            "Weather": weather_text,
+        }
+
+        parsed_rows.append(row)
+
+        if len(parsed_rows) >= 24:
+            break
+
+    return parsed_rows
+
+
+def write_climate_archive_csv(rows, output_path):
+    fieldnames = [
+        "Date/Time (LST)",
+        "Station Name",
+        "Climate ID",
+        "Temp (°C)",
+        "Dew Point Temp (°C)",
+        "Rel Hum (%)",
+        "Precip. Amount (mm)",
+        "Wind Spd (km/h)",
+        "Weather",
+    ]
+
+    output_dir = os.path.dirname(output_path)
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+
+    with open(output_path, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+
+    return output_path
+
+
+def download_climate_archive_hourly(station, year, output_path):
+    url = build_climate_archive_url(station, year)
+    if not url:
+        return {
+            "status": "no_climate_id",
+            "year": year,
+            "url": None,
+            "path": output_path,
+            "validation": {
+                "validation_status": "no_climate_id",
+                "parsed_records": 0,
+                "usable_temp_records": 0,
+                "usable_rh_records": 0
+            }
+        }
+
+    now = datetime.now()
+    target_year = int(year)
+    months_to_fetch = list(range(1, 13 if target_year != now.year else now.month + 1))
+
+    month_counts = {}
+    merged_rows = {}
+    months_retrieved = []
+    representative_url = None
+
+    logger.info("Climate Archive fallback for station=%s year=%s months=%s", station.get("id", DEFAULT_STATION), year, months_to_fetch)
+
+    for month in months_to_fetch:
+        month_rows = []
+        max_day = days_in_month(target_year, month)
+        if target_year == now.year and month == now.month:
+            max_day = min(max_day, now.day)
+
+        for day in range(1, max_day + 1):
+            daily_url = build_climate_archive_url(station, target_year, month=month, day=day)
+            if representative_url is None:
+                representative_url = daily_url
+
+            try:
+                request = urllib.request.Request(daily_url, headers={"User-Agent": "Ag-DSS-Weather-Engine/1.0"})
+                with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                    html = response.read().decode("utf-8", errors="replace")
+            except Exception as exc:
+                logger.warning("Climate Archive fetch failed for station=%s year=%s month=%s day=%s: %s", station.get("id", DEFAULT_STATION), target_year, month, day, exc)
+                continue
+
+            rows = parse_climate_archive_hourly_html(html, station, year=target_year, month=month, day=day)
+            if not rows:
+                continue
+
+            month_rows.extend(rows)
+            for row in rows:
+                merged_rows[row["Date/Time (LST)"]] = row
+
+        if month_rows:
+            months_retrieved.append(month)
+            month_counts[month] = len(month_rows)
+
+    ordered_rows = sorted(merged_rows.values(), key=lambda row: row["Date/Time (LST)"])
+
+    if not ordered_rows:
+        validation = validate_raw_csv(output_path)
+        return {
+            "status": "download_failed",
+            "year": year,
+            "url": representative_url or url,
+            "path": output_path,
+            "months_retrieved": months_retrieved,
+            "record_counts_per_month": month_counts,
+            "merged_record_count": 0,
+            "first_timestamp": None,
+            "last_timestamp": None,
+            "error": "Climate Archive monthly page aggregation did not contain parseable hourly table rows.",
+            "validation": validation
+        }
+
+    write_climate_archive_csv(ordered_rows, output_path)
+    validation = validate_raw_csv(output_path)
+    status = "ok" if validation.get("validation_status") == "downloaded_and_usable" else validation.get("validation_status", "unknown")
+
+    return {
+        "status": status,
+        "year": year,
+        "url": representative_url or url,
+        "path": output_path,
+        "months_retrieved": months_retrieved,
+        "record_counts_per_month": month_counts,
+        "merged_record_count": len(ordered_rows),
+        "first_timestamp": ordered_rows[0]["Date/Time (LST)"],
+        "last_timestamp": ordered_rows[-1]["Date/Time (LST)"],
+        "validation": validation
+    }
+
+
 def download_url_to_file(url, output_path):
     request = urllib.request.Request(
         url,
@@ -419,13 +687,42 @@ def download_url_to_file(url, output_path):
     if output_dir:
         os.makedirs(output_dir, exist_ok=True)
 
-    with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
-        content = response.read()
+    # Retry policy
+    max_attempts = 3
+    backoff_factor = 0.5
 
-    with open(output_path, "wb") as f:
-        f.write(content)
+    for attempt in range(1, max_attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+                content = response.read()
 
-    return output_path
+            with open(output_path, "wb") as f:
+                f.write(content)
+
+            return output_path
+
+        except HTTPError as e:
+            code = getattr(e, "code", None)
+            # Retry on server errors (5xx)
+            if code and 500 <= code < 600 and attempt < max_attempts:
+                delay = backoff_factor * (2 ** (attempt - 1))
+                jitter = delay * random.uniform(-0.2, 0.2)
+                sleep_for = max(0, delay + jitter)
+                logger.warning("HTTPError %s on attempt %s for %s, retrying after %.2fs", code, attempt, url, sleep_for)
+                time.sleep(sleep_for)
+                continue
+            raise
+
+        except (URLError, TimeoutError, OSError) as e:
+            # Transient network errors: retry
+            if attempt < max_attempts:
+                delay = backoff_factor * (2 ** (attempt - 1))
+                jitter = delay * random.uniform(-0.2, 0.2)
+                sleep_for = max(0, delay + jitter)
+                logger.warning("Network error on attempt %s for %s: %s; retrying after %.2fs", attempt, url, e, sleep_for)
+                time.sleep(sleep_for)
+                continue
+            raise
 
 
 def download_station_year(station, year):
@@ -472,6 +769,22 @@ def download_station_year(station, year):
             "year": year,
             "url": url,
             "path": output_path,
+            "validation": validation
+        }
+
+    except HTTPError as exc:
+        if getattr(exc, "code", None) == 404:
+            logger.warning("DataMart hourly URL returned 404 for station=%s year=%s; trying Climate Archive fallback.", station_id, year)
+            return download_climate_archive_hourly(station, year, output_path)
+
+        logger.exception("Weather download failed for station=%s year=%s", station_id, year)
+        validation = validate_raw_csv(output_path)
+        return {
+            "status": "download_failed",
+            "year": year,
+            "url": url,
+            "path": output_path,
+            "error": str(exc),
             "validation": validation
         }
 
@@ -550,10 +863,10 @@ def collect_raw_csv_paths(station):
             if name.lower().endswith(".csv"):
                 paths.append(os.path.join(raw_dir, name))
 
-    local_csv = find_station_csv(station)
-
-    if local_csv:
-        paths.append(local_csv)
+    if not paths:
+        local_csv = find_station_csv(station)
+        if local_csv:
+            paths.append(local_csv)
 
     seen = set()
     unique = []

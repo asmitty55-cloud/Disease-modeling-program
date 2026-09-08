@@ -8,6 +8,8 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from urllib.error import URLError, HTTPError
+import random
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -168,8 +170,32 @@ def http_get_text(url, timeout=REQUEST_TIMEOUT_SECONDS):
         }
     )
 
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return response.read().decode("utf-8", errors="replace")
+    max_attempts = 3
+    backoff_factor = 0.5
+
+    for attempt in range(1, max_attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.read().decode("utf-8", errors="replace")
+
+        except HTTPError as e:
+            code = getattr(e, "code", None)
+            if code and 500 <= code < 600 and attempt < max_attempts:
+                delay = backoff_factor * (2 ** (attempt - 1))
+                jitter = delay * random.uniform(-0.2, 0.2)
+                log(f"HTTPError {code} fetching {url} (attempt {attempt}), retrying after {delay + jitter:.2f}s")
+                time.sleep(max(0, delay + jitter))
+                continue
+            raise
+
+        except (URLError, TimeoutError, OSError) as e:
+            if attempt < max_attempts:
+                delay = backoff_factor * (2 ** (attempt - 1))
+                jitter = delay * random.uniform(-0.2, 0.2)
+                log(f"Network error fetching {url} (attempt {attempt}): {e}; retrying after {delay + jitter:.2f}s")
+                time.sleep(max(0, delay + jitter))
+                continue
+            raise
 
 
 def wms_url(params):

@@ -5,6 +5,8 @@ import os
 from datetime import datetime, date, timedelta
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
+import time
+import random
 
 DATA_DIR = "data"
 WEATHER_DIR = os.path.join(DATA_DIR, "weather")
@@ -202,17 +204,41 @@ def datamart_hourly_url(province, climate_id, year):
 
 def download_text(url, timeout=60):
     request = Request(url, headers={"User-Agent": "Disease-modeling-program/1.0"})
-    with urlopen(request, timeout=timeout) as response:
-        content = response.read()
-        # Try multiple encodings - ECCC sends CSV in latin-1, not UTF-8
-        encodings = ["utf-8-sig", "utf-8", "latin-1", "iso-8859-1", "windows-1252", "cp1252"]
-        for encoding in encodings:
-            try:
-                return content.decode(encoding)
-            except (UnicodeDecodeError, LookupError):
+
+    max_attempts = 3
+    backoff_factor = 0.5
+
+    for attempt in range(1, max_attempts + 1):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                content = response.read()
+
+            # Try multiple encodings - ECCC sends CSV in latin-1, not UTF-8
+            encodings = ["utf-8-sig", "utf-8", "latin-1", "iso-8859-1", "windows-1252", "cp1252"]
+            for encoding in encodings:
+                try:
+                    return content.decode(encoding)
+                except (UnicodeDecodeError, LookupError):
+                    continue
+            # Fallback to utf-8 with error replacement if all fail
+            return content.decode("utf-8", errors="replace")
+
+        except HTTPError as e:
+            code = getattr(e, "code", None)
+            if code and 500 <= code < 600 and attempt < max_attempts:
+                delay = backoff_factor * (2 ** (attempt - 1))
+                jitter = delay * random.uniform(-0.2, 0.2)
+                time.sleep(max(0, delay + jitter))
                 continue
-        # Fallback to utf-8 with error replacement if all fail
-        return content.decode("utf-8", errors="replace")
+            raise
+
+        except (URLError, TimeoutError, OSError) as e:
+            if attempt < max_attempts:
+                delay = backoff_factor * (2 ** (attempt - 1))
+                jitter = delay * random.uniform(-0.2, 0.2)
+                time.sleep(max(0, delay + jitter))
+                continue
+            raise
 
 
 def row_to_hourly_record(row, station_id):
@@ -364,7 +390,7 @@ def record_date_bounds(records):
     return min(dates), max(dates)
 
 
-def cache_has_complete_march1_coverage(payload, start_date):
+def cache_has_complete_march1_coverage(payload, start_date, as_of_date=None):
     if not payload:
         return False
 
@@ -372,11 +398,15 @@ def cache_has_complete_march1_coverage(payload, start_date):
     if not hourly:
         return False
 
-    first_date, _ = record_date_bounds(hourly)
-    if first_date is None:
+    first_date, last_date = record_date_bounds(hourly)
+    if first_date is None or last_date is None:
         return False
 
-    return first_date <= start_date
+    if as_of_date is None:
+        as_of_date = date.today()
+
+    freshness_cutoff = as_of_date - timedelta(days=7)
+    return first_date <= start_date and last_date >= freshness_cutoff
 
 
 def load_seasonal_weather_for_station(
@@ -433,7 +463,7 @@ def load_seasonal_weather_for_station(
     cached_payload = load_json(output_path, default=None)
 
     if cached_payload and cached_payload.get("hourly"):
-        if cache_has_complete_march1_coverage(cached_payload, start_date):
+        if cache_has_complete_march1_coverage(cached_payload, start_date, as_of_date=end_date):
             first_date, last_date = record_date_bounds(cached_payload.get("hourly", []))
             log(
                 f"  Seasonal weather cache found and complete for {station_id}: "

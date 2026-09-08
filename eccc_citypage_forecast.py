@@ -3,6 +3,9 @@ import json
 import os
 import re
 import urllib.request
+import time
+import random
+from urllib.error import URLError, HTTPError
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from html.parser import HTMLParser
@@ -35,8 +38,31 @@ def fetch_text(url):
         headers={"User-Agent": "Ag-DSS-Citypage-Forecast/1.0"}
     )
 
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return response.read().decode("utf-8", errors="replace")
+    max_attempts = 3
+    backoff_factor = 0.5
+
+    for attempt in range(1, max_attempts + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return response.read().decode("utf-8", errors="replace")
+
+        except HTTPError as e:
+            code = getattr(e, "code", None)
+            # Retry on 5xx
+            if code and 500 <= code < 600 and attempt < max_attempts:
+                delay = backoff_factor * (2 ** (attempt - 1))
+                jitter = delay * random.uniform(-0.2, 0.2)
+                time.sleep(max(0, delay + jitter))
+                continue
+            raise
+
+        except (URLError, TimeoutError, OSError):
+            if attempt < max_attempts:
+                delay = backoff_factor * (2 ** (attempt - 1))
+                jitter = delay * random.uniform(-0.2, 0.2)
+                time.sleep(max(0, delay + jitter))
+                continue
+            raise
 
 
 def list_links(url):
