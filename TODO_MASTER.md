@@ -61,3 +61,16 @@ Make the disease-modeling platform production-ready by tightening reliability, o
 - [ ] Document the runtime environment and expected data directories.
 - [ ] Review the current debug Flask configuration.
 - [ ] Add a production deployment README section.
+
+## Post-recovery updates (completed)
+- [x] Introduced bounded retry/backoff behavior for key download paths (tests verify retry logic). 
+- [x] Implemented Delia stale-cache recovery procedure and validated station rebuilds.
+- [x] Added Climate Archive fallback path and validation for monthly assembly.
+- [x] Removed stale local artifacts for affected stations and re-ran backend recovery steps.
+- [x] Added CI workflow and expanded automated tests under `tests/`.
+
+## New immediate next actions
+- [ ] Create representative fixtures for Climate Archive HTML variations and add parsing tests.
+- [ ] Add internal cache completeness checks (hourly-gap detection inside cached ranges).
+- [ ] Integrate coverage reporting into CI (pytest-cov) and publish badges.
+- [ ] Map remaining high-risk functions to concrete tests and schedule implementation.
