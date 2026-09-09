@@ -24,12 +24,12 @@
   "temporal_lookback_days": 7,
   "idw_power": 2,
   "target_diagnostics": {
-    "record_count": 6024,
-    "hour_map_count": 6024,
+    "record_count": 6048,
+    "hour_map_count": 6048,
     "parse_failures": 0,
-    "usable_temp_records": 6022,
+    "usable_temp_records": 6046,
     "first_hour": "2026-01-01T00",
-    "last_hour": "2026-09-08T23"
+    "last_hour": "2026-09-09T23"
   },
   "donor_station_ids_loaded_once": [
     "badger_aut",
@@ -39,22 +39,22 @@
   ],
   "donor_diagnostics": {
     "badger_aut": {
-      "record_count": 4872,
-      "hour_map_count": 4872,
+      "record_count": 6000,
+      "hour_map_count": 6000,
       "parse_failures": 0,
-      "usable_temp_records": 4872,
+      "usable_temp_records": 5981,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-07-22T23",
+      "last_hour": "2026-09-07T23",
       "matching_target_missing_hours": 2,
       "matching_target_missing_hours_with_temp": 2
     },
     "cormack_rcs": {
-      "record_count": 5760,
-      "hour_map_count": 5760,
+      "record_count": 6048,
+      "hour_map_count": 6048,
       "parse_failures": 0,
-      "usable_temp_records": 5755,
+      "usable_temp_records": 6043,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-08-28T23",
+      "last_hour": "2026-09-09T23",
       "matching_target_missing_hours": 2,
       "matching_target_missing_hours_with_temp": 2
     },
@@ -69,20 +69,20 @@
       "matching_target_missing_hours_with_temp": 2
     },
     "winterland_branch_hill": {
-      "record_count": 0,
-      "hour_map_count": 0,
+      "record_count": 6002,
+      "hour_map_count": 6002,
       "parse_failures": 0,
-      "usable_temp_records": 0,
-      "first_hour": null,
-      "last_hour": null,
-      "matching_target_missing_hours": 0,
-      "matching_target_missing_hours_with_temp": 0
+      "usable_temp_records": 6002,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-09-08T23",
+      "matching_target_missing_hours": 2,
+      "matching_target_missing_hours_with_temp": 2
     }
   },
   "examples": [
     {
       "datetime": "2026-04-13T09:30",
-      "filled_temp_c": 3.13,
+      "filled_temp_c": 3.05,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
@@ -94,12 +94,22 @@
           "adjusted_temp_c": 3.126,
           "source_datetime": "2026-04-13T09:30",
           "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "winterland_branch_hill",
+          "donor_name": "Winterland Branch Hill",
+          "distance_km": 187.514,
+          "raw_temp_c": 3.3,
+          "bias_c": -0.365,
+          "adjusted_temp_c": 2.935,
+          "source_datetime": "2026-04-13T09:00",
+          "method": "exact_hour_spatial"
         }
       ]
     },
     {
       "datetime": "2026-04-13T10:30",
-      "filled_temp_c": 4.03,
+      "filled_temp_c": 3.86,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
@@ -107,9 +117,19 @@
           "donor_name": "Badger (AUT)",
           "distance_km": 159.975,
           "raw_temp_c": 3.1,
-          "bias_c": 0.931,
-          "adjusted_temp_c": 4.031,
+          "bias_c": 0.93,
+          "adjusted_temp_c": 4.03,
           "source_datetime": "2026-04-13T10:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "winterland_branch_hill",
+          "donor_name": "Winterland Branch Hill",
+          "distance_km": 187.514,
+          "raw_temp_c": 4.0,
+          "bias_c": -0.374,
+          "adjusted_temp_c": 3.626,
+          "source_datetime": "2026-04-13T10:00",
           "method": "exact_hour_spatial"
         }
       ]

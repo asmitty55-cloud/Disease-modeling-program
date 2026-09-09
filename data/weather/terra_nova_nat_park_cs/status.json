@@ -1,10 +1,10 @@
 {
   "station_id": "terra_nova_nat_park_cs",
   "station_name": "Terra Nova Nat Park CS",
-  "last_update_attempt": "2026-09-08T11:58:08",
-  "latest_valid_temperature_datetime": "2026-09-08T23:30",
+  "last_update_attempt": "2026-09-09T09:15:20",
+  "latest_valid_temperature_datetime": "2026-09-09T23:30",
   "status": "warning",
-  "record_count": 6024,
+  "record_count": 6048,
   "raw_downloads": [
     {
       "status": "ok",
@@ -31,23 +31,23 @@
         "6": 720,
         "7": 744,
         "8": 744,
-        "9": 192
+        "9": 216
       },
-      "merged_record_count": 6024,
+      "merged_record_count": 6048,
       "first_timestamp": "2026-01-01 00:30",
-      "last_timestamp": "2026-09-08 23:30",
+      "last_timestamp": "2026-09-09 23:30",
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 444402,
-        "parsed_records": 6024,
-        "usable_temp_records": 6022,
-        "usable_rh_records": 6022,
-        "usable_temp_and_rh_records": 6022,
+        "file_size_bytes": 446134,
+        "parsed_records": 6048,
+        "usable_temp_records": 6046,
+        "usable_rh_records": 6046,
+        "usable_temp_and_rh_records": 6046,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 5235,
+        "usable_precip_records": 5259,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-09-08T23:30",
+        "last_datetime": "2026-09-09T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -58,19 +58,19 @@
     {
       "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\terra_nova_nat_park_cs\\raw\\climate_hourly_NL_8403851_2026_P1H.csv",
       "status": "ok",
-      "records": 6024,
+      "records": 6048,
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 444402,
-        "parsed_records": 6024,
-        "usable_temp_records": 6022,
-        "usable_rh_records": 6022,
-        "usable_temp_and_rh_records": 6022,
+        "file_size_bytes": 446134,
+        "parsed_records": 6048,
+        "usable_temp_records": 6046,
+        "usable_rh_records": 6046,
+        "usable_temp_and_rh_records": 6046,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 5235,
+        "usable_precip_records": 5259,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-09-08T23:30",
+        "last_datetime": "2026-09-09T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -79,10 +79,10 @@
   ],
   "quality": {
     "status": "ok",
-    "record_count": 6024,
+    "record_count": 6048,
     "no_synthetic_fallback": true,
     "max_gap_fill_hours": 3,
-    "latest_valid_temperature_datetime": "2026-09-08T23:30",
+    "latest_valid_temperature_datetime": "2026-09-09T23:30",
     "raw_downloads": [
       {
         "status": "ok",
@@ -109,23 +109,23 @@
           "6": 720,
           "7": 744,
           "8": 744,
-          "9": 192
+          "9": 216
         },
-        "merged_record_count": 6024,
+        "merged_record_count": 6048,
         "first_timestamp": "2026-01-01 00:30",
-        "last_timestamp": "2026-09-08 23:30",
+        "last_timestamp": "2026-09-09 23:30",
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 444402,
-          "parsed_records": 6024,
-          "usable_temp_records": 6022,
-          "usable_rh_records": 6022,
-          "usable_temp_and_rh_records": 6022,
+          "file_size_bytes": 446134,
+          "parsed_records": 6048,
+          "usable_temp_records": 6046,
+          "usable_rh_records": 6046,
+          "usable_temp_and_rh_records": 6046,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 5235,
+          "usable_precip_records": 5259,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-09-08T23:30",
+          "last_datetime": "2026-09-09T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
@@ -136,19 +136,19 @@
       {
         "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\terra_nova_nat_park_cs\\raw\\climate_hourly_NL_8403851_2026_P1H.csv",
         "status": "ok",
-        "records": 6024,
+        "records": 6048,
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 444402,
-          "parsed_records": 6024,
-          "usable_temp_records": 6022,
-          "usable_rh_records": 6022,
-          "usable_temp_and_rh_records": 6022,
+          "file_size_bytes": 446134,
+          "parsed_records": 6048,
+          "usable_temp_records": 6046,
+          "usable_rh_records": 6046,
+          "usable_temp_and_rh_records": 6046,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 5235,
+          "usable_precip_records": 5259,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-09-08T23:30",
+          "last_datetime": "2026-09-09T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]

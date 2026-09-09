@@ -1,10 +1,10 @@
 {
   "station_id": "badger_aut",
   "station_name": "Badger (AUT)",
-  "last_update_attempt": "2026-07-23T15:01:48",
-  "latest_valid_temperature_datetime": "2026-07-22T23:30",
-  "status": "ok",
-  "record_count": 4872,
+  "last_update_attempt": "2026-09-09T09:12:04",
+  "latest_valid_temperature_datetime": "2026-09-07T23:30",
+  "status": "warning",
+  "record_count": 6000,
   "raw_downloads": [
     {
       "status": "ok",
@@ -14,15 +14,15 @@
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 857573,
-        "parsed_records": 4872,
-        "usable_temp_records": 4872,
-        "usable_rh_records": 4872,
-        "usable_temp_and_rh_records": 4872,
+        "file_size_bytes": 1053277,
+        "parsed_records": 6000,
+        "usable_temp_records": 5981,
+        "usable_rh_records": 5805,
+        "usable_temp_and_rh_records": 5805,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 4872,
+        "usable_precip_records": 5981,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-07-22T23:30",
+        "last_datetime": "2026-09-07T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -33,40 +33,19 @@
     {
       "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
       "status": "ok",
-      "records": 4872,
+      "records": 6000,
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 857573,
-        "parsed_records": 4872,
-        "usable_temp_records": 4872,
-        "usable_rh_records": 4872,
-        "usable_temp_and_rh_records": 4872,
+        "file_size_bytes": 1053277,
+        "parsed_records": 6000,
+        "usable_temp_records": 5981,
+        "usable_rh_records": 5805,
+        "usable_temp_and_rh_records": 5805,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 4872,
+        "usable_precip_records": 5981,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-07-22T23:30",
-        "validation_notes": [
-          "Raw CSV has usable temperature and relative humidity records."
-        ]
-      }
-    },
-    {
-      "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw.csv",
-      "status": "ok",
-      "records": 720,
-      "validation": {
-        "validation_status": "downloaded_and_usable",
-        "file_exists": true,
-        "file_size_bytes": 115944,
-        "parsed_records": 720,
-        "usable_temp_records": 600,
-        "usable_rh_records": 600,
-        "usable_temp_and_rh_records": 600,
-        "usable_weather_text_records": 0,
-        "usable_precip_records": 600,
-        "first_datetime": "2026-06-01T00:30",
-        "last_datetime": "2026-06-30T23:30",
+        "last_datetime": "2026-09-07T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -75,10 +54,10 @@
   ],
   "quality": {
     "status": "ok",
-    "record_count": 4872,
+    "record_count": 6000,
     "no_synthetic_fallback": true,
     "max_gap_fill_hours": 3,
-    "latest_valid_temperature_datetime": "2026-07-22T23:30",
+    "latest_valid_temperature_datetime": "2026-09-07T23:30",
     "raw_downloads": [
       {
         "status": "ok",
@@ -88,15 +67,15 @@
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 857573,
-          "parsed_records": 4872,
-          "usable_temp_records": 4872,
-          "usable_rh_records": 4872,
-          "usable_temp_and_rh_records": 4872,
+          "file_size_bytes": 1053277,
+          "parsed_records": 6000,
+          "usable_temp_records": 5981,
+          "usable_rh_records": 5805,
+          "usable_temp_and_rh_records": 5805,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 4872,
+          "usable_precip_records": 5981,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-07-22T23:30",
+          "last_datetime": "2026-09-07T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
@@ -107,54 +86,68 @@
       {
         "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw\\climate_hourly_NL_8400301_2026_P1H.csv",
         "status": "ok",
-        "records": 4872,
+        "records": 6000,
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 857573,
-          "parsed_records": 4872,
-          "usable_temp_records": 4872,
-          "usable_rh_records": 4872,
-          "usable_temp_and_rh_records": 4872,
+          "file_size_bytes": 1053277,
+          "parsed_records": 6000,
+          "usable_temp_records": 5981,
+          "usable_rh_records": 5805,
+          "usable_temp_and_rh_records": 5805,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 4872,
+          "usable_precip_records": 5981,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-07-22T23:30",
-          "validation_notes": [
-            "Raw CSV has usable temperature and relative humidity records."
-          ]
-        }
-      },
-      {
-        "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\badger_aut\\raw.csv",
-        "status": "ok",
-        "records": 720,
-        "validation": {
-          "validation_status": "downloaded_and_usable",
-          "file_exists": true,
-          "file_size_bytes": 115944,
-          "parsed_records": 720,
-          "usable_temp_records": 600,
-          "usable_rh_records": 600,
-          "usable_temp_and_rh_records": 600,
-          "usable_weather_text_records": 0,
-          "usable_precip_records": 600,
-          "first_datetime": "2026-06-01T00:30",
-          "last_datetime": "2026-06-30T23:30",
+          "last_datetime": "2026-09-07T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
         }
       }
     ],
-    "long_essential_data_gaps": [],
+    "long_essential_data_gaps": [
+      {
+        "start": "2026-07-27T12:30",
+        "end": "2026-07-28T00:30",
+        "hours": 13
+      },
+      {
+        "start": "2026-07-28T06:30",
+        "end": "2026-07-28T11:30",
+        "hours": 6
+      },
+      {
+        "start": "2026-08-15T08:30",
+        "end": "2026-08-15T13:30",
+        "hours": 6
+      },
+      {
+        "start": "2026-08-24T11:30",
+        "end": "2026-08-24T17:30",
+        "hours": 7
+      },
+      {
+        "start": "2026-08-25T01:30",
+        "end": "2026-08-25T18:30",
+        "hours": 18
+      },
+      {
+        "start": "2026-09-02T13:30",
+        "end": "2026-09-07T23:30",
+        "hours": 131
+      }
+    ],
     "filled_hours": 0,
     "missing_timestamp_hours": 0,
     "longest_timestamp_gap_hours": 0,
     "long_timestamp_gaps": [],
-    "notes": [],
-    "missing_temp_rows": 0,
-    "missing_rh_rows": 0,
-    "missing_temp_and_rh_rows": 0
+    "notes": [
+      "One or more long essential-data gaps were detected. These are not filled.",
+      "19 row(s) are missing temperature.",
+      "195 row(s) are missing relative humidity."
+    ],
+    "missing_temp_rows": 19,
+    "missing_rh_rows": 195,
+    "missing_temp_and_rh_rows": 19
   }
 }

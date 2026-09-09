@@ -1,7 +1,7 @@
 {
   "station_id": "deerlake",
   "station_name": "Deer Lake A",
-  "last_update_attempt": "2026-09-08T11:31:35",
+  "last_update_attempt": "2026-09-09T09:13:49",
   "latest_valid_temperature_datetime": "2026-09-07T23:30",
   "status": "warning",
   "record_count": 6000,

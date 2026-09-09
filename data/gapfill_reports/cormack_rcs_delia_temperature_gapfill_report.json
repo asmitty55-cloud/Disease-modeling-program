@@ -24,12 +24,12 @@
   "temporal_lookback_days": 7,
   "idw_power": 2,
   "target_diagnostics": {
-    "record_count": 5712,
-    "hour_map_count": 5712,
+    "record_count": 6024,
+    "hour_map_count": 6024,
     "parse_failures": 0,
-    "usable_temp_records": 5696,
+    "usable_temp_records": 6008,
     "first_hour": "2026-01-01T00",
-    "last_hour": "2026-08-26T23"
+    "last_hour": "2026-09-08T23"
   },
   "donor_station_ids_loaded_once": [
     "badger_aut",
@@ -39,49 +39,49 @@
   ],
   "donor_diagnostics": {
     "badger_aut": {
-      "record_count": 4872,
-      "hour_map_count": 4872,
+      "record_count": 6000,
+      "hour_map_count": 6000,
       "parse_failures": 0,
-      "usable_temp_records": 4872,
+      "usable_temp_records": 5981,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-07-22T23",
+      "last_hour": "2026-09-07T23",
       "matching_target_missing_hours": 16,
       "matching_target_missing_hours_with_temp": 16
     },
     "deerlake": {
-      "record_count": 5712,
-      "hour_map_count": 5712,
+      "record_count": 6000,
+      "hour_map_count": 6000,
       "parse_failures": 0,
-      "usable_temp_records": 5696,
+      "usable_temp_records": 5984,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-08-26T23",
+      "last_hour": "2026-09-07T23",
       "matching_target_missing_hours": 16,
       "matching_target_missing_hours_with_temp": 0
     },
     "terra_nova_nat_park_cs": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 6024,
+      "hour_map_count": 6024,
       "parse_failures": 0,
-      "usable_temp_records": 600,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 4,
-      "matching_target_missing_hours_with_temp": 1
+      "usable_temp_records": 6022,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-09-08T23",
+      "matching_target_missing_hours": 16,
+      "matching_target_missing_hours_with_temp": 16
     },
     "winterland_branch_hill": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 6002,
+      "hour_map_count": 6002,
       "parse_failures": 0,
-      "usable_temp_records": 600,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 4,
-      "matching_target_missing_hours_with_temp": 1
+      "usable_temp_records": 6002,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-09-08T23",
+      "matching_target_missing_hours": 16,
+      "matching_target_missing_hours_with_temp": 16
     }
   },
   "examples": [
     {
-      "datetime": "2026-01-17T12:30",
+      "datetime": "2026-01-17T12:00:00",
       "filled_temp_c": -5.92,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "datetime": "2026-01-24T23:30",
+      "datetime": "2026-01-24T23:00:00",
       "filled_temp_c": -15.21,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "datetime": "2026-01-25T02:30",
+      "datetime": "2026-01-25T02:00:00",
       "filled_temp_c": -17.02,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -132,7 +132,7 @@
       ]
     },
     {
-      "datetime": "2026-02-08T09:30",
+      "datetime": "2026-02-08T09:00:00",
       "filled_temp_c": -5.96,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "datetime": "2026-02-08T18:30",
+      "datetime": "2026-02-08T18:00:00",
       "filled_temp_c": -4.83,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "datetime": "2026-03-05T16:30",
+      "datetime": "2026-03-05T16:00:00",
       "filled_temp_c": -12.23,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -183,7 +183,7 @@
       ]
     },
     {
-      "datetime": "2026-04-05T08:30",
+      "datetime": "2026-04-05T08:00:00",
       "filled_temp_c": -6.28,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "datetime": "2026-05-03T23:30",
+      "datetime": "2026-05-03T23:00:00",
       "filled_temp_c": 7.01,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "datetime": "2026-05-16T14:30",
+      "datetime": "2026-05-16T14:00:00",
       "filled_temp_c": 6.82,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -234,7 +234,7 @@
       ]
     },
     {
-      "datetime": "2026-05-23T05:30",
+      "datetime": "2026-05-23T05:00:00",
       "filled_temp_c": 4.16,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "datetime": "2026-05-24T07:30",
+      "datetime": "2026-05-24T07:00:00",
       "filled_temp_c": 8.28,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "datetime": "2026-06-17T20:30",
+      "datetime": "2026-06-17T20:00:00",
       "filled_temp_c": 10.82,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "datetime": "2026-06-29T10:30",
+      "datetime": "2026-06-29T10:00:00",
       "filled_temp_c": 23.73,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "datetime": "2026-06-29T11:30",
+      "datetime": "2026-06-29T11:00:00",
       "filled_temp_c": 25.11,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "datetime": "2026-06-30T15:30",
+      "datetime": "2026-06-30T15:00:00",
       "filled_temp_c": 25.04,
       "method": "exact_hour_spatial_idw",
       "candidates": [
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "datetime": "2026-07-04T06:30",
+      "datetime": "2026-07-04T06:00:00",
       "filled_temp_c": 17.85,
       "method": "exact_hour_spatial_idw",
       "candidates": [

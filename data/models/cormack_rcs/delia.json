@@ -9,12 +9,12 @@
   "season_start_rule": "March 1",
   "season_start_date": "2026-03-01",
   "first_weather_date_used": "2026-03-01",
-  "latest_weather_date": "2026-08-26",
+  "latest_weather_date": "2026-09-08",
   "seasonal_weather_coverage_complete": true,
   "base_temp_c": 4.0,
-  "current_cumulative_dd": 1162.901,
-  "current_cumulative_dd_base4c": 1162.901,
-  "current_cumulative_dd_base43f": 922.665,
+  "current_cumulative_dd": 1315.784,
+  "current_cumulative_dd_base4c": 1315.784,
+  "current_cumulative_dd_base43f": 1048.104,
   "spring_emergence_status": {
     "stage": "post main spring emergence",
     "activity": "most spring adult emergence completed",
@@ -35,7 +35,7 @@
       "label": "2nd generation peak / egg laying",
       "short_label": "Gen 2 peak"
     },
-    "next_generation_dd_remaining": 553.3
+    "next_generation_dd_remaining": 427.9
   },
   "threshold_reference_lines": [
     {
@@ -129,7 +129,7 @@
     }
   ],
   "threshold_reference_note": "Reference lines show approximate Delia radicum/cabbage root maggot adult emergence thresholds in degree-days. They are displayed for timing interpretation and should be used with field scouting.",
-  "advisory": "Cabbage root maggot / Delia radicum seasonal DD from March 1: 1162.9 DD base 4\u00b0C for spring emergence timing, and 922.7 DD base 43\u00b0F for generation-stage timing. Spring emergence stage: post main spring emergence. Generation stage: after Gen 1 adults; before Gen 2 peak. Use with field scouting, traps, crop stage, and confirmed observations.",
+  "advisory": "Cabbage root maggot / Delia radicum seasonal DD from March 1: 1315.8 DD base 4\u00b0C for spring emergence timing, and 1048.1 DD base 43\u00b0F for generation-stage timing. Spring emergence stage: post main spring emergence. Generation stage: after Gen 1 adults; before Gen 2 peak. Use with field scouting, traps, crop stage, and confirmed observations.",
   "timeline": [
     {
       "date": "2026-03-01",
@@ -5162,16 +5162,380 @@
       },
       "next_generation_dd_remaining": 553.3,
       "type": "observed"
+    },
+    {
+      "date": "2026-08-27",
+      "daily_dd_base4c": 17.438,
+      "daily_dd_base43f": 15.326,
+      "daily_dd": 17.438,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1180.339,
+      "cumulative_dd_base43f": 937.991,
+      "cumulative_dd": 1180.339,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 538.0,
+      "type": "observed"
+    },
+    {
+      "date": "2026-08-28",
+      "daily_dd_base4c": 16.346,
+      "daily_dd_base43f": 14.235,
+      "daily_dd": 16.346,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1196.685,
+      "cumulative_dd_base43f": 952.226,
+      "cumulative_dd": 1196.685,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 523.8,
+      "type": "observed"
+    },
+    {
+      "date": "2026-08-29",
+      "daily_dd_base4c": 15.683,
+      "daily_dd_base43f": 13.572,
+      "daily_dd": 15.683,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1212.368,
+      "cumulative_dd_base43f": 965.798,
+      "cumulative_dd": 1212.368,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 510.2,
+      "type": "observed"
+    },
+    {
+      "date": "2026-08-30",
+      "daily_dd_base4c": 14.075,
+      "daily_dd_base43f": 11.964,
+      "daily_dd": 14.075,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1226.443,
+      "cumulative_dd_base43f": 977.762,
+      "cumulative_dd": 1226.443,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 498.2,
+      "type": "observed"
+    },
+    {
+      "date": "2026-08-31",
+      "daily_dd_base4c": 12.475,
+      "daily_dd_base43f": 10.364,
+      "daily_dd": 12.475,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1238.918,
+      "cumulative_dd_base43f": 988.126,
+      "cumulative_dd": 1238.918,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 487.9,
+      "type": "observed"
+    },
+    {
+      "date": "2026-09-01",
+      "daily_dd_base4c": 8.154,
+      "daily_dd_base43f": 6.043,
+      "daily_dd": 8.154,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1247.072,
+      "cumulative_dd_base43f": 994.169,
+      "cumulative_dd": 1247.072,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 481.8,
+      "type": "observed"
+    },
+    {
+      "date": "2026-09-02",
+      "daily_dd_base4c": 7.271,
+      "daily_dd_base43f": 5.16,
+      "daily_dd": 7.271,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1254.343,
+      "cumulative_dd_base43f": 999.329,
+      "cumulative_dd": 1254.343,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 476.7,
+      "type": "observed"
+    },
+    {
+      "date": "2026-09-03",
+      "daily_dd_base4c": 9.758,
+      "daily_dd_base43f": 7.647,
+      "daily_dd": 9.758,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1264.101,
+      "cumulative_dd_base43f": 1006.976,
+      "cumulative_dd": 1264.101,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 469.0,
+      "type": "observed"
+    },
+    {
+      "date": "2026-09-04",
+      "daily_dd_base4c": 12.062,
+      "daily_dd_base43f": 9.951,
+      "daily_dd": 12.062,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1276.163,
+      "cumulative_dd_base43f": 1016.927,
+      "cumulative_dd": 1276.163,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 459.1,
+      "type": "observed"
+    },
+    {
+      "date": "2026-09-05",
+      "daily_dd_base4c": 9.829,
+      "daily_dd_base43f": 7.718,
+      "daily_dd": 9.829,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1285.992,
+      "cumulative_dd_base43f": 1024.645,
+      "cumulative_dd": 1285.992,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 451.4,
+      "type": "observed"
+    },
+    {
+      "date": "2026-09-06",
+      "daily_dd_base4c": 8.6,
+      "daily_dd_base43f": 6.489,
+      "daily_dd": 8.6,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1294.592,
+      "cumulative_dd_base43f": 1031.134,
+      "cumulative_dd": 1294.592,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 444.9,
+      "type": "observed"
+    },
+    {
+      "date": "2026-09-07",
+      "daily_dd_base4c": 10.596,
+      "daily_dd_base43f": 8.485,
+      "daily_dd": 10.596,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1305.188,
+      "cumulative_dd_base43f": 1039.619,
+      "cumulative_dd": 1305.188,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 436.4,
+      "type": "observed"
+    },
+    {
+      "date": "2026-09-08",
+      "daily_dd_base4c": 10.596,
+      "daily_dd_base43f": 8.485,
+      "daily_dd": 10.596,
+      "temperature_observation_count": 24,
+      "missing_temperature_count": 0,
+      "filled_temperature_count": 0,
+      "backfilled_temperature_count": 0,
+      "gapfill_method_tally": {},
+      "cumulative_dd_base4c": 1315.784,
+      "cumulative_dd_base43f": 1048.104,
+      "cumulative_dd": 1315.784,
+      "has_backfilled_temperature": false,
+      "stage": "post main spring emergence",
+      "activity": "most spring adult emergence completed",
+      "risk": "declining_spring_flight",
+      "generation_stage": "after Gen 1 adults; before Gen 2 peak",
+      "current_generation": 1,
+      "next_generation_event": {
+        "dd": 1476,
+        "generation": 2,
+        "label": "2nd generation peak / egg laying",
+        "short_label": "Gen 2 peak"
+      },
+      "next_generation_dd_remaining": 427.9,
+      "type": "observed"
     }
   ],
   "data_quality": {
     "status": "ok",
     "season_start_date": "2026-03-01",
     "first_weather_date_used": "2026-03-01",
-    "latest_weather_date": "2026-08-26",
+    "latest_weather_date": "2026-09-08",
     "seasonal_weather_coverage_complete": true,
-    "seasonal_hourly_records": 4296,
-    "usable_temperature_records": 4296,
+    "seasonal_hourly_records": 4608,
+    "usable_temperature_records": 4608,
     "missing_temperature_records": 0,
     "backfilled_temperature_records": 11,
     "temperature_gapfill_method_tally": {
@@ -5203,7 +5567,8 @@
         "Current weather records are merged by normalized hour key as fallback/refresh records.",
         "Seasonal ECCC records are preferred over overlapping current records.",
         "Temperature gapfill is applied later by network_gapfill.py.",
-        "If coverage_complete_from_march_1 is false, Delia seasonal DD remains incomplete."
+        "If coverage_complete_from_march_1 is false, Delia seasonal DD remains incomplete.",
+        "Merged stale cached seasonal records with newer current weather fallback."
       ]
     },
     "temperature_gapfill": {
@@ -5232,12 +5597,12 @@
       "temporal_lookback_days": 7,
       "idw_power": 2,
       "target_diagnostics": {
-        "record_count": 5712,
-        "hour_map_count": 5712,
+        "record_count": 6024,
+        "hour_map_count": 6024,
         "parse_failures": 0,
-        "usable_temp_records": 5696,
+        "usable_temp_records": 6008,
         "first_hour": "2026-01-01T00",
-        "last_hour": "2026-08-26T23"
+        "last_hour": "2026-09-08T23"
       },
       "donor_station_ids_loaded_once": [
         "badger_aut",
@@ -5247,49 +5612,49 @@
       ],
       "donor_diagnostics": {
         "badger_aut": {
-          "record_count": 4872,
-          "hour_map_count": 4872,
+          "record_count": 6000,
+          "hour_map_count": 6000,
           "parse_failures": 0,
-          "usable_temp_records": 4872,
+          "usable_temp_records": 5981,
           "first_hour": "2026-01-01T00",
-          "last_hour": "2026-07-22T23",
+          "last_hour": "2026-09-07T23",
           "matching_target_missing_hours": 16,
           "matching_target_missing_hours_with_temp": 16
         },
         "deerlake": {
-          "record_count": 5712,
-          "hour_map_count": 5712,
+          "record_count": 6000,
+          "hour_map_count": 6000,
           "parse_failures": 0,
-          "usable_temp_records": 5696,
+          "usable_temp_records": 5984,
           "first_hour": "2026-01-01T00",
-          "last_hour": "2026-08-26T23",
+          "last_hour": "2026-09-07T23",
           "matching_target_missing_hours": 16,
           "matching_target_missing_hours_with_temp": 0
         },
         "terra_nova_nat_park_cs": {
-          "record_count": 720,
-          "hour_map_count": 720,
+          "record_count": 6024,
+          "hour_map_count": 6024,
           "parse_failures": 0,
-          "usable_temp_records": 600,
-          "first_hour": "2026-06-01T00",
-          "last_hour": "2026-06-30T23",
-          "matching_target_missing_hours": 4,
-          "matching_target_missing_hours_with_temp": 1
+          "usable_temp_records": 6022,
+          "first_hour": "2026-01-01T00",
+          "last_hour": "2026-09-08T23",
+          "matching_target_missing_hours": 16,
+          "matching_target_missing_hours_with_temp": 16
         },
         "winterland_branch_hill": {
-          "record_count": 720,
-          "hour_map_count": 720,
+          "record_count": 6002,
+          "hour_map_count": 6002,
           "parse_failures": 0,
-          "usable_temp_records": 600,
-          "first_hour": "2026-06-01T00",
-          "last_hour": "2026-06-30T23",
-          "matching_target_missing_hours": 4,
-          "matching_target_missing_hours_with_temp": 1
+          "usable_temp_records": 6002,
+          "first_hour": "2026-01-01T00",
+          "last_hour": "2026-09-08T23",
+          "matching_target_missing_hours": 16,
+          "matching_target_missing_hours_with_temp": 16
         }
       },
       "examples": [
         {
-          "datetime": "2026-01-17T12:30",
+          "datetime": "2026-01-17T12:00:00",
           "filled_temp_c": -5.92,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5306,7 +5671,7 @@
           ]
         },
         {
-          "datetime": "2026-01-24T23:30",
+          "datetime": "2026-01-24T23:00:00",
           "filled_temp_c": -15.21,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5323,7 +5688,7 @@
           ]
         },
         {
-          "datetime": "2026-01-25T02:30",
+          "datetime": "2026-01-25T02:00:00",
           "filled_temp_c": -17.02,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5340,7 +5705,7 @@
           ]
         },
         {
-          "datetime": "2026-02-08T09:30",
+          "datetime": "2026-02-08T09:00:00",
           "filled_temp_c": -5.96,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5357,7 +5722,7 @@
           ]
         },
         {
-          "datetime": "2026-02-08T18:30",
+          "datetime": "2026-02-08T18:00:00",
           "filled_temp_c": -4.83,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5374,7 +5739,7 @@
           ]
         },
         {
-          "datetime": "2026-03-05T16:30",
+          "datetime": "2026-03-05T16:00:00",
           "filled_temp_c": -12.23,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5391,7 +5756,7 @@
           ]
         },
         {
-          "datetime": "2026-04-05T08:30",
+          "datetime": "2026-04-05T08:00:00",
           "filled_temp_c": -6.28,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5408,7 +5773,7 @@
           ]
         },
         {
-          "datetime": "2026-05-03T23:30",
+          "datetime": "2026-05-03T23:00:00",
           "filled_temp_c": 7.01,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5425,7 +5790,7 @@
           ]
         },
         {
-          "datetime": "2026-05-16T14:30",
+          "datetime": "2026-05-16T14:00:00",
           "filled_temp_c": 6.82,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5442,7 +5807,7 @@
           ]
         },
         {
-          "datetime": "2026-05-23T05:30",
+          "datetime": "2026-05-23T05:00:00",
           "filled_temp_c": 4.16,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5459,7 +5824,7 @@
           ]
         },
         {
-          "datetime": "2026-05-24T07:30",
+          "datetime": "2026-05-24T07:00:00",
           "filled_temp_c": 8.28,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5476,7 +5841,7 @@
           ]
         },
         {
-          "datetime": "2026-06-17T20:30",
+          "datetime": "2026-06-17T20:00:00",
           "filled_temp_c": 10.82,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5493,7 +5858,7 @@
           ]
         },
         {
-          "datetime": "2026-06-29T10:30",
+          "datetime": "2026-06-29T10:00:00",
           "filled_temp_c": 23.73,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5510,7 +5875,7 @@
           ]
         },
         {
-          "datetime": "2026-06-29T11:30",
+          "datetime": "2026-06-29T11:00:00",
           "filled_temp_c": 25.11,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5527,7 +5892,7 @@
           ]
         },
         {
-          "datetime": "2026-06-30T15:30",
+          "datetime": "2026-06-30T15:00:00",
           "filled_temp_c": 25.04,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5544,7 +5909,7 @@
           ]
         },
         {
-          "datetime": "2026-07-04T06:30",
+          "datetime": "2026-07-04T06:00:00",
           "filled_temp_c": 17.85,
           "method": "exact_hour_spatial_idw",
           "candidates": [
@@ -5608,14 +5973,14 @@
     "next_threshold": null,
     "projected_next_threshold_date": null,
     "projected_dd_added": 31.7,
-    "projected_cumulative_dd_end": 1194.6,
+    "projected_cumulative_dd_end": 1347.48,
     "timeline": [
       {
         "date": "2026-07-03",
         "type": "forecast",
         "forecast_daily_dd": 18.1,
         "forecast_hourly_dd_experimental": 7.62,
-        "projected_cumulative_dd": 1181.0,
+        "projected_cumulative_dd": 1333.88,
         "tmin_c": 20.0,
         "tmax_c": 25.0,
         "valid_hour_count": 10
@@ -5625,7 +5990,7 @@
         "type": "forecast",
         "forecast_daily_dd": 13.6,
         "forecast_hourly_dd_experimental": 7.43,
-        "projected_cumulative_dd": 1194.6,
+        "projected_cumulative_dd": 1347.48,
         "tmin_c": 16.0,
         "tmax_c": 20.0,
         "valid_hour_count": 14

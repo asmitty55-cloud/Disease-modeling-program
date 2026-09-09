@@ -1,10 +1,10 @@
 {
   "station_id": "winterland_branch_hill",
   "station_name": "Winterland Branch Hill",
-  "last_update_attempt": "2026-09-08T12:00:08",
-  "latest_valid_temperature_datetime": "2026-09-08T23:00",
-  "status": "warning",
-  "record_count": 6002,
+  "last_update_attempt": "2026-09-09T09:16:53",
+  "latest_valid_temperature_datetime": "2026-09-09T23:00",
+  "status": "ok",
+  "record_count": 6048,
   "raw_downloads": [
     {
       "status": "ok",
@@ -31,23 +31,23 @@
         "6": 720,
         "7": 744,
         "8": 744,
-        "9": 170
+        "9": 216
       },
-      "merged_record_count": 6002,
+      "merged_record_count": 6048,
       "first_timestamp": "2026-01-01 00:00",
-      "last_timestamp": "2026-09-08 23:00",
+      "last_timestamp": "2026-09-09 23:00",
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 443848,
-        "parsed_records": 6002,
-        "usable_temp_records": 6002,
-        "usable_rh_records": 6002,
-        "usable_temp_and_rh_records": 6002,
+        "file_size_bytes": 447491,
+        "parsed_records": 6048,
+        "usable_temp_records": 6048,
+        "usable_rh_records": 6048,
+        "usable_temp_and_rh_records": 6048,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 5704,
+        "usable_precip_records": 5750,
         "first_datetime": "2026-01-01T00:00",
-        "last_datetime": "2026-09-08T23:00",
+        "last_datetime": "2026-09-09T23:00",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -58,19 +58,19 @@
     {
       "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\winterland_branch_hill\\raw\\climate_hourly_NL_8404242_2026_P1H.csv",
       "status": "ok",
-      "records": 6002,
+      "records": 6048,
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 443848,
-        "parsed_records": 6002,
-        "usable_temp_records": 6002,
-        "usable_rh_records": 6002,
-        "usable_temp_and_rh_records": 6002,
+        "file_size_bytes": 447491,
+        "parsed_records": 6048,
+        "usable_temp_records": 6048,
+        "usable_rh_records": 6048,
+        "usable_temp_and_rh_records": 6048,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 5704,
+        "usable_precip_records": 5750,
         "first_datetime": "2026-01-01T00:00",
-        "last_datetime": "2026-09-08T23:00",
+        "last_datetime": "2026-09-09T23:00",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -78,11 +78,11 @@
     }
   ],
   "quality": {
-    "status": "warning",
-    "record_count": 6002,
+    "status": "ok",
+    "record_count": 6048,
     "no_synthetic_fallback": true,
     "max_gap_fill_hours": 3,
-    "latest_valid_temperature_datetime": "2026-09-08T23:00",
+    "latest_valid_temperature_datetime": "2026-09-09T23:00",
     "raw_downloads": [
       {
         "status": "ok",
@@ -109,23 +109,23 @@
           "6": 720,
           "7": 744,
           "8": 744,
-          "9": 170
+          "9": 216
         },
-        "merged_record_count": 6002,
+        "merged_record_count": 6048,
         "first_timestamp": "2026-01-01 00:00",
-        "last_timestamp": "2026-09-08 23:00",
+        "last_timestamp": "2026-09-09 23:00",
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 443848,
-          "parsed_records": 6002,
-          "usable_temp_records": 6002,
-          "usable_rh_records": 6002,
-          "usable_temp_and_rh_records": 6002,
+          "file_size_bytes": 447491,
+          "parsed_records": 6048,
+          "usable_temp_records": 6048,
+          "usable_rh_records": 6048,
+          "usable_temp_and_rh_records": 6048,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 5704,
+          "usable_precip_records": 5750,
           "first_datetime": "2026-01-01T00:00",
-          "last_datetime": "2026-09-08T23:00",
+          "last_datetime": "2026-09-09T23:00",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
@@ -136,19 +136,19 @@
       {
         "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\winterland_branch_hill\\raw\\climate_hourly_NL_8404242_2026_P1H.csv",
         "status": "ok",
-        "records": 6002,
+        "records": 6048,
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 443848,
-          "parsed_records": 6002,
-          "usable_temp_records": 6002,
-          "usable_rh_records": 6002,
-          "usable_temp_and_rh_records": 6002,
+          "file_size_bytes": 447491,
+          "parsed_records": 6048,
+          "usable_temp_records": 6048,
+          "usable_rh_records": 6048,
+          "usable_temp_and_rh_records": 6048,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 5704,
+          "usable_precip_records": 5750,
           "first_datetime": "2026-01-01T00:00",
-          "last_datetime": "2026-09-08T23:00",
+          "last_datetime": "2026-09-09T23:00",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
@@ -157,18 +157,10 @@
     ],
     "long_essential_data_gaps": [],
     "filled_hours": 0,
-    "missing_timestamp_hours": 22,
-    "longest_timestamp_gap_hours": 22,
-    "long_timestamp_gaps": [
-      {
-        "start": "2026-09-03T11:00",
-        "end": "2026-09-04T08:00",
-        "hours": 22
-      }
-    ],
-    "notes": [
-      "One or more long timestamp gaps were not filled."
-    ],
+    "missing_timestamp_hours": 0,
+    "longest_timestamp_gap_hours": 0,
+    "long_timestamp_gaps": [],
+    "notes": [],
     "missing_temp_rows": 0,
     "missing_rh_rows": 0,
     "missing_temp_and_rh_rows": 0

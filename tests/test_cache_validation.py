@@ -23,6 +23,32 @@ def test_complete_and_fresh_cache_accepted():
     assert sw.cache_has_complete_march1_coverage(payload, start, as_of_date=as_of) is True
 
 
+def test_missing_hour_rejected():
+    year = datetime.now().year
+    start = sw.season_start_for_year(year)
+    as_of = date(year, 9, 8)
+    records = make_hourly_records(start, as_of, "s_missing_hour")
+    records.pop(5)
+    payload = {"hourly": records}
+
+    assert sw.cache_has_complete_march1_coverage(payload, start, as_of_date=as_of) is False
+
+
+def test_missing_day_rejected():
+    year = datetime.now().year
+    start = sw.season_start_for_year(year)
+    as_of = date(year, 9, 8)
+    records = make_hourly_records(start, as_of, "s_missing_day")
+    missing_day = date(year, 7, 10)
+    records = [
+        r for r in records
+        if datetime.strptime(r["datetime"], "%Y-%m-%dT%H:%M:%S").date() != missing_day
+    ]
+    payload = {"hourly": records}
+
+    assert sw.cache_has_complete_march1_coverage(payload, start, as_of_date=as_of) is False
+
+
 def test_missing_march1_rejected():
     year = datetime.now().year
     start = sw.season_start_for_year(year)

@@ -2,8 +2,8 @@
   "station_id": "badger_aut",
   "status": "ok",
   "model_scope": "delia",
-  "filled_temp_hours": 2976,
-  "visited_missing_temp_rows": 2976,
+  "filled_temp_hours": 19,
+  "visited_missing_temp_rows": 19,
   "unparseable_missing_temp_rows": 0,
   "remaining_missing_temp_after_backfill": 0,
   "method": "tiered_temperature_gapfill",
@@ -14,8 +14,8 @@
     "donor_same_hour_recent_idw"
   ],
   "method_tally": {
-    "exact_hour_spatial_idw": 2967,
-    "target_same_hour_recent_mean": 9,
+    "exact_hour_spatial_idw": 19,
+    "target_same_hour_recent_mean": 0,
     "donor_same_hour_recent_idw": 0
   },
   "max_distance_km": 250,
@@ -24,12 +24,12 @@
   "temporal_lookback_days": 7,
   "idw_power": 2,
   "target_diagnostics": {
-    "record_count": 2976,
-    "hour_map_count": 2976,
+    "record_count": 6024,
+    "hour_map_count": 6024,
     "parse_failures": 0,
-    "usable_temp_records": 0,
-    "first_hour": "2026-03-01T00",
-    "last_hour": "2026-07-02T23"
+    "usable_temp_records": 6005,
+    "first_hour": "2026-01-01T00",
+    "last_hour": "2026-09-08T23"
   },
   "donor_station_ids_loaded_once": [
     "cormack_rcs",
@@ -39,383 +39,746 @@
   ],
   "donor_diagnostics": {
     "cormack_rcs": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 5760,
+      "hour_map_count": 5760,
       "parse_failures": 0,
-      "usable_temp_records": 600,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 720,
-      "matching_target_missing_hours_with_temp": 600
+      "usable_temp_records": 5755,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-08-28T23",
+      "matching_target_missing_hours": 19,
+      "matching_target_missing_hours_with_temp": 19
     },
     "deerlake": {
-      "record_count": 4824,
-      "hour_map_count": 4824,
+      "record_count": 6000,
+      "hour_map_count": 6000,
       "parse_failures": 0,
-      "usable_temp_records": 4808,
+      "usable_temp_records": 5984,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-07-20T23",
-      "matching_target_missing_hours": 2976,
-      "matching_target_missing_hours_with_temp": 2966
+      "last_hour": "2026-09-07T23",
+      "matching_target_missing_hours": 19,
+      "matching_target_missing_hours_with_temp": 19
     },
     "terra_nova_nat_park_cs": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 6024,
+      "hour_map_count": 6024,
       "parse_failures": 0,
-      "usable_temp_records": 600,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 720,
-      "matching_target_missing_hours_with_temp": 600
+      "usable_temp_records": 6022,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-09-08T23",
+      "matching_target_missing_hours": 19,
+      "matching_target_missing_hours_with_temp": 19
     },
     "winterland_branch_hill": {
-      "record_count": 720,
-      "hour_map_count": 720,
+      "record_count": 6002,
+      "hour_map_count": 6002,
       "parse_failures": 0,
-      "usable_temp_records": 600,
-      "first_hour": "2026-06-01T00",
-      "last_hour": "2026-06-30T23",
-      "matching_target_missing_hours": 720,
-      "matching_target_missing_hours_with_temp": 600
+      "usable_temp_records": 6002,
+      "first_hour": "2026-01-01T00",
+      "last_hour": "2026-09-08T23",
+      "matching_target_missing_hours": 19,
+      "matching_target_missing_hours_with_temp": 19
     }
   },
   "examples": [
     {
-      "datetime": "2026-03-01T00:00:00",
-      "filled_temp_c": -1.0,
+      "datetime": "2026-07-27T12:00:00",
+      "filled_temp_c": 27.15,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": -1.0,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -1.0,
-          "source_datetime": "2026-03-01T00:30",
+          "raw_temp_c": 28.8,
+          "bias_c": 0.027,
+          "adjusted_temp_c": 28.827,
+          "source_datetime": "2026-07-27T12:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 27.2,
+          "bias_c": 0.876,
+          "adjusted_temp_c": 28.076,
+          "source_datetime": "2026-07-27T12:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 20.9,
+          "bias_c": -0.212,
+          "adjusted_temp_c": 20.688,
+          "source_datetime": "2026-07-27T12:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T01:00:00",
-      "filled_temp_c": -0.3,
+      "datetime": "2026-07-27T13:00:00",
+      "filled_temp_c": 28.04,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": -0.3,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -0.3,
-          "source_datetime": "2026-03-01T01:30",
+          "raw_temp_c": 30.0,
+          "bias_c": 0.004,
+          "adjusted_temp_c": 30.004,
+          "source_datetime": "2026-07-27T13:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 28.6,
+          "bias_c": 0.853,
+          "adjusted_temp_c": 29.453,
+          "source_datetime": "2026-07-27T13:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 19.9,
+          "bias_c": -0.175,
+          "adjusted_temp_c": 19.725,
+          "source_datetime": "2026-07-27T13:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T02:00:00",
-      "filled_temp_c": -0.6,
+      "datetime": "2026-07-27T14:00:00",
+      "filled_temp_c": 27.67,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": -0.6,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -0.6,
-          "source_datetime": "2026-03-01T02:30",
+          "raw_temp_c": 29.9,
+          "bias_c": -0.029,
+          "adjusted_temp_c": 29.871,
+          "source_datetime": "2026-07-27T14:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 28.1,
+          "bias_c": 0.827,
+          "adjusted_temp_c": 28.927,
+          "source_datetime": "2026-07-27T14:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 19.2,
+          "bias_c": -0.127,
+          "adjusted_temp_c": 19.073,
+          "source_datetime": "2026-07-27T14:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T03:00:00",
-      "filled_temp_c": -0.8,
+      "datetime": "2026-07-27T15:00:00",
+      "filled_temp_c": 27.47,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": -0.8,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -0.8,
-          "source_datetime": "2026-03-01T03:30",
+          "raw_temp_c": 30.0,
+          "bias_c": -0.065,
+          "adjusted_temp_c": 29.935,
+          "source_datetime": "2026-07-27T15:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 27.6,
+          "bias_c": 0.79,
+          "adjusted_temp_c": 28.39,
+          "source_datetime": "2026-07-27T15:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 19.1,
+          "bias_c": -0.078,
+          "adjusted_temp_c": 19.022,
+          "source_datetime": "2026-07-27T15:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T04:00:00",
-      "filled_temp_c": 0.6,
+      "datetime": "2026-07-27T16:00:00",
+      "filled_temp_c": 27.52,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 0.6,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 0.6,
-          "source_datetime": "2026-03-01T04:30",
+          "raw_temp_c": 29.8,
+          "bias_c": -0.105,
+          "adjusted_temp_c": 29.695,
+          "source_datetime": "2026-07-27T16:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 27.6,
+          "bias_c": 0.756,
+          "adjusted_temp_c": 28.356,
+          "source_datetime": "2026-07-27T16:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 20.0,
+          "bias_c": -0.031,
+          "adjusted_temp_c": 19.969,
+          "source_datetime": "2026-07-27T16:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T05:00:00",
-      "filled_temp_c": 0.7,
+      "datetime": "2026-07-27T17:00:00",
+      "filled_temp_c": 26.23,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 0.7,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 0.7,
-          "source_datetime": "2026-03-01T05:30",
+          "raw_temp_c": 29.5,
+          "bias_c": -0.144,
+          "adjusted_temp_c": 29.356,
+          "source_datetime": "2026-07-27T17:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 24.8,
+          "bias_c": 0.72,
+          "adjusted_temp_c": 25.52,
+          "source_datetime": "2026-07-27T17:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 19.9,
+          "bias_c": 0.011,
+          "adjusted_temp_c": 19.911,
+          "source_datetime": "2026-07-27T17:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T06:00:00",
-      "filled_temp_c": 0.8,
+      "datetime": "2026-07-27T18:00:00",
+      "filled_temp_c": 25.2,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 0.8,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 0.8,
-          "source_datetime": "2026-03-01T06:30",
+          "raw_temp_c": 27.8,
+          "bias_c": -0.186,
+          "adjusted_temp_c": 27.614,
+          "source_datetime": "2026-07-27T18:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 24.7,
+          "bias_c": 0.698,
+          "adjusted_temp_c": 25.398,
+          "source_datetime": "2026-07-27T18:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 18.5,
+          "bias_c": 0.049,
+          "adjusted_temp_c": 18.549,
+          "source_datetime": "2026-07-27T18:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T07:00:00",
-      "filled_temp_c": 1.2,
+      "datetime": "2026-07-27T19:00:00",
+      "filled_temp_c": 22.09,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 1.2,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.2,
-          "source_datetime": "2026-03-01T07:30",
+          "raw_temp_c": 24.6,
+          "bias_c": -0.212,
+          "adjusted_temp_c": 24.388,
+          "source_datetime": "2026-07-27T19:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 21.8,
+          "bias_c": 0.683,
+          "adjusted_temp_c": 22.483,
+          "source_datetime": "2026-07-27T19:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 15.2,
+          "bias_c": 0.092,
+          "adjusted_temp_c": 15.292,
+          "source_datetime": "2026-07-27T19:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T08:00:00",
-      "filled_temp_c": 1.5,
+      "datetime": "2026-07-27T20:00:00",
+      "filled_temp_c": 19.99,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 1.5,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.5,
-          "source_datetime": "2026-03-01T08:30",
+          "raw_temp_c": 21.7,
+          "bias_c": -0.235,
+          "adjusted_temp_c": 21.465,
+          "source_datetime": "2026-07-27T20:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 20.0,
+          "bias_c": 0.67,
+          "adjusted_temp_c": 20.67,
+          "source_datetime": "2026-07-27T20:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 14.5,
+          "bias_c": 0.13,
+          "adjusted_temp_c": 14.63,
+          "source_datetime": "2026-07-27T20:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T09:00:00",
-      "filled_temp_c": 2.4,
+      "datetime": "2026-07-27T21:00:00",
+      "filled_temp_c": 18.83,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 2.4,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 2.4,
-          "source_datetime": "2026-03-01T09:30",
+          "raw_temp_c": 19.6,
+          "bias_c": -0.247,
+          "adjusted_temp_c": 19.353,
+          "source_datetime": "2026-07-27T21:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 19.2,
+          "bias_c": 0.66,
+          "adjusted_temp_c": 19.86,
+          "source_datetime": "2026-07-27T21:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 14.9,
+          "bias_c": 0.159,
+          "adjusted_temp_c": 15.059,
+          "source_datetime": "2026-07-27T21:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T10:00:00",
-      "filled_temp_c": 3.0,
+      "datetime": "2026-07-27T22:00:00",
+      "filled_temp_c": 17.74,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 3.0,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 3.0,
-          "source_datetime": "2026-03-01T10:30",
+          "raw_temp_c": 18.1,
+          "bias_c": -0.254,
+          "adjusted_temp_c": 17.846,
+          "source_datetime": "2026-07-27T22:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 18.5,
+          "bias_c": 0.643,
+          "adjusted_temp_c": 19.143,
+          "source_datetime": "2026-07-27T22:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 14.0,
+          "bias_c": 0.179,
+          "adjusted_temp_c": 14.179,
+          "source_datetime": "2026-07-27T22:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T11:00:00",
-      "filled_temp_c": 3.2,
+      "datetime": "2026-07-27T23:00:00",
+      "filled_temp_c": 17.09,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 3.2,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 3.2,
-          "source_datetime": "2026-03-01T11:30",
+          "raw_temp_c": 17.5,
+          "bias_c": -0.255,
+          "adjusted_temp_c": 17.245,
+          "source_datetime": "2026-07-27T23:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 17.7,
+          "bias_c": 0.628,
+          "adjusted_temp_c": 18.328,
+          "source_datetime": "2026-07-27T23:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 13.6,
+          "bias_c": 0.195,
+          "adjusted_temp_c": 13.795,
+          "source_datetime": "2026-07-27T23:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T12:00:00",
-      "filled_temp_c": 3.1,
+      "datetime": "2026-07-28T00:00:00",
+      "filled_temp_c": 16.13,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 3.1,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 3.1,
-          "source_datetime": "2026-03-01T12:30",
+          "raw_temp_c": 16.4,
+          "bias_c": -0.252,
+          "adjusted_temp_c": 16.148,
+          "source_datetime": "2026-07-28T00:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 16.6,
+          "bias_c": 0.62,
+          "adjusted_temp_c": 17.22,
+          "source_datetime": "2026-07-28T00:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 13.3,
+          "bias_c": 0.209,
+          "adjusted_temp_c": 13.509,
+          "source_datetime": "2026-07-28T00:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T13:00:00",
-      "filled_temp_c": 3.0,
+      "datetime": "2026-07-28T06:00:00",
+      "filled_temp_c": 14.47,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 3.0,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 3.0,
-          "source_datetime": "2026-03-01T13:30",
+          "raw_temp_c": 14.4,
+          "bias_c": -0.159,
+          "adjusted_temp_c": 14.241,
+          "source_datetime": "2026-07-28T06:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 14.6,
+          "bias_c": 0.622,
+          "adjusted_temp_c": 15.222,
+          "source_datetime": "2026-07-28T06:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 13.0,
+          "bias_c": 0.29,
+          "adjusted_temp_c": 13.29,
+          "source_datetime": "2026-07-28T06:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T14:00:00",
-      "filled_temp_c": 2.2,
+      "datetime": "2026-07-28T07:00:00",
+      "filled_temp_c": 15.45,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 2.2,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 2.2,
-          "source_datetime": "2026-03-01T14:30",
+          "raw_temp_c": 15.8,
+          "bias_c": -0.153,
+          "adjusted_temp_c": 15.647,
+          "source_datetime": "2026-07-28T07:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 15.5,
+          "bias_c": 0.619,
+          "adjusted_temp_c": 16.119,
+          "source_datetime": "2026-07-28T07:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 13.1,
+          "bias_c": 0.296,
+          "adjusted_temp_c": 13.396,
+          "source_datetime": "2026-07-28T07:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T15:00:00",
-      "filled_temp_c": 1.7,
+      "datetime": "2026-07-28T08:00:00",
+      "filled_temp_c": 16.96,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 1.7,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 1.7,
-          "source_datetime": "2026-03-01T15:30",
+          "raw_temp_c": 17.6,
+          "bias_c": -0.157,
+          "adjusted_temp_c": 17.443,
+          "source_datetime": "2026-07-28T08:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 17.0,
+          "bias_c": 0.614,
+          "adjusted_temp_c": 17.614,
+          "source_datetime": "2026-07-28T08:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 13.9,
+          "bias_c": 0.308,
+          "adjusted_temp_c": 14.208,
+          "source_datetime": "2026-07-28T08:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T16:00:00",
-      "filled_temp_c": 0.8,
+      "datetime": "2026-07-28T09:00:00",
+      "filled_temp_c": 18.7,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": 0.8,
-          "bias_c": 0.0,
-          "adjusted_temp_c": 0.8,
-          "source_datetime": "2026-03-01T16:30",
+          "raw_temp_c": 19.2,
+          "bias_c": -0.166,
+          "adjusted_temp_c": 19.034,
+          "source_datetime": "2026-07-28T09:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 19.8,
+          "bias_c": 0.607,
+          "adjusted_temp_c": 20.407,
+          "source_datetime": "2026-07-28T09:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 13.5,
+          "bias_c": 0.323,
+          "adjusted_temp_c": 13.823,
+          "source_datetime": "2026-07-28T09:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T17:00:00",
-      "filled_temp_c": -0.8,
+      "datetime": "2026-07-28T10:00:00",
+      "filled_temp_c": 19.48,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": -0.8,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -0.8,
-          "source_datetime": "2026-03-01T17:30",
+          "raw_temp_c": 21.4,
+          "bias_c": -0.172,
+          "adjusted_temp_c": 21.228,
+          "source_datetime": "2026-07-28T10:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 19.6,
+          "bias_c": 0.591,
+          "adjusted_temp_c": 20.191,
+          "source_datetime": "2026-07-28T10:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 13.0,
+          "bias_c": 0.354,
+          "adjusted_temp_c": 13.354,
+          "source_datetime": "2026-07-28T10:30",
           "method": "exact_hour_spatial"
         }
       ]
     },
     {
-      "datetime": "2026-03-01T18:00:00",
-      "filled_temp_c": -2.1,
+      "datetime": "2026-07-28T11:00:00",
+      "filled_temp_c": 20.28,
       "method": "exact_hour_spatial_idw",
       "candidates": [
         {
           "donor_id": "deerlake",
           "donor_name": "Deer Lake A",
           "distance_km": 100.091,
-          "raw_temp_c": -2.1,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -2.1,
-          "source_datetime": "2026-03-01T18:30",
+          "raw_temp_c": 21.6,
+          "bias_c": -0.191,
+          "adjusted_temp_c": 21.409,
+          "source_datetime": "2026-07-28T11:30",
           "method": "exact_hour_spatial"
-        }
-      ]
-    },
-    {
-      "datetime": "2026-03-01T19:00:00",
-      "filled_temp_c": -2.7,
-      "method": "exact_hour_spatial_idw",
-      "candidates": [
+        },
         {
-          "donor_id": "deerlake",
-          "donor_name": "Deer Lake A",
-          "distance_km": 100.091,
-          "raw_temp_c": -2.7,
-          "bias_c": 0.0,
-          "adjusted_temp_c": -2.7,
-          "source_datetime": "2026-03-01T19:30",
+          "donor_id": "cormack_rcs",
+          "donor_name": "Cormack RCS",
+          "distance_km": 104.272,
+          "raw_temp_c": 20.6,
+          "bias_c": 0.58,
+          "adjusted_temp_c": 21.18,
+          "source_datetime": "2026-07-28T11:30",
+          "method": "exact_hour_spatial"
+        },
+        {
+          "donor_id": "terra_nova_nat_park_cs",
+          "donor_name": "Terra Nova Nat Park CS",
+          "distance_km": 159.975,
+          "raw_temp_c": 14.9,
+          "bias_c": 0.394,
+          "adjusted_temp_c": 15.294,
+          "source_datetime": "2026-07-28T11:30",
           "method": "exact_hour_spatial"
         }
       ]

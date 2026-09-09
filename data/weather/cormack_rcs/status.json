@@ -1,10 +1,10 @@
 {
   "station_id": "cormack_rcs",
   "station_name": "Cormack RCS",
-  "last_update_attempt": "2026-08-28T10:29:55",
-  "latest_valid_temperature_datetime": "2026-08-28T23:30",
+  "last_update_attempt": "2026-09-09T09:13:38",
+  "latest_valid_temperature_datetime": "2026-09-09T23:30",
   "status": "warning",
-  "record_count": 5760,
+  "record_count": 6048,
   "raw_downloads": [
     {
       "status": "ok",
@@ -19,7 +19,8 @@
         5,
         6,
         7,
-        8
+        8,
+        9
       ],
       "record_counts_per_month": {
         "1": 744,
@@ -29,23 +30,24 @@
         "5": 744,
         "6": 720,
         "7": 744,
-        "8": 672
+        "8": 744,
+        "9": 216
       },
-      "merged_record_count": 5760,
+      "merged_record_count": 6048,
       "first_timestamp": "2026-01-01 00:30",
-      "last_timestamp": "2026-08-28 23:30",
+      "last_timestamp": "2026-09-09 23:30",
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 357933,
-        "parsed_records": 5760,
-        "usable_temp_records": 5755,
-        "usable_rh_records": 5755,
-        "usable_temp_and_rh_records": 5755,
+        "file_size_bytes": 375657,
+        "parsed_records": 6048,
+        "usable_temp_records": 6043,
+        "usable_rh_records": 6043,
+        "usable_temp_and_rh_records": 6043,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 5754,
+        "usable_precip_records": 6042,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-08-28T23:30",
+        "last_datetime": "2026-09-09T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -56,19 +58,19 @@
     {
       "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\cormack_rcs\\raw\\climate_hourly_NL_8401295_2026_P1H.csv",
       "status": "ok",
-      "records": 5760,
+      "records": 6048,
       "validation": {
         "validation_status": "downloaded_and_usable",
         "file_exists": true,
-        "file_size_bytes": 357933,
-        "parsed_records": 5760,
-        "usable_temp_records": 5755,
-        "usable_rh_records": 5755,
-        "usable_temp_and_rh_records": 5755,
+        "file_size_bytes": 375657,
+        "parsed_records": 6048,
+        "usable_temp_records": 6043,
+        "usable_rh_records": 6043,
+        "usable_temp_and_rh_records": 6043,
         "usable_weather_text_records": 0,
-        "usable_precip_records": 5754,
+        "usable_precip_records": 6042,
         "first_datetime": "2026-01-01T00:30",
-        "last_datetime": "2026-08-28T23:30",
+        "last_datetime": "2026-09-09T23:30",
         "validation_notes": [
           "Raw CSV has usable temperature and relative humidity records."
         ]
@@ -77,10 +79,10 @@
   ],
   "quality": {
     "status": "ok",
-    "record_count": 5760,
+    "record_count": 6048,
     "no_synthetic_fallback": true,
     "max_gap_fill_hours": 3,
-    "latest_valid_temperature_datetime": "2026-08-28T23:30",
+    "latest_valid_temperature_datetime": "2026-09-09T23:30",
     "raw_downloads": [
       {
         "status": "ok",
@@ -95,7 +97,8 @@
           5,
           6,
           7,
-          8
+          8,
+          9
         ],
         "record_counts_per_month": {
           "1": 744,
@@ -105,23 +108,24 @@
           "5": 744,
           "6": 720,
           "7": 744,
-          "8": 672
+          "8": 744,
+          "9": 216
         },
-        "merged_record_count": 5760,
+        "merged_record_count": 6048,
         "first_timestamp": "2026-01-01 00:30",
-        "last_timestamp": "2026-08-28 23:30",
+        "last_timestamp": "2026-09-09 23:30",
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 357933,
-          "parsed_records": 5760,
-          "usable_temp_records": 5755,
-          "usable_rh_records": 5755,
-          "usable_temp_and_rh_records": 5755,
+          "file_size_bytes": 375657,
+          "parsed_records": 6048,
+          "usable_temp_records": 6043,
+          "usable_rh_records": 6043,
+          "usable_temp_and_rh_records": 6043,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 5754,
+          "usable_precip_records": 6042,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-08-28T23:30",
+          "last_datetime": "2026-09-09T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]
@@ -132,19 +136,19 @@
       {
         "path": "C:\\Users\\AndrewNsmith\\Documents\\Disease modeling program\\data\\weather\\cormack_rcs\\raw\\climate_hourly_NL_8401295_2026_P1H.csv",
         "status": "ok",
-        "records": 5760,
+        "records": 6048,
         "validation": {
           "validation_status": "downloaded_and_usable",
           "file_exists": true,
-          "file_size_bytes": 357933,
-          "parsed_records": 5760,
-          "usable_temp_records": 5755,
-          "usable_rh_records": 5755,
-          "usable_temp_and_rh_records": 5755,
+          "file_size_bytes": 375657,
+          "parsed_records": 6048,
+          "usable_temp_records": 6043,
+          "usable_rh_records": 6043,
+          "usable_temp_and_rh_records": 6043,
           "usable_weather_text_records": 0,
-          "usable_precip_records": 5754,
+          "usable_precip_records": 6042,
           "first_datetime": "2026-01-01T00:30",
-          "last_datetime": "2026-08-28T23:30",
+          "last_datetime": "2026-09-09T23:30",
           "validation_notes": [
             "Raw CSV has usable temperature and relative humidity records."
           ]

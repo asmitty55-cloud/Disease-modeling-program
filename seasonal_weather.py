@@ -390,6 +390,44 @@ def record_date_bounds(records):
     return min(dates), max(dates)
 
 
+def expected_hourly_timestamps(start_date, end_date):
+    if start_date is None or end_date is None:
+        return set()
+
+    if end_date < start_date:
+        return set()
+
+    expected = set()
+    cursor = datetime.combine(start_date, datetime.min.time())
+    end_dt = datetime.combine(end_date, datetime.min.time()) + timedelta(hours=23)
+
+    while cursor <= end_dt:
+        expected.add(normalize_datetime_to_hour(cursor).strftime("%Y-%m-%dT%H:%M:%S"))
+        cursor += timedelta(hours=1)
+
+    return expected
+
+
+def missing_hour_count(records, start_date, end_date):
+    if not records:
+        return 0
+
+    expected = expected_hourly_timestamps(start_date, end_date)
+    if not expected:
+        return 0
+
+    actual = set()
+    for record in records:
+        dt = parse_datetime(record.get("datetime"))
+        if dt is None:
+            continue
+        dt = normalize_datetime_to_hour(dt)
+        if start_date <= dt.date() <= end_date:
+            actual.add(dt.strftime("%Y-%m-%dT%H:%M:%S"))
+
+    return len(expected - actual)
+
+
 def cache_has_complete_march1_coverage(payload, start_date, as_of_date=None):
     if not payload:
         return False
@@ -406,7 +444,11 @@ def cache_has_complete_march1_coverage(payload, start_date, as_of_date=None):
         as_of_date = date.today()
 
     freshness_cutoff = as_of_date - timedelta(days=7)
-    return first_date <= start_date and last_date >= freshness_cutoff
+    if first_date > start_date or last_date < freshness_cutoff:
+        return False
+
+    missing_hours = missing_hour_count(hourly, start_date, freshness_cutoff)
+    return missing_hours == 0
 
 
 def load_seasonal_weather_for_station(

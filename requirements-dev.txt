@@ -1,4 +1,5 @@
 pytest>=7.0
 pytest-mock
 requests-mock
-# Add other test-only dependencies here (e.g., pytest-cov, coverage) if you want coverage in CI
+pytest-cov
+coverage
