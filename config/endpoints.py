@@ -1,10 +1,19 @@
 from datetime import datetime
 from urllib.parse import urlencode
 
+from weather_provider_registry import WEATHER_PROVIDER_REGISTRY
 
-DATAMART_HOURLY_BASE = "https://dd.weather.gc.ca/today/climate/observations/hourly/csv"
-CLIMATE_ARCHIVE_BASE = "https://climate.weather.gc.ca/climate_data/hourly_data_e.html?"
-CITYPAGE_FORECAST_BASE = "https://dd.weather.gc.ca/today/citypage_weather"
+
+def _registry_provider(provider_id):
+    provider = WEATHER_PROVIDER_REGISTRY.get(provider_id)
+    if not provider:
+        return None
+    return provider
+
+
+DATAMART_HOURLY_BASE = (_registry_provider("env_canada_datamart") or type("_Provider", (), {"base_url": "https://dd.weather.gc.ca/today/climate/observations/hourly/csv"})()).base_url
+CLIMATE_ARCHIVE_BASE = (_registry_provider("env_canada_climate_archive") or type("_Provider", (), {"base_url": "https://climate.weather.gc.ca/climate_data/hourly_data_e.html?"})()).base_url
+CITYPAGE_FORECAST_BASE = (_registry_provider("env_canada_citypage") or type("_Provider", (), {"base_url": "https://dd.weather.gc.ca/today/citypage_weather"})()).base_url
 DEFAULT_PROVINCE = "NL"
 
 REQUEST_TIMEOUT_SECONDS = 60

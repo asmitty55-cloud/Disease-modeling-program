@@ -1,5 +1,36 @@
 [
   {
+    "id": "local_csv_sample",
+    "name": "Local CSV Sample",
+    "province": "NL",
+    "climate_id": "",
+    "station_id": "",
+    "wmo_id": "",
+    "tc_id": "",
+    "lat": 49.0,
+    "lon": -56.0,
+    "elevation_m": 10.0,
+    "role": "candidate",
+    "enabled": true,
+    "update_enabled": false,
+    "provider_id": "local_csv",
+    "station_identifier": "sample_local_csv",
+    "provider_metadata": {
+      "file_path": "data/weather/local_csv_sample.csv",
+      "delimiter": ",",
+      "timezone": "UTC"
+    },
+    "models_supported": [],
+    "potential_models_supported": [],
+    "radius_km": 30,
+    "status": "sample_provider_only",
+    "operator": "local",
+    "notes": "Sample local CSV provider station for proof-of-concept provider architecture.",
+    "validation_score": 50,
+    "validation_status": "sample",
+    "validation_last_run": "2026-09-09T00:00:00"
+  },
+  {
     "id": "gander",
     "name": "Gander Intl A",
     "province": "NL",

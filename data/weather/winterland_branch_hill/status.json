@@ -1,7 +1,7 @@
 {
   "station_id": "winterland_branch_hill",
   "station_name": "Winterland Branch Hill",
-  "last_update_attempt": "2026-09-09T10:34:49",
+  "last_update_attempt": "2026-09-09T13:01:49",
   "latest_valid_temperature_datetime": "2026-09-09T23:00",
   "status": "ok",
   "record_count": 6048,

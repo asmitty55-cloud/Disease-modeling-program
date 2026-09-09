@@ -11,8 +11,9 @@ from config.paths import (
     STATIONS_FILE,
     WEATHER_DIR_STR,
 )
-from model_registry import ALLOWED_MODELS, MODEL_LABELS
+from model_registry import MODEL_REGISTRY
 from network_gapfill import resolve_weather_station_for_site
+from station_registry import STATION_REGISTRY
 from utils.json_utils import load_json, normalize_list
 from utils.path_utils import resolve_path
 from utils.station_utils import normalize_station_id
@@ -35,7 +36,7 @@ WEATHER_DIR = WEATHER_DIR_STR
 
 
 def load_stations():
-    return normalize_list(load_json(STATIONS_FILE, default=[]))
+    return STATION_REGISTRY.list_station_dicts()
 
 
 def load_production_sites():
@@ -43,10 +44,8 @@ def load_production_sites():
 
 
 def get_station(station_id):
-    for station in load_stations():
-        if station.get("id") == station_id:
-            return station
-    return None
+    station = STATION_REGISTRY.get(station_id)
+    return station.to_dict() if station else None
 
 
 def get_site(site_id):
@@ -58,7 +57,8 @@ def get_site(site_id):
 
 def model_id_from_request(default="delia"):
     model_id = normalize_station_id(request.args.get("model", default))
-    if model_id not in ALLOWED_MODELS:
+    allowed = MODEL_REGISTRY.allowed_models()
+    if model_id not in allowed:
         return default
     return model_id
 
@@ -81,7 +81,7 @@ def resolve_site_or_station(target_id, model_id="delia"):
             "weather_station_distance_km": selection.get("distance_km"),
             "weather_station_selection": selection,
             "forecast_station_id": selection.get("selected_station_id"),
-            "models_supported": site.get("models_supported", ["delia", "blight"]),
+            "models_supported": site.get("models_supported", list(MODEL_REGISTRY.list_models().keys())),
             "raw": site
         }
 
@@ -102,7 +102,7 @@ def resolve_site_or_station(target_id, model_id="delia"):
                 "distance_km": 0
             },
             "forecast_station_id": station.get("id"),
-            "models_supported": station.get("models_supported", ["delia", "blight"]),
+            "models_supported": station.get("models_supported", list(MODEL_REGISTRY.list_models().keys())),
             "raw": station
         }
 
@@ -123,7 +123,7 @@ def all_selectable_sites():
             "label": f"{site.get('name', site.get('id'))} — production site",
             "weather_station_id": "auto",
             "forecast_station_id": "auto",
-            "models_supported": site.get("models_supported", ["delia", "blight"]),
+            "models_supported": site.get("models_supported", list(MODEL_REGISTRY.list_models().keys())),
             "notes": site.get("notes", "")
         })
 
@@ -139,7 +139,7 @@ def all_selectable_sites():
             "label": f"{station.get('name', station_id)} — weather station",
             "weather_station_id": station_id,
             "forecast_station_id": station_id,
-            "models_supported": station.get("models_supported", ["delia", "blight"]),
+            "models_supported": station.get("models_supported", list(MODEL_REGISTRY.list_models().keys())),
             "notes": station.get("notes", "")
         })
 
@@ -150,10 +150,10 @@ def all_selectable_sites():
 
 
 def model_path(target_id, model_id):
-    file_name = ALLOWED_MODELS.get(model_id)
-    if not file_name:
+    model_def = MODEL_REGISTRY.get(model_id)
+    if not model_def or not model_def.enabled:
         return None
-    return os.path.join(MODEL_DIR, target_id, file_name)
+    return os.path.join(MODEL_DIR, target_id, model_def.output_file)
 
 
 def station_weather_path(station_id):
@@ -216,8 +216,10 @@ def summarize_target_status(target):
         notes = quality.get("notes", [])
 
     model_files = {}
-    for model_id, file_name in ALLOWED_MODELS.items():
-        path = os.path.join(MODEL_DIR, target["id"], file_name)
+    for model_id, definition in MODEL_REGISTRY.list_models().items():
+        if not definition.enabled:
+            continue
+        path = os.path.join(MODEL_DIR, target["id"], definition.output_file)
         model_files[model_id] = {
             "path": path,
             "exists": os.path.exists(path)
@@ -227,7 +229,7 @@ def summarize_target_status(target):
     supported_model_status = {
         model_id: model_files.get(model_id, {})
         for model_id in supported_models
-        if model_id in ALLOWED_MODELS
+        if model_id in MODEL_REGISTRY.list_models()
     }
 
     all_supported_outputs_exist = bool(supported_model_status) and all(
@@ -317,18 +319,17 @@ def model_metadata_json():
 
 @app.route("/api/sites")
 def api_sites():
+    models = []
+    for model_id, definition in MODEL_REGISTRY.list_models().items():
+        if definition.enabled:
+            models.append({
+                "id": model_id,
+                "name": definition.name
+            })
+
     return jsonify({
         "sites": all_selectable_sites(),
-        "models": [
-            {
-                "id": "delia",
-                "name": MODEL_LABELS["delia"]
-            },
-            {
-                "id": "blight",
-                "name": MODEL_LABELS["blight"]
-            }
-        ]
+        "models": models
     })
 
 
@@ -395,11 +396,12 @@ def api_model():
     target_id = request.args.get("site") or request.args.get("station") or "springdale"
     target_id = target_id.lower()
 
-    if model_id not in ALLOWED_MODELS:
+    allowed_models = MODEL_REGISTRY.allowed_models()
+    if model_id not in allowed_models:
         return jsonify({
             "error": "Unknown or unavailable model",
             "requested_model": model_id,
-            "allowed_models": sorted(ALLOWED_MODELS.keys())
+            "allowed_models": sorted(allowed_models.keys())
         }), 400
 
     target = resolve_site_or_station(target_id, model_id=model_id)

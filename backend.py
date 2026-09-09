@@ -8,6 +8,9 @@ from blight_model import build_blight_model
 from forecast_engine import load_station_forecast
 from forecast_projection import apply_forecasts_to_station_outputs
 from seasonal_weather import load_seasonal_weather_for_station
+from model_registry import MODEL_REGISTRY
+from model_execution_registry import MODEL_EXECUTION_REGISTRY
+from station_registry import STATION_REGISTRY
 from network_gapfill import (
     build_gapfilled_temperature_weather_payload,
     date_gapfill_counts,
@@ -33,7 +36,7 @@ def log(message):
 
 
 def load_weather_stations():
-    return normalize_list(load_stations())
+    return STATION_REGISTRY.list_station_dicts()
 
 
 def load_production_sites():
@@ -41,6 +44,10 @@ def load_production_sites():
 
 
 def station_by_id(station_id):
+    station = STATION_REGISTRY.get(station_id)
+    if station:
+        return station.to_dict()
+
     for station in load_weather_stations():
         if station.get("id") == station_id:
             return station
@@ -108,7 +115,7 @@ def write_unavailable_output(path, output_id, model_id, common_name, reason):
 def enabled_weather_station_ids():
     ids = []
 
-    for station in load_weather_stations():
+    for station in STATION_REGISTRY.list_station_dicts():
         if station.get("update_enabled") is True:
             station_id = station.get("id")
             if station_id:
@@ -139,7 +146,7 @@ def resolve_target(target_id):
             "type": "production_site",
             "site": site,
             "station": None,
-            "models_supported": site.get("models_supported", ["delia", "blight"])
+            "models_supported": site.get("models_supported", list(MODEL_REGISTRY.list_models().keys()))
         }
 
     station = station_by_id(target_id)
@@ -151,7 +158,7 @@ def resolve_target(target_id):
             "type": "weather_station",
             "site": None,
             "station": station,
-            "models_supported": station.get("models_supported", ["delia", "blight"])
+            "models_supported": station.get("models_supported", list(MODEL_REGISTRY.list_models().keys()))
         }
 
     raise ValueError(f"Unknown station/site id: {target_id}")
@@ -406,22 +413,23 @@ def apply_forecast_and_reannotate(output_id, output_paths, target, station_selec
         output_paths=output_paths
     )
 
-    for model_id, file_name in [("delia", "delia.json"), ("blight", "blight.json")]:
-        path = model_path(output_id, file_name)
+    for model_id, definition in MODEL_REGISTRY.list_models().items():
+        station_selection = station_selection_by_model.get(model_id)
+        if station_selection is None:
+            continue
+
+        path = model_path(output_id, definition.output_file)
         data = load_json(path, default=None)
 
         if not data:
             continue
 
-        station_selection = station_selection_by_model.get(model_id)
-
-        if station_selection:
-            data = annotate_identity(
-                model_output=data,
-                target=target,
-                station_selection=station_selection,
-                model_id=model_id
-            )
+        data = annotate_identity(
+            model_output=data,
+            target=target,
+            station_selection=station_selection,
+            model_id=model_id
+        )
 
         if model_id == "delia":
             data = apply_field_observations(
@@ -462,64 +470,67 @@ def run_target_models(target_id, weather_cache=None, allow_download=True):
 
     os.makedirs(model_dir(output_id), exist_ok=True)
 
+    registered_model_ids = list(MODEL_REGISTRY.list_models().keys())
     output_paths = {
         "weather": None,
-        "delia": model_path(output_id, "delia.json"),
-        "blight": model_path(output_id, "blight.json")
     }
+    for model_id in registered_model_ids:
+        definition = MODEL_REGISTRY.get(model_id)
+        if definition is not None:
+            output_paths[model_id] = model_path(output_id, definition.output_file)
 
     station_selection_by_model = {}
-    supported_models = target.get("models_supported", [])
+    supported_models = target.get("models_supported", list(registered_model_ids))
 
-    if "delia" in supported_models:
-        selection = station_selection_for_target(target, "delia")
-        station_selection_by_model["delia"] = selection
+    for model_id in registered_model_ids:
+        if model_id not in supported_models:
+            definition = MODEL_REGISTRY.get(model_id)
+            common_name = definition.name if definition else model_id
+            write_unavailable_output(
+                path=output_paths.get(model_id, model_path(output_id, MODEL_REGISTRY.get(model_id).output_file if MODEL_REGISTRY.get(model_id) else f"{model_id}.json")),
+                output_id=output_id,
+                model_id=model_id,
+                common_name=common_name,
+                reason=f"{common_name} model is not configured for this station/site."
+            )
+            continue
+
+        execution_def = MODEL_EXECUTION_REGISTRY.get(model_id)
+        if execution_def is None:
+            definition = MODEL_REGISTRY.get(model_id)
+            common_name = definition.name if definition else model_id
+            write_unavailable_output(
+                path=output_paths.get(model_id, model_path(output_id, definition.output_file if definition else f"{model_id}.json")),
+                output_id=output_id,
+                model_id=model_id,
+                common_name=common_name,
+                reason=f"Execution registry does not contain a handler for {model_id}."
+            )
+            continue
+
+        selection = station_selection_for_target(target, model_id)
+        station_selection_by_model[model_id] = selection
 
         log(
-            f" Delia weather source: "
+            f" {model_id.title()} weather source: "
             f"{selection.get('selected_station_id')} "
             f"({selection.get('distance_km')} km)"
         )
 
-        run_delia_for_target(
-            target=target,
-            station_selection=selection,
-            output_path=output_paths["delia"],
-            allow_download=allow_download
-        )
-    else:
-        write_unavailable_output(
-            path=output_paths["delia"],
-            output_id=output_id,
-            model_id="delia_radicum",
-            common_name="Cabbage root maggot",
-            reason="Delia model is not configured for this station/site."
-        )
-
-    if "blight" in supported_models:
-        selection = station_selection_for_target(target, "blight")
-        station_selection_by_model["blight"] = selection
-
-        log(
-            f" Blight weather source: "
-            f"{selection.get('selected_station_id')} "
-            f"({selection.get('distance_km')} km)"
-        )
-
-        run_blight_for_target(
-            target=target,
-            station_selection=selection,
-            output_path=output_paths["blight"],
-            weather_cache=weather_cache
-        )
-    else:
-        write_unavailable_output(
-            path=output_paths["blight"],
-            output_id=output_id,
-            model_id="blight",
-            common_name="Potato late blight",
-            reason="Late blight model is not configured for this station/site."
-        )
+        if model_id == "delia":
+            run_delia_for_target(
+                target=target,
+                station_selection=selection,
+                output_path=output_paths[model_id],
+                allow_download=allow_download
+            )
+        elif model_id == "blight":
+            run_blight_for_target(
+                target=target,
+                station_selection=selection,
+                output_path=output_paths[model_id],
+                weather_cache=weather_cache
+            )
 
     forecast_result = apply_forecast_and_reannotate(
         output_id=output_id,
