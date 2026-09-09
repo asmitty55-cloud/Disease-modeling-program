@@ -13,6 +13,13 @@ import random
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from config.runtime import (
+    DEFAULT_FORECAST_HOURS,
+    DEFAULT_WORKERS,
+    HRDPS_REQUEST_TIMEOUT_SECONDS,
+    REQUEST_SLEEP_SECONDS,
+)
+
 DATA_DIR = "data"
 FORECAST_BLIGHT_DIR = os.path.join(DATA_DIR, "forecast_blight")
 
@@ -22,10 +29,7 @@ STATIONS_FILE = "stations.json"
 GEOMET_WMS_BASE = "https://geo.weather.gc.ca/geomet"
 WMS_VERSION = "1.3.0"
 
-DEFAULT_FORECAST_HOURS = 48
-DEFAULT_WORKERS = 8
-REQUEST_TIMEOUT_SECONDS = 35
-REQUEST_SLEEP_SECONDS = 0.02
+REQUEST_TIMEOUT_SECONDS = HRDPS_REQUEST_TIMEOUT_SECONDS
 
 _CAPABILITIES_CACHE = None
 _DISCOVERY_CACHE = None

@@ -24,12 +24,12 @@
   "temporal_lookback_days": 7,
   "idw_power": 2,
   "target_diagnostics": {
-    "record_count": 6000,
-    "hour_map_count": 6000,
+    "record_count": 6024,
+    "hour_map_count": 6024,
     "parse_failures": 0,
-    "usable_temp_records": 5981,
+    "usable_temp_records": 6005,
     "first_hour": "2026-01-01T00",
-    "last_hour": "2026-09-07T23"
+    "last_hour": "2026-09-08T23"
   },
   "donor_station_ids_loaded_once": [
     "cormack_rcs",
@@ -39,42 +39,42 @@
   ],
   "donor_diagnostics": {
     "cormack_rcs": {
-      "record_count": 5760,
-      "hour_map_count": 5760,
+      "record_count": 6048,
+      "hour_map_count": 6048,
       "parse_failures": 0,
-      "usable_temp_records": 5755,
+      "usable_temp_records": 6043,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-08-28T23",
+      "last_hour": "2026-09-09T23",
       "matching_target_missing_hours": 19,
       "matching_target_missing_hours_with_temp": 19
     },
     "deerlake": {
-      "record_count": 6000,
-      "hour_map_count": 6000,
+      "record_count": 6024,
+      "hour_map_count": 6024,
       "parse_failures": 0,
-      "usable_temp_records": 5984,
+      "usable_temp_records": 6008,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-09-07T23",
+      "last_hour": "2026-09-08T23",
       "matching_target_missing_hours": 19,
       "matching_target_missing_hours_with_temp": 19
     },
     "terra_nova_nat_park_cs": {
-      "record_count": 6024,
-      "hour_map_count": 6024,
+      "record_count": 6048,
+      "hour_map_count": 6048,
       "parse_failures": 0,
-      "usable_temp_records": 6022,
+      "usable_temp_records": 6046,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-09-08T23",
+      "last_hour": "2026-09-09T23",
       "matching_target_missing_hours": 19,
       "matching_target_missing_hours_with_temp": 19
     },
     "winterland_branch_hill": {
-      "record_count": 6002,
-      "hour_map_count": 6002,
+      "record_count": 6048,
+      "hour_map_count": 6048,
       "parse_failures": 0,
-      "usable_temp_records": 6002,
+      "usable_temp_records": 6048,
       "first_hour": "2026-01-01T00",
-      "last_hour": "2026-09-08T23",
+      "last_hour": "2026-09-09T23",
       "matching_target_missing_hours": 19,
       "matching_target_missing_hours_with_temp": 19
     }

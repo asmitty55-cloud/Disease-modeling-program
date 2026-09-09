@@ -2,18 +2,19 @@ import math
 import os
 from datetime import datetime, timedelta
 
-from config.settings import REPORT_DIR_STR, WEATHER_DIR_STR
+from config.paths import REPORT_DIR_STR, WEATHER_DIR_STR
+from config.runtime import (
+    BIAS_LOOKBACK_HOURS,
+    DEFAULT_MAX_DISTANCE_KM,
+    DEFAULT_MAX_DONORS,
+    IDW_POWER,
+    TEMPORAL_LOOKBACK_DAYS,
+)
 from utils.json_utils import load_json, save_json, normalize_list
 from utils.path_utils import ensure_directory, resolve_path
 
 WEATHER_DIR = WEATHER_DIR_STR
 REPORT_DIR = REPORT_DIR_STR
-
-DEFAULT_MAX_DISTANCE_KM = 250
-DEFAULT_MAX_DONORS = 3
-BIAS_LOOKBACK_HOURS = 168
-IDW_POWER = 2
-TEMPORAL_LOOKBACK_DAYS = 7
 
 TEMP_KEYS = [
     "temp_c",

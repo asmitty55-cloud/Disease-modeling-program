@@ -2,18 +2,16 @@ import os
 
 from flask import Flask, jsonify, request, send_from_directory
 
-from config.settings import (
-    ALLOWED_MODELS,
+from config.paths import (
     BASE_DIR,
     DATA_DIR_STR,
     FIELD_OBSERVATIONS_FILE,
     MODEL_DIR_STR,
-    MODEL_LABELS,
-    MODEL_METADATA_FILE,
     PRODUCTION_SITES_FILE,
     STATIONS_FILE,
     WEATHER_DIR_STR,
 )
+from model_registry import ALLOWED_MODELS, MODEL_LABELS
 from network_gapfill import resolve_weather_station_for_site
 from utils.json_utils import load_json, normalize_list
 from utils.path_utils import resolve_path

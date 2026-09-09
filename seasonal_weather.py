@@ -8,12 +8,11 @@ from urllib.error import URLError, HTTPError
 import time
 import random
 
+from config.runtime import HTTP_RETRY_ATTEMPTS, HTTP_RETRY_BACKOFF_SECONDS, SEASON_START_MONTH, SEASON_START_DAY
+
 DATA_DIR = "data"
 WEATHER_DIR = os.path.join(DATA_DIR, "weather")
 SEASONAL_DIR = os.path.join(DATA_DIR, "seasonal_weather")
-
-SEASON_START_MONTH = 3
-SEASON_START_DAY = 1
 
 DATAMART_HOURLY_BASE = "https://dd.weather.gc.ca/today/climate/observations/hourly/csv"
 
@@ -205,8 +204,8 @@ def datamart_hourly_url(province, climate_id, year):
 def download_text(url, timeout=60):
     request = Request(url, headers={"User-Agent": "Disease-modeling-program/1.0"})
 
-    max_attempts = 3
-    backoff_factor = 0.5
+    max_attempts = HTTP_RETRY_ATTEMPTS
+    backoff_factor = HTTP_RETRY_BACKOFF_SECONDS
 
     for attempt in range(1, max_attempts + 1):
         try:

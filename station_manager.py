@@ -2,17 +2,16 @@ import argparse
 import os
 from datetime import datetime
 
-from config.settings import (
+from config.model_defaults import (
     DEFAULT_CANDIDATE_RADIUS_KM,
     DEFAULT_PRIMARY_RADIUS_KM,
     DEFAULT_SUPPLEMENTARY_RADIUS_KM,
     MIN_CURRENT_TEMP_RH_RECORDS_BLIGHT,
     MIN_CURRENT_TEMP_RECORDS_DELIA,
     PRIMARY_SCORE,
-    STATION_DIR_STR,
-    STATIONS_FILE,
     SUPPLEMENTARY_SCORE,
 )
+from config.paths import STATION_DIR_STR, STATIONS_FILE
 from utils.json_utils import load_json, save_json
 from utils.logging_utils import get_logger
 from utils.path_utils import ensure_directory, resolve_path

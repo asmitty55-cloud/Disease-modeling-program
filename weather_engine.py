@@ -9,14 +9,10 @@ from urllib.error import URLError, HTTPError
 from datetime import datetime, timedelta
 from urllib.parse import urlencode
 
-from config.settings import (
-    DATAMART_HOURLY_BASE,
-    DEFAULT_STATION,
-    MAX_GAP_FILL_HOURS,
-    REQUEST_TIMEOUT_SECONDS,
-    STATIONS_FILE,
-    WEATHER_DIR_STR,
-)
+from config.endpoints import DATAMART_HOURLY_BASE, REQUEST_TIMEOUT_SECONDS
+from config.paths import STATIONS_FILE, WEATHER_DIR_STR
+from config.runtime import HTTP_RETRY_ATTEMPTS, HTTP_RETRY_BACKOFF_SECONDS, MAX_GAP_FILL_HOURS
+from config.settings import DEFAULT_STATION
 from utils.json_utils import load_json, save_json
 from utils.logging_utils import get_logger
 from utils.path_utils import ensure_directory, resolve_path
@@ -688,8 +684,8 @@ def download_url_to_file(url, output_path):
         os.makedirs(output_dir, exist_ok=True)
 
     # Retry policy
-    max_attempts = 3
-    backoff_factor = 0.5
+    max_attempts = HTTP_RETRY_ATTEMPTS
+    backoff_factor = HTTP_RETRY_BACKOFF_SECONDS
 
     for attempt in range(1, max_attempts + 1):
         try:

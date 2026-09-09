@@ -2,14 +2,16 @@ import json
 import os
 from collections import defaultdict
 
+from config.model_defaults import (
+    DEWPOINT_SPREAD_WET_C,
+    MIN_HOURS_FOR_DAY,
+    RH_WET_THRESHOLD,
+    SMITH_MIN_TEMP_C,
+    SMITH_RH_HOURS,
+)
+
 
 MODEL_VERSION = "interim_blight_v2_wetness_decay"
-
-RH_WET_THRESHOLD = 90
-DEWPOINT_SPREAD_WET_C = 1.0
-SMITH_MIN_TEMP_C = 10
-SMITH_RH_HOURS = 11
-MIN_HOURS_FOR_DAY = 18
 
 RISK_DECAY_DRY_DAY = 1
 RISK_DECAY_VERY_DRY_DAY = 2

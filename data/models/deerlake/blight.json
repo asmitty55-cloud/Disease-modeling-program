@@ -6,7 +6,7 @@
   "method": "Smith Period plus RH/precipitation/dewpoint wetness proxy with risk decay",
   "status": "high",
   "risk": "high",
-  "current_risk_index": 395,
+  "current_risk_index": 402,
   "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
   "data_quality": {
     "status": "warning",
@@ -47,12 +47,12 @@
       "temporal_lookback_days": 7,
       "idw_power": 2,
       "target_diagnostics": {
-        "record_count": 6000,
-        "hour_map_count": 6000,
+        "record_count": 6024,
+        "hour_map_count": 6024,
         "parse_failures": 0,
-        "usable_temp_records": 5984,
+        "usable_temp_records": 6008,
         "first_hour": "2026-01-01T00",
-        "last_hour": "2026-09-07T23"
+        "last_hour": "2026-09-08T23"
       },
       "donor_station_ids_loaded_once": [
         "badger_aut",
@@ -62,12 +62,12 @@
       ],
       "donor_diagnostics": {
         "badger_aut": {
-          "record_count": 6000,
-          "hour_map_count": 6000,
+          "record_count": 6024,
+          "hour_map_count": 6024,
           "parse_failures": 0,
-          "usable_temp_records": 5981,
+          "usable_temp_records": 6005,
           "first_hour": "2026-01-01T00",
-          "last_hour": "2026-09-07T23",
+          "last_hour": "2026-09-08T23",
           "matching_target_missing_hours": 16,
           "matching_target_missing_hours_with_temp": 16
         },
@@ -82,22 +82,22 @@
           "matching_target_missing_hours_with_temp": 16
         },
         "terra_nova_nat_park_cs": {
-          "record_count": 6024,
-          "hour_map_count": 6024,
+          "record_count": 6048,
+          "hour_map_count": 6048,
           "parse_failures": 0,
-          "usable_temp_records": 6022,
+          "usable_temp_records": 6046,
           "first_hour": "2026-01-01T00",
-          "last_hour": "2026-09-08T23",
+          "last_hour": "2026-09-09T23",
           "matching_target_missing_hours": 16,
           "matching_target_missing_hours_with_temp": 16
         },
         "winterland_branch_hill": {
-          "record_count": 6002,
-          "hour_map_count": 6002,
+          "record_count": 6048,
+          "hour_map_count": 6048,
           "parse_failures": 0,
-          "usable_temp_records": 6002,
+          "usable_temp_records": 6048,
           "first_hour": "2026-01-01T00",
-          "last_hour": "2026-09-08T23",
+          "last_hour": "2026-09-09T23",
           "matching_target_missing_hours": 16,
           "matching_target_missing_hours_with_temp": 16
         }
@@ -8013,6 +8013,37 @@
         "rh90": 21,
         "dewpoint_spread": 18,
         "weather_text": 17
+      },
+      "valid_hour_count": 24,
+      "backfilled_temperature_count": 0,
+      "has_backfilled_temperature": false
+    },
+    {
+      "date": "2026-09-08",
+      "type": "observed",
+      "risk": 402,
+      "daily_favourability": 7,
+      "risk_level": "high",
+      "event": false,
+      "smith_day": false,
+      "full_smith_period": false,
+      "tmin_c": 9.2,
+      "tavg_c": 11.64,
+      "rh90_hours": 24,
+      "rain_or_fog_hours": 18,
+      "wet_hours_proxy": 24,
+      "advisory": "High blight-favourability index. Scout fields, pay attention to low/wet areas, and review protectant coverage.",
+      "risk_index": 402,
+      "risk_change": 7,
+      "wet_tavg_c": 11.64,
+      "precip_hours": 0,
+      "precip_total_mm": 0,
+      "dewpoint_wet_hours": 15,
+      "weather_text_wet_hours": 18,
+      "wetness_methods": {
+        "rh90": 24,
+        "dewpoint_spread": 15,
+        "weather_text": 18
       },
       "valid_hour_count": 24,
       "backfilled_temperature_count": 0,

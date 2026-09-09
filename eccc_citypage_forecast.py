@@ -11,11 +11,14 @@ from datetime import datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 
+from config.endpoints import CITYPAGE_FORECAST_BASE, CITYPAGE_FORECAST_TIMEOUT_SECONDS, HTTP_RETRY_ATTEMPTS, HTTP_RETRY_BACKOFF_SECONDS, REQUEST_TIMEOUT_SECONDS
+from config.paths import FORECAST_DIR, FORECAST_LOCATIONS_FILE
+
 
 PROVINCE_DEFAULT = "NL"
-FORECAST_LOCATIONS_FILE = "forecast_locations.json"
-FORECAST_DIR = os.path.join("data", "forecast")
-DATAMART_BASE = "https://dd.weather.gc.ca/today/citypage_weather/"
+FORECAST_LOCATIONS_FILE = FORECAST_LOCATIONS_FILE
+FORECAST_DIR = FORECAST_DIR
+DATAMART_BASE = CITYPAGE_FORECAST_BASE + "/"
 
 
 class LinkParser(HTMLParser):
@@ -38,12 +41,12 @@ def fetch_text(url):
         headers={"User-Agent": "Ag-DSS-Citypage-Forecast/1.0"}
     )
 
-    max_attempts = 3
-    backoff_factor = 0.5
+    max_attempts = HTTP_RETRY_ATTEMPTS
+    backoff_factor = HTTP_RETRY_BACKOFF_SECONDS
 
     for attempt in range(1, max_attempts + 1):
         try:
-            with urllib.request.urlopen(request, timeout=60) as response:
+            with urllib.request.urlopen(request, timeout=CITYPAGE_FORECAST_TIMEOUT_SECONDS) as response:
                 return response.read().decode("utf-8", errors="replace")
 
         except HTTPError as e:

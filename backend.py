@@ -14,7 +14,7 @@ from network_gapfill import (
     resolve_weather_station_for_site
 )
 from observation_engine import apply_field_observations
-from config.settings import MODEL_DIR_STR, PRODUCTION_SITES_FILE, WEATHER_DIR_STR
+from config.paths import MODEL_DIR_STR, PRODUCTION_SITES_FILE, WEATHER_DIR_STR
 from utils.json_utils import load_json, save_json, normalize_list
 from utils.logging_utils import get_logger
 from utils.path_utils import ensure_directory, resolve_path

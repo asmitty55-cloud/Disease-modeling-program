@@ -3,34 +3,9 @@ import math
 import os
 from datetime import datetime, date
 
-CONFIG_FILE = "delia_config.json"
+from config.model_defaults import DEFAULT_CONFIG
 
-DEFAULT_CONFIG = {
-    "season_start": {
-        "month": 3,
-        "day": 1,
-        "label": "March 1"
-    },
-    "spring_emergence_base4c": {
-        "base_temp_c": 4.0,
-        "thresholds": [
-            {"dd": 161, "label": "First emergence / ~1%", "short_label": "~1%"},
-            {"dd": 204, "label": "~25% adult emergence", "short_label": "25%"},
-            {"dd": 251, "label": "~50% / peak spring flight", "short_label": "50% / peak"},
-            {"dd": 304, "label": "~75% adult emergence", "short_label": "75%"},
-            {"dd": 387, "label": "~95% adult emergence", "short_label": "95%"}
-        ]
-    },
-    "generation_model_base43f": {
-        "base_temp_f": 43.0,
-        "base_temp_c": 6.111,
-        "thresholds": [
-            {"dd": 300, "generation": 1, "label": "1st generation adults", "short_label": "Gen 1 adults"},
-            {"dd": 1476, "generation": 2, "label": "2nd generation peak / egg laying", "short_label": "Gen 2 peak"},
-            {"dd": 2652, "generation": 3, "label": "3rd generation peak / egg laying", "short_label": "Gen 3 peak"}
-        ]
-    }
-}
+CONFIG_FILE = "delia_config.json"
 
 TEMP_KEYS = [
     "temp_c",

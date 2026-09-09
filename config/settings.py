@@ -33,13 +33,3 @@ SUPPLEMENTARY_SCORE = 55
 DEFAULT_PRIMARY_RADIUS_KM = 50
 DEFAULT_SUPPLEMENTARY_RADIUS_KM = 35
 DEFAULT_CANDIDATE_RADIUS_KM = 30
-
-ALLOWED_MODELS = {
-    "delia": "delia.json",
-    "blight": "blight.json"
-}
-
-MODEL_LABELS = {
-    "delia": "Cabbage root maggot / Delia radicum",
-    "blight": "Potato late blight"
-}

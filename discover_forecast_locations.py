@@ -6,12 +6,15 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 
+from config.endpoints import citypage_forecast_url
+from config.paths import FORECAST_DIR, FORECAST_LOCATIONS_FILE
+
 
 PROVINCE = "NL"
-BASE_URL = f"https://dd.weather.gc.ca/today/citypage_weather/{PROVINCE}/"
-OUTPUT_DIR = os.path.join("data", "forecast")
+BASE_URL = citypage_forecast_url(PROVINCE)
+OUTPUT_DIR = FORECAST_DIR
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, f"forecast_site_candidates_{PROVINCE}.json")
-FORECAST_LOCATIONS_FILE = "forecast_locations.json"
+FORECAST_LOCATIONS_FILE = FORECAST_LOCATIONS_FILE
 
 
 BAD_NAME_VALUES = {
