@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin — Models</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;margin:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px}th{background:#f4f4f4;text-align:left}</style>
+</head>
+<body>
+  <h1>Models</h1>
+  <p><a href="/admin">Back</a></p>
+  <table id="models-table">
+    <thead><tr><th>id</th><th>name</th><th>output_file</th><th>enabled</th></tr></thead>
+    <tbody><tr><td colspan="4">Loading…</td></tr></tbody>
+  </table>
+<script>
+fetch('/admin/api/models').then(r=>r.json()).then(d=>{
+  const tbody = document.querySelector('#models-table tbody');
+  tbody.innerHTML = '';
+  (d.models||[]).forEach(m=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${m.id}</td><td>${m.name}</td><td>${m.output_file}</td><td>${m.enabled}</td>`;
+    tbody.appendChild(tr);
+  });
+}).catch(e=>{document.querySelector('#models-table tbody').innerHTML='<tr><td colspan="4">Error</td></tr>'});
+</script>
+</body>
+</html>

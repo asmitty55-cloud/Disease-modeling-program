@@ -14,6 +14,8 @@ from config.paths import (
 from model_registry import MODEL_REGISTRY
 from network_gapfill import resolve_weather_station_for_site
 from station_registry import STATION_REGISTRY
+from model_execution_registry import MODEL_EXECUTION_REGISTRY
+from weather_provider_registry import WEATHER_PROVIDER_REGISTRY
 from utils.json_utils import load_json, normalize_list
 from utils.path_utils import resolve_path
 from utils.station_utils import normalize_station_id
@@ -480,6 +482,131 @@ def api_weather():
 def health():
     return jsonify({
         "status": "ok"
+    })
+
+
+@app.route("/admin")
+def admin_index():
+    return send_from_directory(BASE_DIR, "admin_index.html")
+
+
+@app.route("/admin/models")
+def admin_models_page():
+    return send_from_directory(BASE_DIR, "admin_models.html")
+
+
+@app.route("/admin/providers")
+def admin_providers_page():
+    return send_from_directory(BASE_DIR, "admin_providers.html")
+
+
+@app.route("/admin/stations")
+def admin_stations_page():
+    return send_from_directory(BASE_DIR, "admin_stations.html")
+
+
+@app.route("/admin/executors")
+def admin_executors_page():
+    return send_from_directory(BASE_DIR, "admin_executors.html")
+
+
+@app.route("/admin/api/summary")
+def admin_api_summary():
+    models = MODEL_REGISTRY.list_models()
+    executors = MODEL_EXECUTION_REGISTRY.list_executors()
+    providers = WEATHER_PROVIDER_REGISTRY.list_providers()
+    stations = STATION_REGISTRY.list_station_dicts()
+
+    return jsonify({
+        "counts": {
+            "models": len(models),
+            "executors": len(executors),
+            "providers": len(providers),
+            "stations": len(stations),
+        },
+        "models": list(models.keys()),
+        "executors": list(executors.keys()),
+        "providers": list(providers.keys()),
+        "stations": [s.get("id") for s in stations]
+    })
+
+
+@app.route("/admin/api/models")
+def admin_api_models():
+    """Read-only, registry-backed models listing with simple JSON schema."""
+    models = MODEL_REGISTRY.list_models()
+    schema = {
+        "id": "string",
+        "name": "string",
+        "output_file": "string",
+        "enabled": "boolean",
+        "description": "string",
+    }
+
+    return jsonify({
+        "schema": schema,
+        "models": [m.to_dict() for m in models.values()]
+    })
+
+
+@app.route("/admin/api/executors")
+def admin_api_executors():
+    """Read-only, registry-backed executors listing with simple JSON schema."""
+    executors = MODEL_EXECUTION_REGISTRY.list_executors()
+    schema = {
+        "model_id": "string",
+        "output_file": "string",
+        "enabled": "boolean",
+        "description": "string",
+    }
+
+    return jsonify({
+        "schema": schema,
+        "executors": [e.to_dict() for e in executors.values()]
+    })
+
+
+@app.route("/admin/api/providers")
+def admin_api_providers():
+    """Read-only, registry-backed weather providers listing with simple JSON schema."""
+    providers = WEATHER_PROVIDER_REGISTRY.list_providers()
+    # providers is a dict of id -> WeatherProviderDefinition
+    schema = {
+        "id": "string",
+        "name": "string",
+        "type": "string",
+        "enabled": "boolean",
+        "description": "string",
+        "base_url": "string",
+        "fallback_order": "array",
+        "metadata": "object",
+    }
+
+    return jsonify({
+        "schema": schema,
+        "providers": [p.to_dict() for p in providers.values()]
+    })
+
+
+@app.route("/admin/api/stations")
+def admin_api_stations():
+    """Read-only, registry-backed stations listing with simple JSON schema."""
+    stations = STATION_REGISTRY.list_station_dicts()
+    schema = {
+        "id": "string",
+        "name": "string",
+        "province": "string",
+        "lat": "number|null",
+        "lon": "number|null",
+        "provider_id": "string",
+        "enabled": "boolean",
+        "update_enabled": "boolean",
+        "models_supported": "array",
+    }
+
+    return jsonify({
+        "schema": schema,
+        "stations": stations
     })
 
 

@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Admin — Executors</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;margin:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px}th{background:#f4f4f4;text-align:left}</style>
+</head>
+<body>
+  <h1>Executors</h1>
+  <p><a href="/admin">Back</a></p>
+  <table id="executors-table">
+    <thead><tr><th>model_id</th><th>output_file</th><th>enabled</th><th>description</th></tr></thead>
+    <tbody><tr><td colspan="4">Loading…</td></tr></tbody>
+  </table>
+<script>
+fetch('/admin/api/executors').then(r=>r.json()).then(d=>{
+  const tbody = document.querySelector('#executors-table tbody');
+  tbody.innerHTML = '';
+  (d.executors||[]).forEach(e=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${e.model_id}</td><td>${e.output_file}</td><td>${e.enabled}</td><td>${e.description||''}</td>`;
+    tbody.appendChild(tr);
+  });
+}).catch(e=>{document.querySelector('#executors-table tbody').innerHTML='<tr><td colspan="4">Error</td></tr>'});
+</script>
+</body>
+</html>

@@ -5583,22 +5583,22 @@
       ],
       "donor_diagnostics": {
         "badger_aut": {
-          "record_count": 6024,
-          "hour_map_count": 6024,
+          "record_count": 6048,
+          "hour_map_count": 6048,
           "parse_failures": 0,
-          "usable_temp_records": 6005,
+          "usable_temp_records": 6029,
           "first_hour": "2026-01-01T00",
-          "last_hour": "2026-09-08T23",
+          "last_hour": "2026-09-09T23",
           "matching_target_missing_hours": 16,
           "matching_target_missing_hours_with_temp": 16
         },
         "cormack_rcs": {
-          "record_count": 6048,
-          "hour_map_count": 6048,
+          "record_count": 6072,
+          "hour_map_count": 6072,
           "parse_failures": 0,
-          "usable_temp_records": 6043,
+          "usable_temp_records": 6067,
           "first_hour": "2026-01-01T00",
-          "last_hour": "2026-09-09T23",
+          "last_hour": "2026-09-10T23",
           "matching_target_missing_hours": 16,
           "matching_target_missing_hours_with_temp": 16
         },
